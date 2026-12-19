@@ -1,0 +1,57 @@
+% Checks are on generated examples only. Pair counts refer to pairs of lists.
+\topic{Computation}{Checking the answers against every subset}{checks}
+\sub{What the algorithms store}
+Under the tie condition, the two lists give all the block sizes and counts used on \pg{independence}. One pass with a dictionary keyed by middle mark gives the endpoints in expected $O(m)$ time. The smallest feasible $U$ is $\max(U_{\min},F-V_{\max})$, provided $U_{\max}+V_{\max}\geq F$. Compute the smallest feasible $V$ symmetrically. To maximize the shortfall in the cost formula, either extreme can be used separately. There is no need to attain both at once.
+
+With arbitrary ties, Proposition 1 still gives the two extreme matchings. To evaluate a matching, double the contributions in equation~\eqref{eq:oriented} to make them integers. Begin with zero omissions and zero sums. For each row, keep it or omit it. For each size and first sum, keep only the greatest second sum. A smaller second sum can never help with either threshold.
+
+This takes $O(m^3)$ operations and $O(m^2)$ states. For exact counts, retain both sums and add the multiplicities of identical states. Each sum is between $-2m$ and $2m$, so this uses $O(m^4)$ additions and $O(m^3)$ stored integers. The integers can grow with $m$.
+
+\sub{An independent way to score the examples}
+Generate every multiset of peer histories on a small grid, keeping repeated rows. For Proposition 2, skip those with more than one tie change on either step or with an initially flat step. Try every proper set of omissions and recompute the signs from the retained marks. Only then group the histories by their two observed lists. For each rule, check two predictions against these groups. Which finite minima occur? Does any matching fail?
+
+\legend{Table 4}{Focal mark 75 throughout. Outer quiz marks come from $\{70,75,80\}$.}
+{\tabset\small\setlength{\tabcolsep}{5.5pt}
+\begin{tabularx}{\linewidth}{L{1.22}C{.68}R{1.06}R{1.06}R{.98}}
+\topt\thd{Middle marks}&\thd{Peers}&\thd{Generated}&\thd{Eligible pairs}&\thd{Checks}\\
+70, 75, 80&1–6&1,107,567&32,668&65,336\\\hline
+60, 70, 75, 80, 90&1–5&2,118,759&189,324&378,648\\\hline
+\end{tabularx}\par}
+
+\textbf{All 443,984 comparisons agreed.} Of these, 422,196 involved a tie with me. The grids overlap. A check is one pair of lists under one rule, so the total includes repeated cases.
+
+For Proposition 1, both extreme counts matched enumeration in 116,740 checks with one to four peers and 692,840 with exactly five. These checks also distinguish the omission size. With unrestricted ties and up to five peers on three levels, 982 of 84,466 eligible list pairs had a gap under erasure and 82 under strict reversal.
+
+\lead{Checking the construction.} In Table 2, the minimum for erasure was two in 24 matchings, three in 36 and four in 12. For each feasible matching under each rule, the test selected the rows specified by the proof, rescored the remaining classmates and checked the size against exhaustive search.
+\vfill
+\aside{The source archive includes 44 tests and four reproducible sets of results. Z3 4.13.3 also found no counterexample in 13 integer arithmetic checks. Those checks assume parts of the argument, including the block structure. They do not verify the whole proof.}
+
+\topic{Discussion}{What I would put on the graph}{discussion}
+In Figure 1, the average of the two middle percentiles is a perfectly ordinary-looking 37.5\%. I could have plotted it without noticing that I had counted some people twice. I would put the group size beside each dot and say who was counted before drawing a line between them.
+
+For Table 1, I would show the student the following note.
+\banner{A possible note in the tracker}{Your percentile fell twice, from 80 to 70 to 60. We have both quiz lists, but we can’t tell who got which final mark. In one possible match, leaving out one classmate stops both drops. In the other, it takes three.}
+I would keep the original marks visible. If the links are known, I can use the actual answer. If the rosters differ, I would show the two comparisons separately. A missing mark is no reason to give someone a zero.
+
+\sub{What this calculation leaves open}
+A classmate can stay home and my percentile can change. My work stays the same. The calculation cannot tell me how hard a quiz was, why I got 65 or what I would have scored on a different paper. Leaving out classmates tests sensitivity. It gives no reason to drop them from a real report. All examples use fictional marks.
+
+The literature on rank trajectories \lit{1} and combining separate data sources \lit{2} helped frame the question. The proof of Proposition 1 uses a familiar sorting argument \lit{3}. Tables with fixed margins can be connected by moves \lit{4}. Possible cell counts can have gaps when conditional information is fixed \lit{5}. Chen, Dinwoodie and Sullivant \lit{6}, Lemma 3.1, use unit steps for a cell count.
+
+Here the quantity that must move in unit steps is the \emph{minimum over sets of omissions} on a completed table. The argument on \pg{independence} gives a path for that minimum under a sufficient tie condition. Whether an existing result implies it more generally remains open. I make no claim of priority.
+
+\dividehere
+{\fontsize{9.8}{12.5}\selectfont
+\tagline{References \quad / \quad Select a title to open its DOI}\par
+\setlength{\parskip}{3.6pt}
+\newcommand{\paperref}[4]{\par\hypertarget{ref#1}{}\hangindent=1.7em\hangafter=1\makebox[1.7em][l]{\textbf{[#1]}}#2. \href{https://doi.org/#3}{#4}.\par}
+\paperref{1}{Chen, Dawson \& Müller}{10.1016/j.csda.2020.106963}{Rank dynamics for functional data}
+\paperref{2}{Fan, Sherman \& Shum}{10.3982/ECTA10601}{Identifying treatment effects under data combination}
+\paperref{3}{Hollander, Proschan \& Sethuraman}{10.1214/AOS/1176343895}{Functions decreasing in transposition and their applications in ranking problems}
+\paperref{4}{Dobra}{10.3150/BJ/1072215202}{Markov bases for decomposable graphical models}
+\paperref{5}{Slavković, Zhu \& Petrović}{10.1007/s10463-014-0471-z}{Fibers of multi-way contingency tables given conditionals: relation to marginals, cell bounds and Markov bases}
+\paperref{6}{Chen, Dinwoodie \& Sullivant}{10.1214/009053605000000822}{Sequential importance sampling for multiway tables}
+}
+\vfill
+\aside{\textbf{Contributions.} The tracker and the quiz experience that prompted the question are mine. I used ChatGPT to develop the mathematical arguments, construct examples, write and test code, compare sources and draft this paper. The results await independent mathematical review.}
+\label{end}

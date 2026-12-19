@@ -1,0 +1,90 @@
+% A sufficient condition for the finite minima to form an interval.
+\topic{Result 2}{When do the minima fill an interval?}{rounding}
+A classmate \emph{changes tie status} on a step if they tie my score at exactly one end of it. I can count these changes directly from each list. A classmate who ties me on all three quizzes contributes zero changes.
+
+\banner{Proposition 2 \quad / \quad At most one tie change on each step}{Take a common complete roster with two nonzero changes in standing. Allow every matching within each exact middle mark, independently across marks. Suppose at most one classmate changes tie status with me on each step. The two classmates may differ.
+
+For either rule considered separately, the set $\Nset$ of finite minima is an integer interval, possibly empty. A matching with no successful proper subset can coexist with finite answers.}
+
+This includes the case where nobody ever ties me. It also allows a large group to stay tied with me. The restriction matters because a change in tie status contributes exactly half a place in either direction. Everything else contributes a whole number of places.
+
+\sub{Round the retained contributions}
+Consider one oriented column from equation~\eqref{eq:oriented}. In any retained set $R$ at most one term has a fractional part. The others are integers, so
+\[
+ \sum_{i\in R}\ceil{\alpha_i}=\ceil{\sum_{i\in R}\alpha_i},
+ \qquad
+ \sum_{i\in R}\floor{\alpha_i}=\floor{\sum_{i\in R}\alpha_i}.
+\]
+The same identities hold for $\beta$. For any real $z$, $z\leq 0$ exactly when $\ceil{z}\leq 0$, and $z<0$ exactly when $\floor{z}\leq -1$. This gives a different rounding rule for each question.
+
+{\tabset
+\begin{tabularx}{\linewidth}{L{.72}L{1.18}L{1.25}L{.85}}
+\topt\thd{Rule}&\thd{Row $(x_i,y_i)$}&\thd{Retained sums}&\thd{Offset $\varepsilon$}\\
+Erase&$(\ceil{\alpha_i},\ceil{\beta_i})$&Both $\leq 0$&0\\\hline
+Reverse&$(\floor{\alpha_i},\floor{\beta_i})$&Both $\leq -1$&1\\\hline
+\end{tabularx}\par}
+
+Each new entry is $-1$, 0 or 1. Passing to the omitted set, its two sums must reach at least
+\[
+  A=\varepsilon+\sum_i x_i,\qquad B=\varepsilon+\sum_i y_i.
+  \qquad\text{Write }F=A+B.
+\]
+Both targets are positive since the original oriented totals are positive. The lists fix $A,B$ and the counts $P=\#\{i:x_i=1\}$ and $Q=\#\{i:y_i=1\}$. If $P<A$ or $Q<B$, no matching works.
+
+Assume henceforth $P\geq A$ and $Q\geq B$. Temporarily allow all $m$ classmates to go, using only the inequalities on the sums. Write $K_*$ for this provisional minimum. I restore the last-classmate rule on \pg{independence}.
+
+\vfill
+\aside{\rust{Where rounding can fail.} Two contributions of $+\tfrac12$ and $-\tfrac12$ sum to zero. Rounding each up gives $1+0=1$. The original retained sum passes the erasure test but the rounded sum fails.}
+
+\topic{Proof \quad / \quad One matching}{The minimum for one matching}{cost}
+Fix the links between the two lists and one rounding rule. Let $D$ count rows of type $(1,1)$. These are the only rows that can supply two units towards $F$ in a single omission.
+
+\sub{A peak or a trough \quad \textcolor{jade}{$s=-t$}}
+Within a block the entries in both coordinates are either all nonnegative or all nonpositive. To see this, use $\alpha=s(b-a)$ and $\beta=s(b-c)$. If the middle credit $b$ is 0 or 1, the signs follow immediately. If $b=\tfrac12$, rounding up gives only 0 and 1, while rounding down gives only $-1$ and 0.
+\mathband{K_*=\max\{A,\ B,\ F-D\}.}
+
+Each omission supplies at most one unit to each target. Any $k$ omissions supply at most $k+D$ units in total. These are the three lower bounds. Take $r=\min\{D,\max(A,B)\}$ double rows and then fill the remaining shortfalls with rows of type $(1,0)$ or $(0,1)$. If any shortfall remains after the doubles, $r=D$ and the available singles suffice by $P\geq A$ and $Q\geq B$. The size is $r+\max(0,A-r)+\max(0,B-r)$, as claimed.
+
+\sub{Two rises or two falls \quad \textcolor{jade}{$s=t$}}
+Now $b=0$ or $1$ forces at least one coordinate to be nonpositive. Only a middle tie can supply a double, and that takes a half-place change on each step. Hence $D\leq 1$. Define
+\[
+ U=\#\{i:x_i=1,\ y_i\geq 0\},\qquad
+ V=\#\{i:y_i=1,\ x_i\geq 0\}.
+\]
+The $U-D$ first-only rows, $V-D$ second-only rows and $D$ doubles supply at most $U+V$ units together. Every other row adds zero or less to the combined sum. If $U+V<F$, this matching fails. Otherwise,
+\mathband{K_* = F-D+\max\{0,\ A-U,\ B-V\}.}
+
+At least $F-D$ rows with positive combined contribution are needed. If $U<A$, at least $A-U$ further rows of type $(1,-1)$ are required. They add nothing to the combined sum. The analogous bound holds for $V<B$. Both shortfalls cannot occur together since $U+V\geq F$.
+
+\lead{To attain the bound when $U<A$,} take all $U$ rows, then $A-U$ of type $(1,-1)$ and $F-U-D$ of type $(0,1)$. The first group already supplies $D$ units to the second target. Enough rows exist since $P-U\geq A-U$ and $V-D\geq F-U-D$. The second sum is
+\[
+ D-(A-U)+(F-U-D)=B.
+\]
+Exchange coordinates if $V<B$. If neither falls short, take all $D$ doubles and then $A-D$ and $B-D$ respective singles. These counts are nonnegative since $D\leq 1$ and both targets are positive.
+
+\topic{Proof \quad / \quad All matchings}{Why the minimum cannot skip a number}{independence}
+In a block of $h$ equal middle marks, mark $r$ rows on the left and $u$ rows on the right. The number of marked rows paired with another marked row can be any integer in
+\mathband{\bigl[\max(0,r+u-h),\ \min(r,u)\bigr].}
+Indeed, for a proposed overlap $j$, put $j$ marked right rows in the $r$ marked left slots and the other $u-j$ in the $h-r$ unmarked slots. The two capacity constraints give exactly the displayed bounds. Fill all remaining slots freely.
+
+Independent blocks add intervals. Starting with the least overlap in every block, increase one block by one at a time until every block reaches its maximum.
+
+\sub{Which counts can vary together?}
+For $D$, mark $x=1$ on the left and $y=1$ on the right. For $U$, mark $x=1$ and $y\geq 0$. For $V$, mark $x\geq 0$ and $y=1$. Each count by itself fills an interval. For a peak or trough only $D$ is needed, and increasing it by one leaves the cost unchanged or lowers it by one.
+
+For two rises or two falls, the crucial point is that \textbf{different blocks control the three counts}. Here is the only count that can vary in each kind of block.
+
+{\tabset
+\begin{tabularx}{\linewidth}{L{.84}L{1.08}L{1.08}}
+\topt\thd{Middle credit}&\thd{Two rises}&\thd{Two falls}\\
+$1$ \quad below me&$U$ only, since $y\leq 0$&$V$ only, since $x\leq 0$\\\hline
+$0$ \quad above me&$V$ only, since $x\leq 0$&$U$ only, since $y\leq 0$\\\hline
+$\tfrac12$ \quad tied with me&$D$ only&$D$ only\\\hline
+\end{tabularx}\par}
+
+In the tied block, ceilings leave no negative entries. Then $U$ and $V$ simply count ones in their respective columns. Floors leave no positive entries. Either way the two counts in that block are fixed. Thus every combination of values in the three separate intervals is attainable before imposing $U+V\geq F$.
+
+\sub{Walking from the largest cost to the smallest}
+If there is no feasible combination, the finite set is empty. Otherwise start at a feasible triple with greatest provisional cost. Increase $U,V,D$ to their respective maxima, one unit at a time. Every triple on this path is attainable, $U+V\geq F$ stays true and the formula on \pg{cost} drops by zero or one per step. It reaches the least cost at the upper corner. The path therefore visits every intervening integer.
+
+Finally, disallow omitting all $m$ peers. This can remove only the top value $m$. Record any matching that needed all $m$ omissions or failed the earlier tests as impossible. This completes the proof of Proposition 2.

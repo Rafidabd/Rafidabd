@@ -1,67 +1,56 @@
 # When 80 Doesn't Mean the Same
 
-*An ongoing study of examination marks and student progress at Notre Dame College, Dhaka.*
+**Rafid Abdullah** · Notre Dame College, Dhaka · Working paper, 19 December 2026
 
-**Independent research · HSC 2026 cohort · October 2026**
+[Read the paper (PDF)](manuscript/When80.pdf) · [Run the examples](REPRODUCE.md) · [October pilot](RESULTS.md) · [Research notes](PROGRESS.md)
 
-## Why I started
+My program predicted at least 80 on my next maths quiz. I got 65. It was the highest mark in my group.
 
-An early version of my academic analytics system predicted that I'd score at least 80 on my next mathematics quiz. I got 65. It was the highest score in my group.
+I could fix the prediction and still miss that last part. I wanted to draw a second line on the graph for my standing. Then I got stuck on something I thought would be easy. If different people showed up for each quiz, where should I put the middle dot?
 
-The prediction made me wonder what I'd missed. I couldn't tell from the mark alone whether I was doing worse, or whether that particular quiz had been different. That question stayed with me as I kept building the program.
+## A puzzle you can check on paper
 
-## What I'm trying to find out
+Say I get **75 on all three quizzes**. Here are four fictional classmates. The last two columns are two possible endings.
 
-**For the same students taking comparable quizzes, how often do changes in raw marks and changes in their relative standing point in opposite directions?**
+| Classmate | Quiz 1 | Quiz 2 | Quiz 3, case I | Quiz 3, case II |
+| :--- | ---: | ---: | ---: | ---: |
+| A | 70 | 70 | 70 | 70 |
+| B | 70 | 70 | 75 | 75 |
+| C | 70 | 75 | **70** | **80** |
+| D | 75 | 75 | **80** | **70** |
 
-I'm comparing raw percentage scores with standing among the *participating students* who have marks for both quizzes. I'm not assuming either measure is automatically fairer or more accurate. I want to see where they agree, where they disagree and whether the answer changes when I use percentiles instead of standardized scores.
+Cover the names. List the pairs for quizzes 1 and 2. Do the same for quizzes 2 and 3. Both endings give the same two lists. My percentile falls from **80 to 70 to 60** either way.
 
-I also want to understand what the findings might mean for my software. That is a question for a later interface experiment, not something the report card data alone can answer.
+Now leave out C on every quiz. In case II, my percentile stays at 75 throughout. In case I, I still lose ground to B and D on the last quiz. I'd have to leave them out too.
 
-## The records
+**How few classmates can I leave out to stop both drops?** The answer can be one or three. Two can work, but it can never be the minimum for these lists.
 
-The study uses historical records from NDC's **HSC 2026 cohort**. I'm collecting the three report cards issued during a student's time at the college: **Term, Sent Up 1 and Sent Up 2**. Together, these include monthly quiz rounds and major examinations.
+## What the paper shows
 
-NDC has three departments: Science, Humanities and Business Studies, with different subject combinations. I'll make comparisons within suitable departments, subjects and papers rather than mixing unrelated exams.
+- **With any number of ties**, matching the two lists in two particular orders gives sharp lower and upper bounds on how many sets of each size will work. See page 4.
+- **If at most one classmate enters or leaves a tie with me on each step**, every integer between the smallest and largest finite minima occurs. A classmate who stays tied doesn't count as a change. See pages 5–7.
+- **Two changes on one step can leave a gap.** Five classmates give a minimum of two or four, never three. See page 9.
 
-## Why this setting matters
+The calculation keeps the same classmates across all three quizzes and always leaves at least one with me. It allows every pairing at the exact same middle mark. I check separately whether any matching makes the task impossible. The [method notes](METHODS.md) explain the assumptions.
 
-At NDC, monthly quizzes and larger internal examinations are part of the same academic history. Students get three major report cards, but the combined scores on those cards may reuse earlier marks. These are college assessments, not the national HSC board exams. Comparing the totals as if they were new examinations would tell the wrong story.
+## Try it
 
-It's a useful place for me to begin because the same students have repeated assessments across time. That gives me a chance to ask a narrower question than whether the marks are "fair": does a change in the raw mark always match a change in the student's position in the participating group?
+From the repository root, with Python 3.10 or newer, run
 
-The study is based on one college, not a sample of all Bangladesh. It can't establish how often the same issue occurs elsewhere.
+```sh
+python3 research/when-80/check.py
+```
 
-## Who might find the question useful?
+The command prints the two endings above, tries all 72 matchings in the eight-classmate example and runs the tests. It works offline with the Python standard library. [Reproduce the larger calculations or rebuild the PDF](REPRODUCE.md).
 
-**Students** may want to know whether a drop in marks also meant a drop in standing on that assessment. **Teachers** may find a second comparison useful when discussing a change in results, alongside their knowledge of the class and paper. **Families** could have a better starting point for talking about progress without reducing it to a single number.
+For the smaller rise-and-fall example on page 3, open [two-quiz-lists.html](../../docs/when-80/two-quiz-lists.html) in a browser after downloading the repository. Try leaving out A, then B too.
 
-For me, as someone building education software, the question is also about what a dashboard should say when the available measures disagree. These are possible uses to investigate, not benefits the study has shown.
+## Where the original question went
 
-A rise in relative standing isn't proof that a student learned more. It might reflect how everyone else performed. That's why I don't want the answer to be "replace marks with ranks." I want to know when the two views disagree and what each one can actually tell us.
+In the [October pilot](RESULTS.md), marks and standing moved in opposite directions in **148 of 814** comparisons where both changed. The pilot used 20 histories, with 14 to 18 students in each matched group. The public files let you check the arithmetic of that table. Reconstructing it from marks would require [private records](DATA.md).
 
-**First results, October 31, 2026:** The published pilot used **20 histories transcribed from supplied report cards**. In **148 of 814 comparisons (18.2%)** where both measures changed, raw marks and relative standing moved in opposite directions. This is preliminary; [the full breakdown is here](RESULTS.md).
+The December paper studies what can be inferred when the links between two lists are missing. All its worked examples are fictional. The paper grew out of my [academic analytics project](../../projects/bangladesh-academic-analytics-system/README.md). The proposed display hasn't been evaluated with students.
 
-**Record update, November 14, 2026:** I have since checked **11 additional histories** originally entered from handwritten notes against their source records. This brings the observed research set to **31 student histories**. The working file also has **4 synthetic software-test histories**, which are not student observations. The published pilot results above still use only the original 20 histories and have not been recalculated with all 31.
+## Status and contributions
 
-## The first calculation
-
-I compared consecutive quizzes within the same subject, using students with a mark in both rounds to calculate their relative standing. The matched groups had between 14 and 18 students. The result is an early descriptive count, not a claim about everyone at NDC. I also checked the pattern with a minimum change threshold and standardized scores; details are in the [results note](RESULTS.md).
-
-Although I have checked the additional handwritten histories against their sources, I still need to rerun the comparisons using the full observed set and review the transcriptions carefully before drawing stronger conclusions. I haven't tested the dashboard interface with students yet.
-
-## Limits
-
-A lower average in the participating sample does **not** prove that a question paper was harder. Preparation, marking, syllabus coverage and sample composition can all matter. Standing in a volunteer sample is not an official NDC rank, and neither raw nor relative scores measure a student's true ability. A relative measure can be misleading too, especially when only a small or changing group of students is available.
-
-This is a study at one college. I won't use it to make claims about all Bangladeshi students.
-
-## The related software
-
-This question came out of building my **Bangladesh Academic Analytics System**, a Python/Flask project for storing academic histories and analyzing performance over time. It has modules for history, trends, risk, heuristic prediction and more. The research is a way to question an assumption behind parts of that work: that scores from different assessments can be compared directly.
-
-I've published a [source snapshot](../../projects/bangladesh-academic-analytics-system/README.md) without the local student data. The newest local changes aren't all in that copy.
-
-**Read:** [First results](RESULTS.md) · [Research website](https://rafidabd.github.io/Rafidabd/when-80/) · [Short abstract](BRIEF.md) · [Method and limitations](METHODS.md) · [About the records](DATA.md) · [Progress log](PROGRESS.md)
-
-*This is an early descriptive analysis, not a finished paper.*
+The tracker, the quiz experience and the original question are mine. I used ChatGPT to help develop the arguments, construct examples, write and test code, compare sources and draft the paper and documentation. The proofs await independent mathematical review. I haven't established priority for the interval result.

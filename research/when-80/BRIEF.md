@@ -8,12 +8,16 @@
 
 My academic analytics program once predicted I would score at least 80 on a mathematics quiz. I scored 65, the highest in my group. That result led me to ask whether falling marks always mean a student has fallen behind others taking the same assessments.
 
-For this first analysis, I transcribed quiz scores from report cards belonging to 20 students in Notre Dame College's HSC 2026 batch. I compared consecutive quizzes within the same subject and report period, keeping only students with numerical marks for both quizzes. I then compared each student's raw score change with the change in their percentile position among those same students, assigning tied scores a midpoint rank.
+For this first analysis, I transcribed quiz scores from the report cards of 20 students in Notre Dame College's HSC 2026 batch. I compared consecutive quizzes within the same subject and report period, keeping only students with numerical marks for both quizzes. I then compared each student's raw score change with the change in their percentile position among those same students, assigning tied scores a midpoint rank.
 
-Across 57 eligible quiz pairs, there were 936 matched comparisons of individual students' quiz marks. Both measures changed in 814; **148 (18.2%) moved in opposite directions**. With minimum changes of five marks and ten percentile points, the count was 79 of 628 qualifying comparisons (12.6%). Using standardized scores, it was 142 of 850 (16.7%).
+Across 57 eligible quiz pairs, there were 936 matched comparisons of individual students' quiz marks. In 814 cases both measures changed. They moved in **opposite directions in 148 of those cases (18.2%)**. With minimum changes of five marks and ten percentile points, the count was 79 of 628 qualifying comparisons (12.6%). Using standardized scores, it was 142 of 850 (16.7%).
 
 The finding shows a difference between two ways of describing progress in this small participating group. It does not establish examination difficulty or show that relative standing is more accurate or fairer. The observations repeat across the same students, and the sample is small and drawn from volunteers. No estimate for the whole population or significance test is claimed.
 
-**Record-status update, November 14, 2026:** The wider working file now contains 31 observed student histories: the 20 report-card histories used in this pilot and 11 handwritten-note histories subsequently checked against their source records. Four separately labeled synthetic entries are reserved for software testing and are not student observations. **The pilot figures above are unchanged and based on the original 20 histories, not all 31.** My next step is to rerun the analysis with the expanded observed sample, recheck the extraction, and think about how this result might change what my Bangladesh Academic Analytics System displays.
+## Follow-up · 19 December 2026
 
-[Read the results](RESULTS.md) · [Research overview](README.md) · [Method notes](METHODS.md) · [Research website](https://rafidabd.github.io/Rafidabd/when-80/)
+These figures describe the original 20 histories. The [data note](DATA.md) explains which records are included.
+
+The [working paper](manuscript/When80.pdf) asks a different question. If my standing falls twice, how few classmates could I leave out of all three quizzes to stop both drops? It uses fictional examples to study what I can still infer when I have two adjacent lists without names linking them.
+
+[Results](RESULTS.md) · [Overview](README.md) · [Methods](METHODS.md) · [Reproduce the paper](REPRODUCE.md)

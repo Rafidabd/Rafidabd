@@ -1,0 +1,18 @@
+# Python and local TeX builds
+__pycache__/
+*.py[cod]
+.venv/
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.out
+manuscript/*.xdv
+manuscript/*.synctex.gz
+
+# Keep any local inputs away from the public example code.
+private/
+*.csv
+*.xlsx
+*.xls
+*.ods
+*.sqlite*
+.env

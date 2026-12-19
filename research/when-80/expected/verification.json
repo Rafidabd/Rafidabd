@@ -1,0 +1,41 @@
+{
+  "gap_example_erase_minima": [
+    3,
+    1
+  ],
+  "no_focal_ties_1_to_8_peers": {
+    "classes": 12869,
+    "eligible": 8860,
+    "erase_both_finite_and_impossible": 168,
+    "erase_gaps": 0,
+    "erase_variable_finite_minimum": 1668,
+    "interval_and_flag_checks": 9928,
+    "reverse_both_finite_and_impossible": 80,
+    "reverse_gaps": 0,
+    "reverse_variable_finite_minimum": 310,
+    "table_pairs": 4964
+  },
+  "split_middle_marks_1_to_5_peers": {
+    "classes": 20348,
+    "eligible": 12000,
+    "erase_both_finite_and_impossible": 322,
+    "erase_gaps": 0,
+    "erase_variable_finite_minimum": 1310,
+    "interval_and_flag_checks": 19292,
+    "reverse_both_finite_and_impossible": 0,
+    "reverse_gaps": 0,
+    "reverse_variable_finite_minimum": 196,
+    "table_pairs": 9646
+  },
+  "ties_allowed_1_to_5_peers": {
+    "classes": 201375,
+    "eligible": 147144,
+    "erase_both_finite_and_impossible": 6174,
+    "erase_gaps": 982,
+    "erase_variable_finite_minimum": 14774,
+    "reverse_both_finite_and_impossible": 4066,
+    "reverse_gaps": 82,
+    "reverse_variable_finite_minimum": 4322,
+    "table_pairs": 84466
+  }
+}

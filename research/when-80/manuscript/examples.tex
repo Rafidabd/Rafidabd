@@ -1,0 +1,73 @@
+% The worked example exercises both the overlap logic and the construction.
+\topic{Worked example}{Eight classmates and 72 ways to pair them}{worked}
+I get 75 on all three quizzes. For each middle mark, the first and last marks are separate lists. Read across a row only to see the available marks. Their order does not tell us who scored what.
+
+\legend{Table 2}{The same two lists give eight distinct multisets of complete histories.}
+{\tabset
+\begin{tabularx}{\linewidth}{L{.84}L{1.06}L{1.06}L{1.04}}
+\topt\thd{Quiz 2}&\thd{Quiz 1 marks}&\thd{Quiz 3 marks}&\thd{Can vary}\\
+70&70, 70, 80&70, 80, 80&$V$\\\hline
+\rowcolor{wash}75&70, 75&75, 80&$D$\\\hline
+80&70, 70, 80&70, 70, 80&$U$\\\hline
+\end{tabularx}\par}
+
+Counting individual rows gives $3!\times 2!\times 3!=72$ matchings. My standing falls from $5\tfrac12$ to $4$ to $3\tfrac12$ in every one. One classmate enters a tie on the first step and one leaves a tie on the second. They may be the same person.
+
+\sub{Stopping both drops}
+For erasure, round up. Here $A=2$, $B=1$ and $P=Q=3$. The three blocks explain all the variation.
+
+\lead{Middle mark 70.} The $x$ values are $0,0,-1$ and the $y$ values are $0,1,1$. Of the two ones on the right, one or both can meet a zero on the left. This adds 1 or 2 to $V$.
+
+\lead{Middle mark 80.} The $x$ values are $1,1,0$ and the $y$ values are $-1,-1,0$. The zero on the right can meet a one or a zero. This adds 1 or 0 to $U$.
+
+\lead{Middle mark 75.} Each column has a zero and a one. This adds one each to $U$ and $V$, whether the ones meet ($D=1$) or miss ($D=0$).
+
+\begin{minipage}[c]{.53\linewidth}
+\RaggedRight
+Thus $U\in\{1,2\}$, $V\in\{2,3\}$ and $D\in\{0,1\}$. All eight combinations work. The minimum is $3-D+\max(0,2-U)$, independent of $V$ here.
+\end{minipage}\hfill
+\begin{minipage}[c]{.425\linewidth}
+{\tabset\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\linewidth}{L{1.26}C{.87}C{.87}}
+\topt\thd{Omissions}&\thd{$D=0$}&\thd{$D=1$}\\
+$U=1$&4&\ttie{3}\\\hline
+$U=2$&3&2\\\hline
+\end{tabularx}\par}
+\end{minipage}
+
+\textbf{Try the shaded 3.} With $U=1,V=2,D=1$, take $(1,1)$, $(1,-1)$ and $(0,1)$. Together they give $(2,1)$. The double already contributes to the second target, so I need just one $(0,1)$ row. There is only one available.
+
+\sub{Turning both drops into rises}
+For strict reversal, round down. The 75 block now contributes only zeros. The targets stay at 2 and 1, but $P=Q=2$, $D=0$, $U\in\{0,1\}$ and $V\in\{1,2\}$. Only $U=1,V=2$ reaches $U+V\geq 3$. The minimum is then four. Of the 72 matchings, 16 allow reversal and 56 make it impossible. These counts describe possibilities. I have no basis for assigning probabilities to the links.
+
+\topic{Counterexamples}{Three limits of the interval result}{limits}
+\sub{Two changes on just one step}
+My mark stays at 75. In both cases below my standing falls from 4 to 3 to 2. On the first step D and E both leave a tie with me. On the second step nobody enters or leaves one.
+
+\legend{Table 3}{The first and last columns of scores can be linked in just two essentially different ways.}
+{\tabset
+\begin{tabularx}{\linewidth}{L{1.06}R{.75}R{.75}R{1.22}R{1.22}}
+\topt\thd{Classmate}&\thd{Quiz 1}&\thd{Quiz 2}&\thd{Quiz 3, case I}&\thd{Quiz 3, case II}\\
+A&70&70&\tc{70}&\tc{80}\\\hline
+B&70&80&70&70\\\hline
+C&70&80&80&80\\\hline
+D&\ttie{75}&70&\tc{80}&\tc{70}\\\hline
+E&\ttie{75}&70&80&80\\\hline
+\end{tabularx}\par}
+
+The lists agree in both cases. Among the three who got 70 in the middle, only one ends at 70. Either it was A, or it was one of D and E, who started identically. Swapping B and C only exchanges names. Here the letters refer to classmates.
+
+\columnsTwo{\rust{Case I \quad / \quad Four must go}\par
+From first to last I lose ground against C, D and E and gain against nobody. To stop both drops, all three must go. B still causes a drop on the first step. Only A can stay.}
+{\lead{Case II \quad / \quad Two suffice}\par
+Leave out A and C. Against B, D and E I score 2 each time. One omission cannot work since it would have to remove a two-place loss and a classmate can account for at most one place.}
+
+The possible minima for erasure are $\{2,4\}$. Allowing even one more change on a single step can break the guarantee. Some lists with many changes still give an interval.
+
+\sub{Restricted links, even without ties}
+I still get 75. Keep one peer with $(90,90,90)$. Four others have 70 in the middle, with first marks $(80,60,81,61)$ and last marks $(82,62,83,63)$ in the listed order. Anyone among these four beating me at either end must go to erase the rise and fall. All others can stay.
+
+Suppose each first mark may link only to the last mark in its own position or the next, wrapping around. Once one moves, all must move. The two matchings give minima of 2 and 4. Free matching also allows the last marks $(82,83,62,63)$ in order, giving 3.
+
+\sub{The count of successful sets can skip a value}
+Four peers get 70 in the middle. On each outer quiz one gets 80 and three get 70. If the same person gets both 80s, omit them and any other peer. If two different people get the 80s, both must go. The minima are 1 and 2, yet the number of successful two-person sets is 3 or 1, never 2.

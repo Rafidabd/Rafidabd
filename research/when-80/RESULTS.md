@@ -1,40 +1,26 @@
 # When 80 Doesn't Mean the Same
-## First results, October 31, 2026
 
-I started this after my academic analytics program predicted at least 80 for my next mathematics quiz. I scored 65, the highest mark in my group. It made me wonder how often a change in marks tells a different story from a change in relative standing.
+## October 31, 2026 · Pilot results
 
-I've now compared report card histories from 20 students in Notre Dame College's HSC 2026 batch. It's a small, preliminary analysis, but I finally have a number for the question I started with.
+My academic analytics program predicted at least 80 for my next maths quiz. I got 65, the highest mark in my group. How often would the direction of a mark tell a different story from the direction of a student's standing?
 
-**In 148 of 814 comparisons (18.2%), the raw mark and relative standing moved in opposite directions.**
+**In 148 of 814 comparisons (18.2%) where both measures changed, they moved in opposite directions.** In 36, the mark fell and standing rose. In 112, the mark rose and standing fell.
 
-Of those 148 cases, 36 involved a lower raw mark but higher relative standing. The other 112 involved a higher raw mark but lower standing.
+The same people contributed multiple observations. These are counts of comparisons in a volunteer group at Notre Dame College, Dhaka, HSC 2026.
 
-These are *repeated comparisons for individual students across quizzes*, not different students. The same student appears across several subjects and rounds.
+### How 936 became 814
 
-### What I compared
-
-I used consecutive quiz rounds within the same subject and report period: Term, Sent Up I or Sent Up II. Each comparison uses only students who had numerical marks for **both** quizzes. I calculated their percentile standing within that same group for each quiz, assigning tied scores a midpoint rank.
-
-I kept the individual quiz marks separate from NDC's weighted report card totals. I didn't use official across the whole college places as quiz ranks, and I didn't mix first year and second year papers into the same comparison.
+I compared consecutive quizzes within a subject and report period, keeping the same students at both ends of each pair. I used individual quiz marks and assigned tied scores a midpoint percentile. I excluded weighted totals that reused earlier work.
 
 | Measure | Count |
 | --- | ---: |
-| Students with report cards available | 20 |
+| Histories transcribed from supplied report cards | 20 |
 | Comparable consecutive quiz pairs | 57 |
-| Students in each matched group | 14 to 18 |
-| Matched comparisons of individual students' quiz marks | 936 |
-| Cases where both measures changed | 814 |
-| Opposite direction changes | 148 (18.2%) |
-
-The other 122 comparisons had no change in at least one measure, so I left them out of the 18.2% denominator.
-
-### A Mathematics example
-
-In one first year Mathematics pair, a student went from **44 in Quiz 2 to 40 in Quiz 3**. Within the 17 students whose marks were available for both quizzes, that student's percentile standing moved from **29.4% to 64.7%**.
-
-The matched group's average fell from **56.9 to 33.6** between those quizzes. The student's mark fell, but their position within the same group improved.
-
-That doesn't prove Quiz 3 was harder. I can't separate paper difficulty from preparation, marking or other changes using these marks alone.
+| Students per matched group | 14 to 18 |
+| Student comparisons across those pairs | 936 |
+| Flat mark, flat standing or both | 122 |
+| Both measures changed | 814 |
+| Opposite directions | 148 (18.2%) |
 
 ### Results by subject
 
@@ -48,24 +34,35 @@ That doesn't prove Quiz 3 was harder. I can't separate paper difficulty from pre
 | Chemistry | 24 | 126 | 19.0% |
 | Biology | 17 | 127 | 13.4% |
 
-ICT has fewer usable quiz comparisons because several quiz columns weren't used. These percentages describe the available comparisons; they don't show that one subject is inherently harder than another.
+The subject counts add to 148 out of 814. ICT had fewer usable comparisons because several quiz columns weren't used. These figures do not establish differences in subject difficulty.
 
-### Checking the result another way
+### Two sensitivity checks
 
-I repeated the count after requiring a raw score change of at least **5 marks** and a percentile change of at least **10 percentage points**. There were still **79 cases with changes in opposite directions among 628 qualifying comparisons (12.6%)**.
+| Comparison | Opposite changes | Qualifying comparisons | Share |
+| --- | ---: | ---: | ---: |
+| At least five marks and ten percentile points of change | 79 | 628 | 12.6% |
+| Standardized scores in place of percentiles | 142 | 850 | 16.7% |
 
-Using standardized scores instead of percentiles gave **142 cases with changes in opposite directions among 850 comparisons where both measures changed (16.7%)**. The two standing measures can treat ties and score distributions differently, which is why their counts aren't identical.
+The second check uses the spread of marks in the matched group. Standardized scores and percentiles needn't change in the same cases, so the denominators differ.
+
+### Five fictional students
+
+Here is a way to check the calculation without sharing anyone's report card. This example is separate from the pilot.
+
+| Student | First quiz | Next quiz |
+| --- | ---: | ---: |
+| Me | 70 | 60 |
+| A | 60 | 40 |
+| B | 80 | 50 |
+| C | 90 | 55 |
+| D | 100 | 80 |
+
+My mark fell by ten. On the first quiz I was above one classmate, and on the next I was above three. Counting half for my own mark gives a midpoint percentile of **30** on the first quiz and **70** on the next. [Run the example](REPRODUCE.md).
 
 ### What I take from this
 
-For these students and quizzes, a raw score trend sometimes leaves out what happened in the rest of the participating group. That's enough for me to question a dashboard that shows only a rising or falling mark.
+A lower mark can leave out what happened to the rest of the group. Higher standing alone can't tell me that I learned more. The matched group gives no official college rank, and repeated observations are dependent.
 
-It isn't enough to say relative standing is fairer, or that a falling mark means the exam was harder. A volunteer group's standing isn't an official NDC rank. This pilot uses only 20 histories, some incomplete; its results may change when I review the extraction and rerun the analysis using the expanded observed dataset. Also, repeated comparisons from the same people aren't independent observations, so I'm not using this percentage as a population estimate or claiming statistical significance.
+**December 19 update.** The published counts above still use the original 20 histories. The [data note](DATA.md) explains the additional records and why only totals are public. The illustration above now uses fictional marks.
 
-**Record status, November 14, 2026:** I have 31 observed student histories: **20 transcribed from supplied report cards** and **11 entered from handwritten notes and subsequently checked against their source records**. The working file also contains **4 synthetic test histories**, which are not student observations. The 35 total working-file entries must not be described as 35 participants. This October 31 pilot calculation uses only the **original 20 report-card histories**; the 11 additional verified histories and four synthetic examples were not included in these results.
-
-This is a first descriptive result, not a finished paper. My next step is to rerun the comparisons with the 31 observed student histories, check the extraction with a second pass, look more carefully at missing marks and ties, and see whether showing both measures actually makes my analytics software easier to understand.
-
-*The underlying report cards and individual student marks are private.*
-
-[Research overview](README.md) · [Method notes](METHODS.md) · [About the data](DATA.md)
+[Overview](README.md) · [Pilot abstract](BRIEF.md) · [Methods](METHODS.md) · [Three-quiz paper](manuscript/When80.pdf)

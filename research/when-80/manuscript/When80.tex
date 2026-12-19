@@ -1,0 +1,100 @@
+% XeLaTeX. Compile twice from the directory containing this file.
+\documentclass[11pt,a4paper]{article}
+\usepackage[left=21.5mm,right=21.5mm,top=20.3mm,bottom=20.5mm,
+ headheight=24pt,headsep=10pt,footskip=30pt]{geometry}
+\usepackage{fontspec,amsmath,unicode-math}
+\usepackage[table]{xcolor}
+\usepackage{booktabs,tabularx,array,ragged2e,tikz,fancyhdr,hyperref}
+\setmainfont{IBMPlexSans}[Path=fonts/,Extension=.ttf,
+    UprightFont=*_400Regular,BoldFont=*_700Bold,ItalicFont=*_400Regular_Italic,
+    BoldItalicFont=*_700Bold_Italic,Ligatures=TeX]
+\newfontfamily\headface{Lora}[Path=fonts/,Extension=.ttf,
+    UprightFont=*_400Regular,BoldFont=*_700Bold,ItalicFont=*_400Regular_Italic,
+    BoldItalicFont=*_700Bold_Italic,Ligatures=TeX]
+\setmathfont{Latin Modern Math}
+\definecolor{ink}{HTML}{142F39}
+\definecolor{jade}{HTML}{006555}
+\definecolor{note}{HTML}{405B62}
+\definecolor{iron}{HTML}{A23F20}
+\definecolor{linec}{HTML}{B8CCC8}
+\definecolor{wash}{HTML}{E5F3EE}
+\definecolor{apricot}{HTML}{FBEAE1}
+\hypersetup{pdftitle={When 80 Doesn't Mean the Same},pdfauthor={Rafid Abdullah},
+pdfsubject={Common omissions in rank trajectories from two adjacent score lists},
+pdfkeywords={rank sensitivity, ties, matching, discrete optimization, contingency tables},
+colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,bookmarksopen=true,
+pdfdisplaydoctitle=true,pdfstartview=FitH}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt}
+\setlength{\tabcolsep}{7pt}
+\setlength{\abovedisplayskip}{7pt}
+\setlength{\belowdisplayskip}{7pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{6pt}
+\setlength{\jot}{4pt}
+\setlength{\emergencystretch}{2em}
+\hyphenpenalty=10000
+\lefthyphenmin=3
+\righthyphenmin=3
+\renewcommand{\arraystretch}{1.28}
+\newcommand{\edition}{19 December 2026}
+\newcommand{\runningtitle}{Working paper}
+\newcommand{\idline}[1]{{\fontsize{8.15}{10}\selectfont\bfseries\addfontfeatures{LetterSpace=9}\MakeUppercase{#1}}}
+\newcommand{\tagline}[1]{\textcolor{jade}{\idline{#1}}}
+\newcommand{\lead}[1]{\textcolor{jade}{\textbf{#1}}}
+\newcommand{\rust}[1]{\textcolor{iron}{\textbf{#1}}}
+\newcommand{\No}[1]{\ifnum#1<10 0\fi\number#1}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\color{jade}\idline{When 80 Doesn’t Mean the Same}}
+\fancyhead[R]{\color{note}\idline{\runningtitle}}
+\fancyfoot[L]{\color{note}\fontsize{9}{11}\selectfont Rafid Abdullah\quad\textcolor{linec}{/}\quad\edition}
+\fancyfoot[R]{\color{jade}\fontsize{9}{11}\selectfont\bfseries\No{\value{page}}\hspace{6pt}\textcolor{linec}{/}\hspace{6pt}\pageref*{end}}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{jade}\leaders\hrule height .65pt\hfill}}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{linec}\leaders\hrule height .55pt\hfill}\vskip6pt}
+\fancypagestyle{start}{\fancyhead[L]{\color{jade}\idline{BAAS\quad / \quad Mathematical methods}}
+\fancyhead[R]{\color{note}\idline{Working paper\quad / \quad\edition}}}
+\newcommand{\topic}[3]{\clearpage\renewcommand{\runningtitle}{#1}%
+  \pdfbookmark[1]{#2}{#3}\phantomsection\label{#3}%
+  {\headface\fontsize{23.6}{29}\selectfont\color{ink}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\headface\color{ink}\fontsize{15.5}{20}\selectfont #1\par}\nobreak}
+\newcommand{\legend}[2]{\par\vspace{2pt}{\tagline{#1}\hspace{7pt}{\color{note}\fontsize{9.5}{12.5}\selectfont #2\par}}\nobreak}
+\newcommand{\aside}[1]{\par{\color{note}\fontsize{9.8}{13.2}\selectfont #1\par}}
+\newcommand{\dividehere}{\par\vspace{4pt}{\color{linec}\hrule height .6pt}\vspace{4pt}}
+\newcommand{\banner}[2]{\par\begingroup\setlength{\fboxsep}{10pt}%
+ \colorbox{wash}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}
+ \setlength\parskip{4pt}\RaggedRight\tagline{#1}\par #2\end{minipage}}\par\endgroup}
+\newcommand{\mathband}[1]{\par\begingroup\setlength{\fboxsep}{8.3pt}%
+ \colorbox{wash}{\makebox[\dimexpr\linewidth-2\fboxsep\relax]{\color{jade}\large$\displaystyle #1$}}\par\endgroup}
+\newcolumntype{L}[1]{>{\hsize=#1\hsize\linewidth=\hsize\RaggedRight\arraybackslash}X}
+\newcolumntype{R}[1]{>{\hsize=#1\hsize\linewidth=\hsize\raggedleft\arraybackslash}X}
+\newcolumntype{C}[1]{>{\hsize=#1\hsize\linewidth=\hsize\centering\arraybackslash}X}
+\newcommand{\topt}{\rowcolor{ink}}
+\newcommand{\thd}[1]{{\leavevmode\color{white}\fontsize{10.1}{13.6}\selectfont\bfseries #1}}
+\newcommand{\tc}[1]{\cellcolor{apricot}\rust{#1}}
+\newcommand{\ttie}[1]{\cellcolor{wash}\lead{#1}}
+\newcommand{\tabset}{\arrayrulecolor{linec}\setlength{\arrayrulewidth}{.42pt}}
+\newcommand{\pg}[1]{\hyperref[#1]{p.\,\pageref*{#1}}}
+\newcommand{\lit}[1]{\hyperlink{ref#1}{[#1]}}
+\newcommand{\Nset}{\mathcal{K}}
+\newcommand{\focal}{\star}
+\newcommand{\credit}{h}
+\newcommand{\br}[1]{\left[#1\right]}
+\newcommand{\vect}[2]{(#1,#2)}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\ceil}[1]{\lceil#1\rceil}
+\newcommand{\floor}[1]{\lfloor#1\rfloor}
+\newcommand{\oo}{\infty}
+\newcommand{\innerlabel}[1]{\textcolor{note}{\fontsize{9.3}{11}\selectfont #1}}
+\newcommand{\columnsTwo}[2]{\par\noindent\begin{minipage}[t]{.47\linewidth}
+  \RaggedRight\setlength{\parskip}{4pt}#1\end{minipage}\hfill
+  \begin{minipage}[t]{.48\linewidth}\RaggedRight\setlength{\parskip}{4pt}#2\end{minipage}\par}
+\begin{document}
+\color{ink}\RaggedRight\raggedbottom\fontsize{11.55}{16.15}\selectfont
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{5pt}
+\input{opening}
+\input{proof}
+\input{examples}
+\input{validation}
+\end{document}

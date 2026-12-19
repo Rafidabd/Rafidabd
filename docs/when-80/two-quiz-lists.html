@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can one classmate change both steps? · When 80 Doesn't Mean the Same</title>
+<meta name="color-scheme" content="light">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f9f8f2;color:#17333a;font:16px/1.48 system-ui,"Segoe UI",Arial,sans-serif}
+main{width:94%;max-width:970px;margin:auto;padding:22px 0 28px}header,footer,.bar,.row,.panelHead{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{border-bottom:1px solid #b0c3bf;padding:0 0 13px}
+.kicker{font:600 12px ui-monospace,monospace;letter-spacing:.07em;color:#116556;text-transform:uppercase}
+h1,h2,h3{font:normal 42px/1.1 Georgia,serif;letter-spacing:-.025em;margin:22px 0 10px}h2{font-size:26px;margin:0}h3{font-size:21px;margin:17px 0 7px}
+p{margin:7px 0 15px}.lede{font-size:17px;max-width:830px}.bar{border-top:1px solid #c3d2ce;border-bottom:1px solid #c3d2ce;padding:12px 0;flex-wrap:wrap;margin:19px 0 16px}
+.row{justify-content:flex-start;flex-wrap:wrap;gap:7px}button{font:600 14px/1.2 system-ui,"Segoe UI",Arial,sans-serif;color:inherit;background:transparent;border:1px solid #9fb4ae;border-radius:7px;min-height:40px;min-width:45px;padding:8px 13px;cursor:pointer}
+button[aria-pressed=true]{background:#153e3b;color:white;border-color:#153e3b}
+button:hover:not(:disabled){box-shadow:0 0 0 2px #9cc5ba}button:focus-visible,summary:focus-visible{outline:3px solid #ba592c;outline-offset:2px}button:disabled{opacity:.38;cursor:default}button#reset{border:none;text-decoration:underline;text-underline-offset:3px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{--tone:#096650;--bg:#e3f2e9;border:1px solid #c6d4ce;background:#fffefa;padding:16px 20px 14px;border-radius:12px;min-width:0}article+article{--tone:#9c4125;--bg:#f8e6da}
+.panelHead{color:var(--tone);margin-bottom:8px}.badge{font-size:12px;font-weight:650;color:var(--tone);background:var(--bg);padding:4px 9px;border-radius:5px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:4px 8px;border-bottom:1px solid #dce3df}
+th:first-child{text-align:left}thead{color:#4a6264}tbody tr:first-child{font-weight:700;background:#f1f5f2}td.swapped{color:var(--tone);font-weight:700;background:var(--bg)}
+.omitted{text-decoration:line-through;opacity:.75}
+svg{display:block;width:100%;height:auto;color:var(--tone);font:14px system-ui,"Segoe UI",Arial,sans-serif;overflow:visible}.caption{font-size:13px;color:#415958}.out{border-top:1px solid #d9e2db;min-height:44px;padding-top:10px;line-height:1.38;font-size:14px}.out strong{color:var(--tone)}
+#hint{margin:15px 0;padding:13px 16px;background:#e6efeb;border-left:3px solid #0d7163;min-height:50px}
+details{border-top:1px solid #c5d2ce;padding:13px 0}summary{cursor:pointer;font-weight:600}
+footer{border-top:1px solid #b0c3bf;border-bottom:0;padding-top:14px;color:#516464;font-size:12px}code{font-size:14px;white-space:normal}#count{font-size:13px;color:#496064}
+@media(max-width:700px){main{padding-top:14px}.grid{gap:7px}h1{font-size:31px}article{padding:12px 7px 10px}.panelHead{align-items:flex-start;flex-direction:column;gap:7px}h2{font-size:22px}.kicker{font-size:10px;letter-spacing:.02em}.lede{font-size:15px}td,th{font-size:12px;padding:5px 2px}.badge{font-size:11px;padding:3px 5px}svg{font-size:22px}.out{font-size:13px}#hint{font-size:14px}header,footer{flex-wrap:wrap;gap:5px}.bar{gap:6px;padding:7px 0}.row{gap:4px}button{min-height:42px;min-width:39px;padding:6px 9px}.row b{font-size:13px}.caption{font-size:12px}}
+.row{gap:0}.row button{margin:3px 0 3px 7px}.bar{row-gap:6px}
+svg text{paint-order:stroke;stroke:#fffefa;stroke-width:3px;stroke-linejoin:round}
+@media(max-width:700px){
+ main{width:95%}
+ svg{font-size:29px}
+ .row button{margin-left:5px}
+ .out strong{display:inline-block}
+ .out strong span{white-space:nowrap}
+ .panelHead h2{margin-bottom:4px}
+ #count{padding-top:4px}
+ td,th{font-size:11px}
+ .badge{font-size:10px}
+}
+@media(max-width:355px){
+ .grid{grid-template-columns:1fr}
+ .panelHead{flex-direction:row;align-items:center}
+ td,th{font-size:13px}
+ svg{font-size:17px}
+ .row button{padding:7px 5px;min-width:34px}
+}
+</style></head>
+<body><main>
+<header><div class="kicker">When 80 doesn’t mean the same &nbsp; / &nbsp; BAAS</div><div class="kicker">Page 3 · Fictional example</div></header>
+<h1>Can one classmate change both steps?</h1>
+<p class="lede">Say I get 75 three times. My percentile rises, then falls. A and B both get 70 on Quiz 2. Swap their last marks and watch what happens when you leave out the same person from every quiz.</p>
+<noscript><p>Enable JavaScript to change the group, or use the printed example on page 3.</p></noscript>
+<div class="bar"><div class="row" role="group" aria-label="Classmates to omit from all three quizzes">
+<b>Leave out</b><button data-i="1" aria-pressed="false">A</button><button data-i="2" aria-pressed="false">B</button><button data-i="3" aria-pressed="false">C</button><button id="reset">Reset</button>
+</div><span id="count"></span></div>
+<div class="grid"><article id="left"></article><article id="right"></article></div>
+<div id="hint" aria-live="polite"></div>
+<details><summary>Why do both classes give the same two lists?</summary>
+<p>Hide the names and sort the pairs. The two lists below describe either class.</p>
+<p><code>Quiz 1 → 2 &nbsp; (70,70) &nbsp; (80,70) &nbsp; (90,90)</code><br><code>Quiz 2 → 3 &nbsp; (70,70) &nbsp; (70,80) &nbsp; (90,90)</code></p>
+<p>Two people share that middle 70. The first list says someone moved from 80 to 70. The second says someone moved from 70 to 80. Either the same person made both moves, or two different people did. Both explanations fit every pair.</p>
+</details>
+<details><summary>How do I read the graph?</summary>
+<p>Each graph shows my percentile on a scale from 0 to 100. The dashed line marks 50. Count one for each mark below 75 and half for each tie, including my own. Divide by the number of people still shown and multiply by 100. The labels round to one decimal where needed. The checks use unrounded counts.</p>
+<p>Erasing both means the first step stops rising and the second stops falling. Each can go flat or reverse. For this example, a successful omission makes both flat. At least one classmate must stay. A flat line only describes my standing among those still on the graph.</p>
+</details>
+<footer><span>Rafid Abdullah · Developed with ChatGPT</span><span>Works offline · Fictional marks only</span></footer>
+</main><script>
+const students=['Me','A','B','C'], excluded=new Set(), qs=[0,1,2];
+const classes=[[[75,75,75],[80,70,80],[70,70,70],[90,90,90]],[[75,75,75],[80,70,70],[70,70,80],[90,90,90]]];
+const buttons=[...document.querySelectorAll('[data-i]')];
+function calc(roster,omit){
+ const group=roster.filter((v,i)=>!omit.has(i));
+ const h=qs.map(j=>group.reduce((sum,row)=>sum+(row[j]<75?2:row[j]===75?1:0),0));
+ return {pct:h.map(a=>50*a/group.length),rise:h[1]>h[0],fall:h[2]<h[1]};
+}
+function pretty(value){return (Math.round(value*10)/10)+'%'}
+function panel(group,index){
+ const o=calc(group,excluded),n=['I','II'][index], count=Number(!o.rise)+Number(!o.fall);
+ const data=group.map((row,i)=>'<tr class="'+(excluded.has(i)?'omitted':'')+'"><th scope="row">'+students[i]+(excluded.has(i)?' <small>out</small>':'')+'</th>'+row.map((v,j)=>'<td class="'+(j===2&&(i===1||i===2)?'swapped':'')+'">'+v+'</td>').join('')+'</tr>').join('');
+ const points=o.pct.map((v,i)=>[57+138*i,149-v*1.24]);
+ let chart='<svg viewBox="0 0 390 184" role="img" aria-label="My percentiles '+o.pct.map(pretty).join(', ')+'"><path d="M24 25H366 M24 149H366" stroke="#d0dcd7"/><path d="M24 87H366" stroke="#b6c8c0" stroke-dasharray="5 4"/><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>';
+ points.forEach(([x,y],j)=>{chart+='<circle cx="'+x+'" cy="'+y+'" r="5.2" fill="currentColor"/><text x="'+x+'" y="'+(y-12)+'" text-anchor="middle" font-weight="700" fill="currentColor">'+pretty(o.pct[j])+'</text><text x="'+x+'" y="175" text-anchor="middle" fill="#415958">Q'+(j+1)+'</text>'});
+ const outcome=count===2?'Both arrows erased':count===0?'Both arrows remain':o.rise?'Only the rise remains':'Only the fall remains';
+ const el=document.querySelectorAll('article')[index];
+ el.innerHTML='<div class="panelHead"><h2>Class '+n+'</h2><span class="badge">'+outcome+'</span></div><table aria-label="Fictional scores in class '+n+'"><thead><tr><th>Who</th><th>Q1</th><th>Q2</th><th>Q3</th></tr></thead><tbody>'+data+'</tbody></table>'+chart+'</svg><div class="out"><strong>Fewest to <span>omit &nbsp; '+(index+1)+'</span></strong><br>'+(index?'A accounts for the rise. B accounts for the fall.':'A accounts for the rise and the fall.')+'</div>';
+}
+function render(){
+ buttons.forEach(b=>{const chosen=excluded.has(+b.dataset.i);b.setAttribute('aria-pressed',String(chosen));b.disabled=!chosen&&excluded.size===2});
+ document.querySelector('#count').textContent=(4-excluded.size)+' people in each graph · Keep at least one peer';
+ classes.forEach(panel);
+ let a=excluded.has(1),b=excluded.has(2),c=excluded.has(3);
+ document.querySelector('#hint').textContent=a&&b?'Both lines are flat. Only C stays with me, so I am below C on every quiz.':a?'Class I is flat. In class II, B still passes me on Quiz 3, so the fall survives. '+(c?'Restore C and leave out B too.':'Now leave out B as well.'):b?'Class I still has A’s two crossings. In class II, leaving out B removes the fall alone.':c?'C stays above me on all three quizzes. Leaving C out changes every percentile but neither direction.':'Try A first. Compare the two graphs, then leave out B as well.';
+}
+buttons.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(excluded.has(i))excluded.delete(i);else if(excluded.size<2)excluded.add(i);render()});
+document.querySelector('#reset').onclick=()=>{excluded.clear();render()};render();
+</script></body></html>

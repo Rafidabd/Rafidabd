@@ -1,0 +1,150 @@
+% Opening argument, rank definition and two versions of the same lists
+\thispagestyle{start}
+\pdfbookmark[1]{When 80 Doesn't Mean the Same}{opening}
+{\headface\fontsize{29}{35}\selectfont When 80 Doesn’t Mean the Same\par}
+{\headface\itshape\color{jade}\fontsize{13.5}{18}\selectfont
+How much does my rank depend on who took the quiz?\par}
+\vspace{2pt}
+\textbf{Rafid Abdullah}\quad\textcolor{note}{Notre Dame College, Dhaka, Bangladesh}
+\dividehere
+{\fontsize{10.7}{14.35}\selectfont\lead{Abstract.}
+One list gives marks for the first two quizzes, another for the last two. If I lose the names, I can still plot my rank. What I can lose is the answer to a question I want my tracker to handle. How few classmates can I leave out of all three quizzes to stop both movements in rank? I give sharp bounds for the number of successful sets of each size. I then show that the attainable finite minima fill an integer interval if at most one classmate enters or leaves a tie with me on each step. Two tie changes on one step can leave a gap. The analysis uses constructed examples.\par}
+\sub{The mark I got wrong}
+My tracker predicted at least 80 on my next maths quiz. I got 65. It was the highest mark in my group.
+
+Even if the tracker had predicted 65 exactly, I still wouldn’t have known that last part. I wanted a second line on the graph showing where I stood. The first problem was deciding where to put the middle dot.
+
+\legend{Figure 1}{The same 75 on Quiz 2 gets two positions if the group changes.}
+\begin{minipage}[c]{.415\linewidth}
+\tabset\fontsize{10.3}{13.4}\selectfont
+\setlength{\tabcolsep}{5.1pt}
+\begin{tabularx}{\linewidth}{L{1.3}R{.9}R{.9}R{.9}}
+\topt \thd{Student}&\thd{Q1}&\thd{Q2}&\thd{Q3}\\
+\rowcolor{wash}\textbf{Me}&75&75&75\\\hline
+A&70&75&80\\\hline
+B&82&83&85\\\hline
+C&90&60&NA\\\hline
+D&NA&90&60\\\hline
+\end{tabularx}
+\end{minipage}\hfill
+\begin{minipage}[c]{.54\linewidth}
+\centering\begin{tikzpicture}[x=1pt,y=1pt,font=\fontsize{9}{10}\selectfont]
+\path[use as bounding box] (0,0) rectangle (246,115);
+\foreach \y in {35,68,101}{\draw[linec,line width=.4pt] (25,\y)--(221,\y);}
+\draw[jade,line width=1.65pt] (26,68)--(123,101);
+\draw[iron,line width=1.65pt] (123,35)--(220,68);
+\foreach \x/\y/\co in {26/68/jade,123/101/jade,123/35/iron,220/68/iron}{
+\fill[\co] (\x,\y) circle(2.8pt);}
+\node[above,text=jade] at (26,71) {37.5\%};
+\node[right,text=jade] at (127,101) {50\%};
+\node[below right,text=iron] at (122,35) {25\%};
+\node[above,text=iron] at (220,71) {37.5\%};
+\node[text=jade,rotate=18.8] at (76,96) {\bfseries A, B, C};
+\node[text=iron,rotate=18.8] at (173,64) {\bfseries A, B, D};
+\foreach \x/\q in {26/1,123/2,220/3}{\node[text=note] at (\x,10){Q\q};}
+\end{tikzpicture}
+\end{minipage}
+\aside{NA means the score is missing. Each segment includes me and the three classmates named on it.}
+
+For my percentile, I count one for each lower mark and half for every tie, including my own. I divide by the group size and multiply by 100. With A, B and C, my percentile rises from 37.5\% to 50\%. With A, B and D, it rises from 25\% to 37.5\%.
+
+Averaging the two middle values gives 37.5\%. That counts A, B and me twice, but C and D only once. Counting everyone once gives 40\%. Which of those numbers belongs on my graph?
+
+\textbf{Keep just A, B and me on all three quizzes.} A starts below me, ties me and then passes me. My percentile falls twice, from 50\% to 33.3\% to 16.7\%. Both rising segments were right for their own groups. Neither told me what happened in the group that stayed.
+
+\vfill
+\aside{This working paper grew out of my Bangladesh Academic Analytics System (BAAS). The quiz that prompted it is a personal recollection. All numerical examples below are fictional. For contributions and scope, see \pg{discussion}.}
+
+\topic{Question}{Why can’t the answer be two?}{gap}
+Suppose I have settled on a fixed group. I know my three marks. For my classmates I have a list of score pairs for Quizzes 1 and 2 and another for Quizzes 2 and 3. I have no names connecting the two lists.
+
+In the example below my percentile falls from 80\% to 70\% to 60\%. I want to know the smallest number of classmates I can leave out so that neither step is still a fall. \textbf{I have to omit the same people throughout, and at least one classmate must stay.}
+
+\legend{Table 1}{Only C and D exchange their final marks. The last two columns are alternatives.}
+{\tabset
+\begin{tabularx}{\linewidth}{L{1.06}R{.75}R{.75}R{1.22}R{1.22}}
+\topt\thd{Student}&\thd{Quiz 1}&\thd{Quiz 2}&\thd{Quiz 3, case I}&\thd{Quiz 3, case II}\\
+\rowcolor{wash}\textbf{Me}&75&75&75&75\\\hline
+A&70&70&70&70\\\hline
+B&70&70&75&75\\\hline
+C&70&75&\tc{70}&\tc{80}\\\hline
+D&75&75&\tc{80}&\tc{70}\\\hline
+\end{tabularx}\par}
+
+Cover the names. On the right, the two rows starting with 75 end in 70 and 80 in both cases. On the left, C and D both end in 75. Either matching is possible. Matching A and B differently just renames them, since they started with identical pairs.
+
+\columnsTwo{\rust{Case I}\par{\headface\large Three classmates}\par
+Only C accounts for the first drop. After C goes, I still lose half a place to B and half to D on the second step. Both must go. With just A and me, I stay at 75\%.}
+{\lead{Case II}\par{\headface\large One classmate}\par
+Take C out. On the last quiz the half-place I lose to B cancels the half-place I gain from D. With A, B and D, I stay at 75\% on all three quizzes.}
+\dividehere
+\textbf{Could I leave out A and C in case II?} Yes. With B and D I stay at $66\tfrac23\%$. But C alone already works. The possible \emph{minimum} sizes are therefore $\{1,3\}$. Two is a successful size in one case and the minimum in neither.
+
+Four classmates are the fewest that can produce such a gap. With three, keeping at least one leaves only two possible positive sizes, 1 and 2.
+
+\sub{What information is missing?}
+Throughout the paper, the two lists must come from the same complete roster. Each occurrence of a middle mark in one list must be paired with exactly one occurrence of that same mark in the other list. I allow every such pairing, independently for each distinct middle mark.
+
+Matching totals alone cannot establish that the rosters agree. Figure 1 is an example of why I would check the roster before using the method.
+
+\topic{Model}{A single set of omissions}{model}
+Let $m\geq 1$ be the number of classmates, with my own row removed from both lists. For classmate $i$ on quiz $j$, let $h_{ij}$ be 1 when the mark is below mine, $\tfrac12$ for a tie with me, and 0 when it is above. For a nonempty set $R$ of classmates who stay, my percentile is
+\begin{equation}
+   p_j(R)=\frac{100}{1+|R|}\left(\frac12+\sum_{i\in R}h_{ij}\right).
+   \label{eq:pct}
+\end{equation}
+The denominator changes when I leave people out. It is still the same on all three quizzes. The sign of each movement depends only on the change in the sum of peer credits. I call that sum my \emph{standing} in places.
+
+\sub{Two numbers per classmate}
+Let $\Delta_1,\Delta_2$ be the two changes in standing with everyone present. Assume both are nonzero. Write $s=\operatorname{sign}(\Delta_1)$ and $t=\operatorname{sign}(\Delta_2)$. For a row of credits $(a_i,b_i,c_i)$ define
+\begin{equation}
+ \alpha_i=s(b_i-a_i),\qquad \beta_i=t(c_i-b_i).
+ \label{eq:oriented}
+\end{equation}
+Positive entries support the original direction. The first list fixes all the $\alpha_i$ and the second fixes all the $\beta_i$. Matching rows determines which two numbers belong to one person.
+
+For an omitted set $S$ of size less than $m$, put $X=\sum_{i\in S}\alpha_i$ and $Y=\sum_{i\in S}\beta_i$. In the original directions the remaining changes are $|\Delta_1|-X$ and $|\Delta_2|-Y$. I use two rules.
+\par{\tabset
+\begin{tabularx}{\linewidth}{L{.60}L{1.06}L{1.34}}
+\topt\thd{Rule}&\thd{Conditions on omissions}&\thd{What is left}\\
+\textbf{Erase}&$X\geq|\Delta_1|,\quad Y\geq|\Delta_2|$&Each step is flat or reversed.\\\hline
+\textbf{Reverse}&$X>|\Delta_1|,\quad Y>|\Delta_2|$&Both steps reverse strictly.\\\hline
+\end{tabularx}\par}
+For a matching $\pi$ and one chosen rule, let $K(\pi)$ be the smallest successful size. Set $K(\pi)=\infty$ if no proper subset works. I will report the set $\Nset$ of finite minima and, separately, whether $\infty$ can occur.
+
+\sub{Why checking the two steps separately fails}
+I score 75 each time. One classmate scores $(90,90,90)$. Compare two ways to match the other two, who both scored 70 in the middle.
+\[
+\begin{array}{c@{\quad}cc@{\qquad}c}
+  &\text{First peer}&\text{Second peer}&\text{Minimum to erase}\\[2pt]
+ \text{I}&(80,70,80)&(70,70,70)&1\\
+ \text{II}&(80,70,70)&(70,70,80)&2
+\end{array}
+\]
+My percentile is 37.5\%, 62.5\%, 37.5\% either way. In I, the first peer contributes $(1,1)$. In II, the contributions split into $(1,0)$ and $(0,1)$. Each step alone needs just one omission. Repeat the two variable rows $r$ times in each case and keep a single peer at 90. The joint minima grow to $r$ and $2r$.
+
+\topic{Result 1}{Sharp bounds from the two lists}{bounds}
+Fix a rule. Let $N_k(\pi)$ count the sets of exactly $k$ classmates whose omission succeeds for matching $\pi$. Distinct classmates count separately even when their scores coincide. Group the rows in each list by the \emph{exact} middle mark. I call each such group a block.
+
+\banner{Proposition 1 \quad / \quad Any number of ties}{Within each block, pair the sorted $\alpha$ and $\beta$ values in the same order to maximize $N_k$. Pair them in opposite orders to minimize it. These two matchings work simultaneously for every $0\leq k<m$ and both rules.}
+
+\sub{A swap of two links}
+Within one block take $a\leq b$ from the first column of contributions and $c\leq d$ from the second. Change $(a,d),(b,c)$ to $(a,c),(b,d)$. Neither step total changes, so the targets remain fixed.
+
+Hold the other omissions fixed. If both changed rows are omitted, or if neither is, the result is unchanged. When exactly one goes, subtract the contributions of the other omitted rows from the two requirements. Let $I(u)$ indicate that $u$ meets the first remaining requirement, and let $J(v)$ indicate that $v$ meets the second.
+
+The change in the number of successful choices is
+\begin{align*}
+ & I(a)J(c)+I(b)J(d)-I(a)J(d)-I(b)J(c)\\
+ &\qquad =\bigl(I(b)-I(a)\bigr)\bigl(J(d)-J(c)\bigr)\ \geq\ 0.
+\end{align*}
+Both indicators are nondecreasing for either rule. Sum over all choices of the other $k-1$ omissions. Repeated swaps that align the columns never lower the count. Sorting in opposite order reverses the inequality. The case $k=0$ is immediate.
+
+\sub{What the bounds give me}
+The first $k$ with $N_k>0$ gives $K(\pi)$. Aligned rows give the smallest minimum. Opposite sorting gives the largest, allowing $\infty$. If it gives $\infty$, the largest \emph{finite} value may still be unknown. Even two finite endpoints can hide a gap, as on \pg{gap}.
+
+\lead{One omission.} With at least two peers, mark the rows in each list that work alone for that step. Count the overlaps within blocks using \pg{independence}. This gives sharp bounds on $N_1$ for any number of ties.
+
+\dividehere
+\lead{Why not require a perfectly flat line?}
+An equality can fail if I remove too much. Suppose I get 75 each time and the peers have $(80,70,75)$, $(75,70,70)$ and $(70,80,80)$. The first two rows are aligned by contribution. No single omission makes all three percentiles equal. Swap their last marks and omitting the second peer does. The swap proof uses one-sided tests.
