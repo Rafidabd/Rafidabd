@@ -88,7 +88,7 @@ function render(){
  document.querySelector('#count').textContent=(4-excluded.size)+' people in each graph · Keep at least one peer';
  classes.forEach(panel);
  let a=excluded.has(1),b=excluded.has(2),c=excluded.has(3);
- document.querySelector('#hint').textContent=a&&b?'Both lines are flat. Only C stays with me, so I am below C on every quiz.':a?'Class I is flat. In class II, B still passes me on Quiz 3, so the fall survives. '+(c?'Restore C and leave out B too.':'Now leave out B as well.'):b?'Class I still has A’s two crossings. In class II, leaving out B removes the fall alone.':c?'C stays above me on all three quizzes. Leaving C out changes every percentile but neither direction.':'Try A first. Compare the two graphs, then leave out B as well.';
+ document.querySelector('#hint').textContent=a&&b?'Both lines are flat. Only C stays with me, so I am below C on every quiz.':a?'Class I is flat. In class II, B still passes me on Quiz 3, so the fall survives. '+(c?'Restore C and leave out B too.':'Now leave out B as well.'):b?'Class I still has A’s two crossings. In class II, leaving out B removes the fall alone.':c?'C scored above me on all three quizzes. Leaving C out changes the percentiles but not their directions.':'Try A first. Compare the two graphs, then leave out B as well.';
 }
 buttons.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(excluded.has(i))excluded.delete(i);else if(excluded.size<2)excluded.add(i);render()});
 document.querySelector('#reset').onclick=()=>{excluded.clear();render()};render();

@@ -9,7 +9,7 @@ A student earned **75 on Quiz 1, 75 on Quiz 2 and 75 on Quiz 3**. Their position
 | Quiz 1 to Quiz 2 | 37.5 | 50.0 |
 | Quiz 2 to Quiz 3 | 25.0 | 37.5 |
 
-**Who counted?** The first comparison includes **Me, A, B, C**. The second includes **Me, A, B, D**. Both comparisons have four people, but not exactly the same people.
+**Who counted?** The first comparison includes **Me, A, B, C**. The second includes **Me, A, B, D**.
 
 **1. Which statement is justified?**
 
