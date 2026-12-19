@@ -6,7 +6,9 @@
 
 My program predicted at least 80 on my next maths quiz. I got 65. It was the highest mark in my group.
 
-I could fix the prediction and still miss that last part. I wanted to draw a second line on the graph for my standing. Then I got stuck on something I thought would be easy. If different people showed up for each quiz, where should I put the middle dot?
+Even a perfect prediction would have put 65 on my screen twice. It still wouldn't have told me I'd come first in my group. I wanted to draw a second line on the graph for my standing. Then I got stuck on something I thought would be easy. If different people showed up for each quiz, where should I put the middle dot?
+
+In a [five-person example](CLASSROOM.md), both pairs of quizzes give me a rising line. Keep the same people across all three and I fall twice. Fixing the group solved that problem. Then I tried covering the names.
 
 ## A puzzle you can check on paper
 
@@ -21,13 +23,21 @@ Say I get **75 on all three quizzes**. Here are four fictional classmates. The l
 
 Cover the names. List the pairs for quizzes 1 and 2. Do the same for quizzes 2 and 3. Both endings give the same two lists. My percentile falls from **80 to 70 to 60** either way.
 
+For each lower mark, count one. Count half for each equal mark, including mine. Divide by the group size and multiply by 100.
+
 Now leave out C on every quiz. In case II, my percentile stays at 75 throughout. In case I, I still lose ground to B and D on the last quiz. I'd have to leave them out too.
 
 **How few classmates can I leave out to stop both drops?** The answer can be one or three. Two can work, but it can never be the minimum for these lists.
 
+### How wrong could a single answer be?
+
+Page 3 gives a different pair of examples, this time with nobody tied with me. In one class, the same person accounts for both movements. In the other, two people split the work. Make ten copies of each variable row and keep one classmate who stays above me. The two lists look identical across the two classes. One answer is ten and the other is twenty.
+
+Any program that gives the same single estimate for those lists is wrong by at least five classmates in one case. The more useful question is which answers are actually possible.
+
 ## What the paper shows
 
-- **With any number of ties**, matching the two lists in two particular orders gives sharp lower and upper bounds on how many sets of each size will work. See page 4.
+- **With any number of ties**, group rows by exact middle mark. Within each group, sort contributions to each step in the same order to maximize the number of successful sets of each size. Opposite orders minimize it. See page 4.
 - **If at most one classmate enters or leaves a tie with me on each step**, every integer between the smallest and largest finite minima occurs. A classmate who stays tied doesn't count as a change. See pages 5–7.
 - **Two changes on one step can leave a gap.** Five classmates give a minimum of two or four, never three. See page 9.
 
@@ -49,8 +59,8 @@ For the smaller rise-and-fall example on page 3, open [two-quiz-lists.html](../.
 
 In the [October pilot](RESULTS.md), marks and standing moved in opposite directions in **148 of 814** comparisons where both changed. The pilot used 20 histories, with 14 to 18 students in each matched group. The public files let you check the arithmetic of that table. Reconstructing it from marks would require [private records](DATA.md).
 
-The December paper studies what can be inferred when the links between two lists are missing. All its worked examples are fictional. The paper grew out of my [academic analytics project](../../projects/bangladesh-academic-analytics-system/README.md). The proposed display hasn't been evaluated with students.
+My [tracker](../../projects/bangladesh-academic-analytics-system/README.md) could show two rising arrows with the same group size beside each. I'd want it to tell me whether the people changed. The [classroom exercise](CLASSROOM.md) lets two readers find the problem for themselves using only invented marks.
 
-## Status and contributions
+## Contributions
 
-The tracker, the quiz experience and the original question are mine. I used ChatGPT to help develop the arguments, construct examples, write and test code, compare sources and draft the paper and documentation. The proofs await independent mathematical review. I haven't established priority for the interval result.
+I built the tracker and started collecting report cards after that maths quiz. I used ChatGPT to help develop proofs, construct examples, write and test code, compare sources and draft the paper and documentation. The [research notes](PROGRESS.md) explain the correction to the proof and the question I still have about prior work.

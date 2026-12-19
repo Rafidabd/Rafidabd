@@ -1,8 +1,8 @@
 # Hi, I'm Rafid 👋
 
-I'm a student at Notre Dame College, Dhaka. I started learning Python by making small programs, but I've become more interested in building things that help me understand a problem properly.
+I'm Rafid Abdullah, from Rangpur, Bangladesh. At Notre Dame College in Dhaka I spent a lot of time on two things that involve keeping score. I ran the chess club and wrote a program to track my marks.
 
-Most of my coding time goes into student performance and education. Outside of that, I play chess and have spent a big part of college organizing events with the Notre Dame Chess Club.
+The chess part was easier to explain. A win was a win. I wasn't sure what to call a 65 when I'd expected an 80 and nobody in my group had scored higher.
 
 ## Main work
 
@@ -11,19 +11,17 @@ Most of my coding time goes into student performance and education. Outside of t
 | **[Bangladesh Academic Analytics System (AAS)](projects/bangladesh-academic-analytics-system/README.md)** | **[When 80 Doesn't Mean the Same](research/when-80/README.md)** |
 | A Python and Flask project for looking at academic records over time: subject analysis, trends, risk rules, and predictions based on configurable weights. | A quiz prediction I got wrong led to a pilot study and a maths question. If I lose the names on two quiz lists, can I still tell how much my rank depends on one classmate? |
 | [Try the interactive demo](https://aas-admissions-demo-rfd.onrender.com) · [Browse the public code snapshot](projects/bangladesh-academic-analytics-system/) | [Read the paper](research/when-80/manuscript/When80.pdf) · [Reproduce it](research/when-80/REPRODUCE.md) · [Research site](https://rafidabd.github.io/Rafidabd/when-80/) |
-| *The demo uses fictional records. The public source is an earlier version, not all the code behind the newer demo.* | *The October pilot used 20 histories. The December working paper uses fictional examples and awaits independent review.* |
+| *The demo uses fictional records. The public source is an earlier version, not all the code behind the newer demo.* | *The October pilot used 20 histories. The December working paper uses fictional examples.* |
 
-### How one led to the other
+### Where do I put the middle dot?
 
-My analytics program once estimated that I'd score at least 80 on a mathematics quiz. I scored 65, which turned out to be the highest mark in my group.
+I went back through 20 report-card histories to see how often a mark and a student's standing moved in opposite directions. It happened [148 times in 814 comparisons](research/when-80/RESULTS.md) where both changed. One detail bothered me. The classmates I could compare from one quiz to the next kept changing.
 
-That got me looking at old NDC report cards. In the [first pilot](research/when-80/RESULTS.md), marks and standing moved in opposite directions in 148 of 814 comparisons where both changed. The same students come up more than once.
+So I made up three quizzes where I got 75 every time. Looking forward from the first quiz put me at the 50th percentile on the middle one. Looking back from the last put me at the 25th. Both groups had four people. Both lines went up.
 
-Then I tried plotting three fictional quizzes. My middle mark was 75. Looking forward from the first quiz put me at the 50th percentile. Looking back from the last put me at the 25th. The groups were the same size. They just weren't the same people.
+When I kept only the people who took all three quizzes, the line went down twice.
 
-So I fixed the group. That left another question. If my percentile falls twice and I lose the names linking the quiz lists, can I still tell how many classmates I'd have to leave out to stop both drops?
-
-[Try the four-classmate puzzle](research/when-80/README.md) · [What the data covers](research/when-80/DATA.md) · [Research notes](research/when-80/PROGRESS.md)
+[Try it with a partner](research/when-80/CLASSROOM.md) · [Try the four-classmate puzzle](research/when-80/README.md) · [What the data covers](research/when-80/DATA.md) · [Research notes](research/when-80/PROGRESS.md)
 
 ### More about the software
 
