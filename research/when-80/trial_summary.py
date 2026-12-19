@@ -9,7 +9,7 @@ def summarize(path):
     groups = {"A": [], "B": []}
     with open(path, encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
-        if not set(KEY | {"version"}).issubset(reader.fieldnames or []):
+        if not (set(KEY) | {"version"}).issubset(reader.fieldnames or []):
             raise ValueError("Missing version or question columns")
         for line, row in enumerate(reader, 2):
             version = (row.get("version") or "").strip().upper()
