@@ -61,6 +61,10 @@ In the [October pilot](RESULTS.md), marks and standing moved in opposite directi
 
 My [tracker](../../projects/bangladesh-academic-analytics-system/README.md) could show two rising arrows with the same group size beside each. I'd want it to tell me whether the people changed. The [classroom exercise](CLASSROOM.md) lets two readers find the problem for themselves using only invented marks.
 
-## Contributions
+## How I worked on this
 
-I built the tracker and started collecting report cards after that maths quiz. I used ChatGPT to help develop proofs, construct examples, write and test code, compare sources and draft the paper and documentation. The [research notes](PROGRESS.md) explain the correction to the proof and the question I still have about prior work.
+I started with BAAS, a program I had built to understand my own academic record. When its prediction of at least 80 met an actual 65 that was the highest mark in my group, I wanted to understand why a number could be disappointing in one sense and strong in another. I collected and organized NDC quiz histories, investigated raw marks alongside standing in matched groups, and kept asking what the tracker should explain to a student rather than simply calculate.
+
+That question led from the October pilot to a mathematical problem about three quizzes: if the middle scores can be linked in different ways, what can a pair of separate lists really tell us? The paper develops that question with constructed examples and proofs. The [research notes](PROGRESS.md) record a corrected construction and a question about earlier results.
+
+**Research assistance:** I used ChatGPT while working through parts of the mathematical arguments, fictional examples, verification code, source comparisons and editing. The code, assumptions and limitations are public so that the reasoning can be checked.

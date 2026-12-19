@@ -7,7 +7,7 @@
 <meta property="og:title" content="When 80 Doesn't Mean the Same">
 <meta property="og:description" content="Three identical marks, two rising lines, one falling line. A quiz puzzle and a study of 20 student histories in Dhaka.">
 <style>
-:root{--ink:#142e33;--gray:#455d60;--teal:#00695f;--rust:#ae4021;--rule:#c7cfc6;--page:#faf8f0}
+:root{--ink:#142e33;--gray:#455d60;--teal:#304ca4;--rust:#bc4d37;--rule:#c7cfc6;--page:#faf8f0}
 *{box-sizing:border-box}
 body{margin:0;background:var(--page);color:var(--ink);font:17px/1.6 Arial,sans-serif}
 .wrap{width:90%;max-width:1150px;margin:auto}
@@ -150,17 +150,116 @@ figure{box-shadow:0 16px 45px #16302a10,0 2px 3px #16302a08}
 @media(max-width:720px){.why-intro{grid-template-columns:1fr}.why-contrast{grid-template-columns:1fr}.why-options{grid-template-columns:1fr}.why-options button{min-height:49px}.why-outcomes{grid-template-columns:1fr;gap:14px}.why-exercise{padding:18px}.why-intro h2{max-width:none}}
 @media(max-width:600px){.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 9px}.links a,.links a+a{margin-left:0;text-align:center}.why-card{padding:17px}}
 @media print{.why-options{display:none}.why{background:white}.why-card,.why-exercise{break-inside:avoid}}
+
+/* FIELD NOTES: an editorial layout for a mathematical question.
+   Type and diagrams do the visual work; nothing depends on an external library. */
+:root{
+ --ink:#1d2333;--gray:#50596c;--teal:#304ca4;--rust:#bc4d37;
+ --rule:#c7c0b4;--page:#f7f3eb;
+}
+body{background:var(--page);color:var(--ink);font:17px/1.63 "Trebuchet MS",Arial,sans-serif}
+a{color:var(--teal);text-decoration-thickness:1.4px}
+h1,h2,h3,.big{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.055em}
+nav.wrap{position:relative;z-index:4;border-bottom:2px solid var(--ink);padding:17px 0}
+nav.wrap:after{content:"";position:absolute;height:1px;background:var(--rule);left:0;right:0;bottom:-7px}
+nav .brand{font-size:19px;letter-spacing:-.025em}
+nav .links>a:not(.btn){font:700 11px/1.4 ui-monospace,"Courier New",monospace;text-transform:uppercase;letter-spacing:.055em}
+.btn{border-radius:2px;background:var(--ink);letter-spacing:.015em}
+.btn:hover{background:var(--teal)}
+#question{position:relative;isolation:isolate;padding:88px 0 84px}
+#question:before{content:"FIELD NOTE / 01";position:absolute;top:24px;left:0;font:700 11px ui-monospace,monospace;letter-spacing:.19em;color:var(--rust)}
+#question:after{content:"";position:absolute;inset:10px -18px auto auto;width:154px;height:76px;z-index:-1;opacity:.38;
+background-image:linear-gradient(var(--rule) 1px,transparent 1px),linear-gradient(90deg,var(--rule) 1px,transparent 1px);
+background-size:19px 19px}
+#question h1{font-size:clamp(57px,7vw,98px);line-height:.97;max-width:10ch;letter-spacing:-.073em;text-wrap:balance}
+#question h1 em{color:var(--rust)}
+#question .lead{font:normal clamp(19px,2.1vw,23px)/1.48 Georgia,serif;color:var(--ink)}
+#question .by{border-top:1px solid var(--rule);padding-top:17px;max-width:400px}
+#question figure{background:linear-gradient(#fcfbf7,#fcfbf7);border:1px solid var(--ink);border-radius:2px;
+ box-shadow:11px 11px 0 rgba(29,35,51,.09);position:relative;padding:27px 29px 22px}
+#question figure:before{content:"FIG. 01";font:700 10px ui-monospace,monospace;letter-spacing:.12em;color:var(--rust);position:absolute;top:-26px;right:1px}
+#question figure h3{font-size:clamp(24px,2.5vw,30px)}
+#question figure .plot{background-image:linear-gradient(0deg,rgba(48,76,164,.035) 1px,transparent 1px),
+ linear-gradient(90deg,rgba(48,76,164,.035) 1px,transparent 1px);background-size:21px 21px}
+.label,small{font-family:ui-monospace,"Courier New",monospace;letter-spacing:.12em}
+.label{color:var(--rust)}
+.switch{background:#e7e7e6;border:1px solid var(--rule);border-radius:2px;gap:4px}
+.switch button{border-radius:1px}
+button[aria-pressed=true]{background:var(--teal);color:white}
+.groupkey{color:var(--teal)}
+.groupkey span+span{color:var(--rust)}
+.band{background:#e9e3d8;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+section{position:relative}
+#method{background-image:repeating-linear-gradient(90deg,transparent 0,transparent 98px,rgba(42,54,69,.028) 99px)}
+#method table{background:#f8f5ed;border-left:3px solid var(--rust);padding:10px 14px}
+#method h2,.why h2{max-width:15ch}
+#method details,#results details{border-color:#ada99f}
+#method summary,#results summary{color:var(--teal)}
+.why{background:#eae8e1;border-block:1px solid #bfbeb6}
+.why-intro{padding-bottom:9px}
+.why-card{border:1px solid #bcb7ac;border-radius:2px;background:#faf8f1;box-shadow:6px 6px 0 rgba(30,44,59,.07)}
+.why-card:nth-child(2){border:1px solid var(--teal)}
+.why-card:nth-child(2) strong{color:var(--teal)}
+.why-card small{color:var(--rust)}
+.why-exercise{background:#f9f7f0;border:1px solid var(--ink);border-radius:2px}
+.why-options button{border-radius:2px;background:#ebece7;border-color:#a5a6ac}
+.why-options button[aria-pressed=true]{background:var(--teal);border-color:var(--teal)}
+.why-explanation{border-left:3px solid var(--rust);background:#eeece6}
+.why-outcomes div{border-top:2px solid var(--ink)}
+#results{padding-block:90px;gap:8%}
+#results .big{font-size:clamp(80px,10vw,132px);color:var(--rust);line-height:1;margin:19px 0}
+#results table{font-size:14px;background:#fbf9f4;border-top:3px solid var(--ink)}
+#results table caption{text-align:left;padding:0 0 11px}
+#results tr th,#results tr td{padding-top:12px;padding-bottom:12px}
+.pilot-bar-track{height:11px;background:#e8e3da;border-radius:0}
+.pilot-bar-track i{background:var(--teal)}
+.dark{background:#1b2339;color:#fcf8ed;position:relative;overflow:hidden}
+.dark:before{content:"";position:absolute;right:-150px;top:-150px;width:500px;height:500px;border:1px solid rgba(255,255,255,.11);
+border-radius:50%;box-shadow:0 0 0 55px rgba(255,255,255,.015),0 0 0 110px rgba(255,255,255,.014);pointer-events:none}
+.dark .label{color:#ecb995}
+.dark p,.dark small{color:#d9dce7}
+.dark a{color:#bed1ff}
+.dark .btn{background:#f8f3e9;color:#1b2339}
+.dark .calc{background:rgba(255,255,255,.04);border:1px solid #9ca8c3;border-radius:2px}
+.dark .calc output{color:#f8b491}
+.dark input{accent-color:#f1b493}
+.dark summary{color:#d9caff}
+.dark #interval{background:#f1b493}
+.dark .scale{background:#48516b}
+#progress{padding-block:86px}
+#progress .grid{gap:6%}
+#progress h3{margin-top:0}
+#progress .author-note{border-left:3px solid var(--rust);padding:8px 0 8px 20px;margin-top:24px;background:linear-gradient(90deg,rgba(188,77,55,.035),transparent)}
+#progress .author-note p{font-size:14px;max-width:66ch}
+#progress .author-note .label{margin-bottom:8px}
+footer.wrap{border-top:2px solid var(--ink);padding:22px 0 42px;font:12px ui-monospace,monospace;letter-spacing:.03em}
+#trace{color:var(--teal)}
+@media(max-width:900px){#question{padding:74px 0 52px}#results{padding-block:56px}#progress{padding-block:54px}}
+@media(max-width:600px){
+ nav.wrap{padding-bottom:12px}nav .brand{font-size:18px}
+ #question{padding:70px 0 38px}
+ #question:before{top:23px}
+ #question:after{display:none}
+ #question h1{font-size:clamp(50px,11vw,72px)}
+ #question figure{padding:20px 14px 14px;box-shadow:5px 5px 0 rgba(29,35,51,.08)}
+ #results .big{font-size:76px}
+ #method table{padding:0;font-size:12px}
+ #progress .author-note{padding-left:12px}
+}
+@media(prefers-reduced-motion:reduce){.btn,.switch button,#interval{transition:none!important;animation:none!important}}
+@media print{body{background:white}.dark{background:white!important;color:black}.dark p,.dark small{color:black}
+ #question figure{box-shadow:none}.why-card{box-shadow:none}}
 </style></head>
 <body id="top"><a class="skip" href="#question">Skip to the study</a>
 <nav class="wrap" aria-label="Study">
-<a class="brand" href="#about"><svg width="35" height="31" viewBox="0 0 35 31" aria-hidden="true"><path stroke="#00695f" stroke-width="3" d="M2 18L16 5M19 26L33 13"/><circle cx="16" cy="5" r="4" fill="#ae4021"/><circle cx="19" cy="26" r="4" fill="#ae4021"/></svg>Rafid Abdullah</a>
+<a class="brand" href="#about"><svg width="35" height="31" viewBox="0 0 35 31" aria-hidden="true"><path stroke="#304ca4" stroke-width="3" d="M2 18L16 5M19 26L33 13"/><circle cx="16" cy="5" r="4" fill="#bc4d37"/><circle cx="19" cy="26" r="4" fill="#bc4d37"/></svg>Rafid Abdullah</a>
 <div class="links"><a href="#context">Try it</a><a href="#stakes">Why it matters</a><a href="#results">Pilot</a><a href="#paper">Proofs</a><a class="btn" href="When80.pdf">Paper</a></div>
 </nav>
 <main>
 <header id="question" class="wrap grid">
 <div>
-<div class="label">Mathematics &amp; education &nbsp; / &nbsp; Dhaka</div>
-<h1>When <em>80<svg aria-hidden="true" viewBox="0 0 100 18"><path pathLength="1" d="M2 13Q44 0 98 7" stroke="#c05932" fill="none" stroke-linecap="round" stroke-width="3"/></svg></em><br>Doesn’t Mean<br>the Same</h1>
+<div class="label">A student research notebook &nbsp; / &nbsp; Dhaka</div>
+<h1>When <em>80<svg aria-hidden="true" viewBox="0 0 100 18"><path pathLength="1" d="M2 13Q44 0 98 7" stroke="#c14d34" fill="none" stroke-linecap="round" stroke-width="3"/></svg></em><br>Doesn’t Mean<br>the Same</h1>
 <p class="lead">My tracker predicted at least 80 on a maths quiz. I got 65. Then I asked around. It was the highest mark in my group.</p>
 <p>Even if my program had guessed 65 exactly, how would I have known that?</p>
 <div class="by"><img src="assets/rafid-photo.jpg" alt="" width="42" height="42"><div><strong>Rafid Abdullah</strong><br>Notre Dame College, Dhaka · HSC 2026</div></div>
@@ -286,7 +385,9 @@ figure{box-shadow:0 16px 45px #16302a10,0 2px 3px #16302a08}
 <div><h3>For readers checking the work</h3>
 <p>The pilot uses 20 histories. Eleven additional histories remain excluded pending source reconciliation. Four synthetic test records are also excluded. The paper uses fictional marks.</p>
 <div class="pair"><a href="https://github.com/Rafidabd/Rafidabd/blob/main/research/when-80/DATA.md">Data notes</a><a href="https://github.com/Rafidabd/Rafidabd/blob/main/research/when-80/METHODS.md">Methods</a><a href="https://github.com/Rafidabd/Rafidabd/blob/main/research/when-80/REPRODUCE.md">Run the checks</a><a href="https://github.com/Rafidabd/Rafidabd/blob/main/research/when-80/PROGRESS.md">Research log</a></div>
-<p>I built the tracker and collected the pilot records. ChatGPT helped develop the mathematical arguments, examples, code and writing.</p></div></section></main>
+<div class="author-note"><div class="label">Behind the project</div>
+<p><strong>My work.</strong> I built the analytics tracker before this paper existed. My own quiz result led me to gather NDC histories, investigate changes in marks and standing among matched classmates, and ask what survives when links between quiz lists are lost. Those questions still guide what I want the tracker to explain.</p>
+<p><strong>Research assistance.</strong> I worked with ChatGPT while developing parts of the mathematical arguments, fictional examples, checks, literature comparisons and manuscript text. The worked examples, code and limitations are available for readers to examine.</p></div></div></section></main>
 <footer class="wrap spread"><span>Rafid Abdullah · 19 December 2026</span><div class="pair"><a href="https://github.com/Rafidabd/Rafidabd/tree/main/research/when-80">GitHub</a><a href="#top">Back to top</a></div></footer>
 <script>
 const byId = id => document.getElementById(id);
@@ -320,7 +421,7 @@ let phase=0, frame=0, selected=false;
 function paint(t){
   phase=t;
   const y=split.map((point,i)=>point.y+(joined[i].y-point.y)*t);
-  const color=['#00695f','rgb('+[174*(1-t),64+41*t,33+62*t].map(Math.round).join(',')+')'];
+  const color=['#304ca4','rgb('+[188-140*t,77-t,55+109*t].map(Math.round).join(',')+')'];
   segments.forEach((line,j)=>{
     const i=2*j;
     attrs(line,{x1:split[i].x,x2:split[i+1].x,y1:y[i],y2:y[i+1],stroke:color[j],'stroke-width':4});
