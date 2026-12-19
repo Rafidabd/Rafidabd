@@ -46,3 +46,5 @@ With the same three people, A went from below me to tied with me to above me. B 
 If the school hid the names but gave you two lists of consecutive marks, what could you still figure out? Try [the four-classmate puzzle](README.md) or [the interactive example](../../docs/when-80/two-quiz-lists.html).
 
 This is a proposed activity. Its effect on students' understanding hasn't been measured.
+
+A [small adult-volunteer comprehension pilot](TRIAL_PROTOCOL.md) with two printable handouts is prepared, but has not been conducted.
