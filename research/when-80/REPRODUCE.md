@@ -88,6 +88,17 @@ xelatex -no-shell-escape -halt-on-error When80.tex
 
 Compare the text, tables and page references. Build dates and font metadata can change the PDF bytes.
 
+## Check the classroom materials
+
+The [classroom pilot](TRIAL_PROTOCOL.md) uses a separate response summary script. These nine tests use invented responses. They run independently of the 50 research tests.
+
+```sh
+python3 -m unittest discover -s research/when-80 -p test_trial_summary.py
+python3 research/when-80/trial_summary.py research/when-80/TRIAL_RESULTS_TEMPLATE.csv
+```
+
+The CSV in this repository contains only a header. The second command should report that no responses are recorded.
+
 ## What stays private
 
 The [published subject table](RESULTS.md) contains aggregate counts. The tests add the seven rows and check the printed percentages. They cannot reconstruct the 57 matched quiz pairs, assess whether private records are accurate or establish that the sample represents the college. See [data scope](DATA.md).

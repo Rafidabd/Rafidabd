@@ -47,4 +47,4 @@ If the school hid the names but gave you two lists of consecutive marks, what co
 
 This is a proposed activity. Its effect on students' understanding hasn't been measured.
 
-A [small adult-volunteer comprehension pilot](TRIAL_PROTOCOL.md) with two printable handouts is prepared, but has not been conducted.
+The [adult-volunteer pilot](TRIAL_PROTOCOL.md) has two [printable handouts](../../docs/when-80/Handouts.pdf). It has not been conducted.

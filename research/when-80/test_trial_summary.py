@@ -18,9 +18,9 @@ class TrialSummaryTests(unittest.TestCase):
         finally:
             os.unlink(path)
 
-    def test_blank_template_means_no_trial(self):
+    def test_blank_template_reports_empty_file(self):
         out=self.summary('participant_code,version,q1,q2,q3,confidence,reason\n')
-        self.assertIn('Trial not yet conducted',out)
+        self.assertIn('No responses recorded in this file',out)
 
     def test_two_versions_and_average(self):
         csv='participant_code,version,q1,q2,q3,confidence,reason\nP01,A,B,B,C,4,\nP02,A,A,B,C,2,\nP03,B,B,B,C,5,\n'
@@ -44,6 +44,19 @@ class TrialSummaryTests(unittest.TestCase):
     def test_skips_unanswered_items(self):
         out=self.summary('version,q1,q2,q3,confidence\nB,B,,C,\n')
         self.assertIn('Version B: n=1; Q1 correct=1/1; mean score=2.00/3; skipped answer cells=1',out)
+
+    def test_skipped_items_and_incomplete_sheets_are_different(self):
+        out = self.summary('version,q1,q2,q3\nA,B,,\nA,B,B,C\n')
+        self.assertIn('skipped answer cells=2', out)
+        self.assertIn('sheets missing at least one answer=1', out)
+
+    def test_repeated_code_across_versions(self):
+        with self.assertRaisesRegex(ValueError, 'repeated participant code'):
+            self.summary('participant_code,version,q1,q2,q3\nP01,A,B,A,C\np01,B,B,B,C\n')
+
+    def test_unquoted_extra_field(self):
+        with self.assertRaisesRegex(ValueError, 'more fields than columns'):
+            self.summary('version,q1,q2,q3,reason\nA,B,A,C,same,group\n')
 
 if __name__ == '__main__':
     unittest.main()

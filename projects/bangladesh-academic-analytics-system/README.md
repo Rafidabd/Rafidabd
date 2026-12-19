@@ -1,4 +1,4 @@
-# Bangladesh Academic Analytics System
+# Bangladesh Academic Analytics System (BAAS)
 
 I started this as a command line program for storing and analyzing student results. It grew into a Flask application as I added ways to look at academic performance over time.
 
@@ -6,7 +6,7 @@ The current code covers student records, exam datasets, subject averages, rankin
 
 ## A note on this public copy
 
-This is a **code snapshot** of an earlier version, not the complete code behind my newer [interactive AAS demo](https://aas-admissions-demo-rfd.onrender.com). The demo lets visitors try student, admission preparation and educator tools using fictional data, without creating a real account. The files here have been cleaned for public viewing and do not contain personal records or results submitted for my research.
+This is a **code snapshot** of an earlier version, not the complete code behind my newer [interactive demo](https://aas-admissions-demo-rfd.onrender.com). The demo lets visitors try student, admission preparation and educator tools using fictional data, without creating a real account. The files here have been cleaned for public viewing and do not contain personal records or results submitted for my research.
 
 ## Running locally
 
@@ -51,10 +51,10 @@ If you're looking through the source instead of trying the newer demo, these are
 
 This is the code that is **actually in this public snapshot**. It isn't a copy of every feature or every later change in the live demo. I've kept the local student data out of this version.
 
-## Why I started researching the problem
+## The forecast that started a study
 
-My system once estimated at least 80 on an upcoming mathematics quiz. I scored 65, but it was the highest mark in my group. That made me think harder about whether raw marks from different exams can be compared directly.
+My tracker once predicted at least 80 on my next maths quiz. I got 65. Nobody in my group got more. I could tune the weights to get closer to 65 and still have no way to tell that I had come first.
 
-I've begun a small study with historical NDC HSC 2026 report cards, **When 80 Doesn't Mean the Same**, comparing raw score trends with students' standing in the same quiz groups. The first pilot uses 20 histories traced to report cards. This research is ongoing and **has not been integrated into the software as a validated feature**.
+I compared changes in marks and standing across 20 volunteer histories at Notre Dame College, Dhaka. Of [814 comparisons where both changed](../../research/when-80/RESULTS.md), the two moved in opposite directions 148 times. That raised a design question. Before I join two points on a graph, how can I tell whether the same classmates were counted?
 
-[Research website](https://rafidabd.github.io/Rafidabd/when-80/) · [First results](../../research/when-80/RESULTS.md)
+[When 80 Doesn't Mean the Same](../../research/when-80/) is a separate working paper. Its [interactive examples](https://rafidabd.github.io/Rafidabd/when-80/) use fictional marks. The proposed changes to the graph are still outside this software snapshot.

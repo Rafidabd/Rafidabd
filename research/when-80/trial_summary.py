@@ -7,16 +7,24 @@ KEY = {"q1": "B", "q2": "B", "q3": "C"}
 
 def summarize(path):
     groups = {"A": [], "B": []}
+    seen_codes = set()
     with open(path, encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream)
         if not (set(KEY) | {"version"}).issubset(reader.fieldnames or []):
             raise ValueError("Missing version or question columns")
         for line, row in enumerate(reader, 2):
+            if None in row:
+                raise ValueError(f"Row {line}: more fields than columns. Quote commas in comments.")
             version = (row.get("version") or "").strip().upper()
             if not version and not any((v or "").strip() for v in row.values()):
                 continue
             if version not in groups:
                 raise ValueError(f"Row {line}: version must be A or B")
+            code = (row.get("participant_code") or "").strip().upper()
+            if code and code in seen_codes:
+                raise ValueError(f"Row {line}: repeated participant code")
+            if code:
+                seen_codes.add(code)
             answers = {q: (row.get(q) or "").strip().upper() for q in KEY}
             if any(v not in ("A", "B", "C", "") for v in answers.values()):
                 raise ValueError(f"Row {line}: invalid answer")
@@ -28,7 +36,7 @@ def summarize(path):
                                     int(conf) if conf else None,
                                     sum(v == "" for v in answers.values())))
     if not groups["A"] and not groups["B"]:
-        print("No responses recorded. Trial not yet conducted.")
+        print("No responses recorded in this file.")
         return
     print("Exploratory pilot only. These descriptive counts do not establish causation.")
     for version, data in groups.items():
@@ -39,7 +47,8 @@ def summarize(path):
         confidence = [v[2] for v in data if v[2] is not None]
         print(f"Version {version}: n={n}; Q1 correct={sum(v[1] for v in data)}/{n}; "
               f"mean score={sum(v[0] for v in data)/n:.2f}/3; "
-              f"skipped answer cells={sum(v[3] for v in data)}")
+              f"skipped answer cells={sum(v[3] for v in data)}; "
+              f"sheets missing at least one answer={sum(v[3] > 0 for v in data)}")
         if confidence:
             print(f"  Confidence mean={sum(confidence)/len(confidence):.2f}/5, "
                   f"n={len(confidence)}")

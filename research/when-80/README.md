@@ -4,11 +4,13 @@
 
 [Read the paper (PDF)](manuscript/When80.pdf) · [Run the examples](REPRODUCE.md) · [October pilot](RESULTS.md) · [Research notes](PROGRESS.md)
 
-My program predicted at least 80 on my next maths quiz. I got 65. It was the highest mark in my group.
+My tracker predicted at least 80 on my next maths quiz. I got 65, the highest mark in my group.
 
-Even a perfect prediction would have put 65 on my screen twice. It still wouldn't have told me I'd come first in my group. I wanted to draw a second line on the graph for my standing. Then I got stuck on something I thought would be easy. If different people showed up for each quiz, where should I put the middle dot?
+If the program had guessed 65 exactly, the screen would have said 65 twice. I still wouldn't have known that last part. So I wanted a second line on the graph for my standing. Three quizzes, three dots. I got stuck on the middle one.
 
-In a [five-person example](CLASSROOM.md), both pairs of quizzes give me a rising line. Keep the same people across all three and I fall twice. Fixing the group solved that problem. Then I tried covering the names.
+In a [five-person example](CLASSROOM.md), both pairs of quizzes give me a rising line. Keep the same classmates across all three quizzes and I fall twice. [Change the group on the graph](https://rafidabd.github.io/Rafidabd/when-80/#context) to see why.
+
+Then I tried keeping the group fixed and covering the names.
 
 ## A puzzle you can check on paper
 
@@ -27,7 +29,7 @@ For each lower mark, count one. Count half for each equal mark, including mine. 
 
 Now leave out C on every quiz. In case II, my percentile stays at 75 throughout. In case I, I still lose ground to B and D on the last quiz. I'd have to leave them out too.
 
-**How few classmates can I leave out to stop both drops?** The answer can be one or three. Two can work, but it can never be the minimum for these lists.
+**How few classmates can I leave out to stop both drops?** The answer can be one or three. Leaving out two people can work, but two can never be the minimum for these lists. [Try it on the two tables](https://rafidabd.github.io/Rafidabd/when-80/two-quiz-lists.html#two-drops).
 
 ### How wrong could a single answer be?
 
@@ -53,7 +55,7 @@ python3 research/when-80/check.py
 
 The command prints the two endings above, tries all 72 matchings in the eight-classmate example and runs the tests. It works offline with the Python standard library. [Reproduce the larger calculations or rebuild the PDF](REPRODUCE.md).
 
-For the smaller rise-and-fall example on page 3, open [two-quiz-lists.html](../../docs/when-80/two-quiz-lists.html) in a browser after downloading the repository. Try leaving out A, then B too.
+For the smaller rise-and-fall example on page 3, open [the interactive puzzle](https://rafidabd.github.io/Rafidabd/when-80/two-quiz-lists.html) or open [the local file](../../docs/when-80/two-quiz-lists.html) after downloading the repository. Leave out A, then B too.
 
 ## Where the original question went
 
@@ -63,8 +65,8 @@ My [tracker](../../projects/bangladesh-academic-analytics-system/README.md) coul
 
 ## How I worked on this
 
-I started with BAAS, a program I had built to understand my own academic record. When its prediction of at least 80 met an actual 65 that was the highest mark in my group, I wanted to understand why a number could be disappointing in one sense and strong in another. I collected and organized NDC quiz histories, investigated raw marks alongside standing in matched groups, and kept asking what the tracker should explain to a student rather than simply calculate.
+I built the Bangladesh Academic Analytics System (BAAS) to keep track of my own marks. For the pilot I collected and transcribed 20 quiz histories. Reading my own report cards helped me spot a problem with using the totals. At Notre Dame College, a Sent Up result carries earlier marks forward. Comparing those totals as separate exams would count some work twice. I went back to the individual quizzes and matched the students present at both ends of each comparison.
 
-That question led from the October pilot to a mathematical problem about three quizzes: if the middle scores can be linked in different ways, what can a pair of separate lists really tell us? The paper develops that question with constructed examples and proofs. The [research notes](PROGRESS.md) record a corrected construction and a question about earlier results.
+The [research notes](PROGRESS.md) show how the question changed and where a proof needed correcting. The formula gave the right minimum, but its instructions could ask for more rows than the example contained. The [test](code/test_manuscript.py) now removes the rows and recalculates the percentiles for all 72 matchings in that example.
 
-**Research assistance:** I used ChatGPT while working through parts of the mathematical arguments, fictional examples, verification code, source comparisons and editing. The code, assumptions and limitations are public so that the reasoning can be checked.
+I used ChatGPT to help develop the proofs, construct examples, write and test code, compare sources and draft the paper.

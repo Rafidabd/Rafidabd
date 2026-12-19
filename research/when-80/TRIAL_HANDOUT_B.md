@@ -1,8 +1,10 @@
-# Three 75s: graph reading, Version B
+# Three 75s · Version B
 
 **Fictional scores. No names or grades are needed.**
 
-A student earned **75 on Quiz 1, 75 on Quiz 2 and 75 on Quiz 3**. Their position relative to classmates is represented by the midpoint percentile below.
+I scored **75 on all three quizzes**. The graph shows my midpoint percentile for each pair of quizzes.
+
+![Quiz 1 to Quiz 2 rises from 37.5 to 50. Quiz 2 to Quiz 3 rises from 25 to 37.5.](../../assets/quiz-pairs.svg)
 
 | Paired comparison | First percentile | Second percentile |
 | --- | ---: | ---: |
@@ -13,11 +15,11 @@ A student earned **75 on Quiz 1, 75 on Quiz 2 and 75 on Quiz 3**. Their position
 
 **1. Which statement is justified?**
 
-A. The student improved relative to the same classmates across all three quizzes.
+A. I improved relative to the same classmates across all three quizzes.
 
 B. Both separate comparisons rose, but improvement across one fixed group has not been established.
 
-C. The student must have learned more by Quiz 3.
+C. I must have learned more by Quiz 3.
 
 Answer: _____
 
@@ -31,9 +33,13 @@ C. That the average quiz mark exceeds 75.
 
 Answer: _____
 
-**3. What do these percentiles prove about how much the student learned?**
+**3. What do these percentiles prove about how much I learned?**
 
-A. More was learned. B. Less was learned. C. Neither conclusion is supported.
+A. I learned more.
+
+B. I learned less.
+
+C. Neither conclusion is supported.
 
 Answer: _____
 

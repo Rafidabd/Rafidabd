@@ -1,95 +1,217 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Can one classmate change both steps? · When 80 Doesn't Mean the Same</title>
-<meta name="color-scheme" content="light">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Who changed the graph? | When 80 Doesn't Mean the Same</title>
+<meta name="description" content="Two fictional classes have the same two lists of marks. Try omitting classmates to see how much the missing names matter.">
+<meta name="theme-color" content="#f7f3eb">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f9f8f2;color:#17333a;font:16px/1.48 system-ui,"Segoe UI",Arial,sans-serif}
-main{width:94%;max-width:970px;margin:auto;padding:22px 0 28px}header,footer,.bar,.row,.panelHead{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{border-bottom:1px solid #b0c3bf;padding:0 0 13px}
-.kicker{font:600 12px ui-monospace,monospace;letter-spacing:.07em;color:#116556;text-transform:uppercase}
-h1,h2,h3{font:normal 42px/1.1 Georgia,serif;letter-spacing:-.025em;margin:22px 0 10px}h2{font-size:26px;margin:0}h3{font-size:21px;margin:17px 0 7px}
-p{margin:7px 0 15px}.lede{font-size:17px;max-width:830px}.bar{border-top:1px solid #c3d2ce;border-bottom:1px solid #c3d2ce;padding:12px 0;flex-wrap:wrap;margin:19px 0 16px}
-.row{justify-content:flex-start;flex-wrap:wrap;gap:7px}button{font:600 14px/1.2 system-ui,"Segoe UI",Arial,sans-serif;color:inherit;background:transparent;border:1px solid #9fb4ae;border-radius:7px;min-height:40px;min-width:45px;padding:8px 13px;cursor:pointer}
-button[aria-pressed=true]{background:#153e3b;color:white;border-color:#153e3b}
-button:hover:not(:disabled){box-shadow:0 0 0 2px #9cc5ba}button:focus-visible,summary:focus-visible{outline:3px solid #ba592c;outline-offset:2px}button:disabled{opacity:.38;cursor:default}button#reset{border:none;text-decoration:underline;text-underline-offset:3px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}article{--tone:#096650;--bg:#e3f2e9;border:1px solid #c6d4ce;background:#fffefa;padding:16px 20px 14px;border-radius:12px;min-width:0}article+article{--tone:#9c4125;--bg:#f8e6da}
-.panelHead{color:var(--tone);margin-bottom:8px}.badge{font-size:12px;font-weight:650;color:var(--tone);background:var(--bg);padding:4px 9px;border-radius:5px}
-table{width:100%;border-collapse:collapse;text-align:right;font-size:14px;font-variant-numeric:tabular-nums}td,th{padding:4px 8px;border-bottom:1px solid #dce3df}
-th:first-child{text-align:left}thead{color:#4a6264}tbody tr:first-child{font-weight:700;background:#f1f5f2}td.swapped{color:var(--tone);font-weight:700;background:var(--bg)}
-.omitted{text-decoration:line-through;opacity:.75}
-svg{display:block;width:100%;height:auto;color:var(--tone);font:14px system-ui,"Segoe UI",Arial,sans-serif;overflow:visible}.caption{font-size:13px;color:#415958}.out{border-top:1px solid #d9e2db;min-height:44px;padding-top:10px;line-height:1.38;font-size:14px}.out strong{color:var(--tone)}
-#hint{margin:15px 0;padding:13px 16px;background:#e6efeb;border-left:3px solid #0d7163;min-height:50px}
-details{border-top:1px solid #c5d2ce;padding:13px 0}summary{cursor:pointer;font-weight:600}
-footer{border-top:1px solid #b0c3bf;border-bottom:0;padding-top:14px;color:#516464;font-size:12px}code{font-size:14px;white-space:normal}#count{font-size:13px;color:#496064}
-@media(max-width:700px){main{padding-top:14px}.grid{gap:7px}h1{font-size:31px}article{padding:12px 7px 10px}.panelHead{align-items:flex-start;flex-direction:column;gap:7px}h2{font-size:22px}.kicker{font-size:10px;letter-spacing:.02em}.lede{font-size:15px}td,th{font-size:12px;padding:5px 2px}.badge{font-size:11px;padding:3px 5px}svg{font-size:22px}.out{font-size:13px}#hint{font-size:14px}header,footer{flex-wrap:wrap;gap:5px}.bar{gap:6px;padding:7px 0}.row{gap:4px}button{min-height:42px;min-width:39px;padding:6px 9px}.row b{font-size:13px}.caption{font-size:12px}}
-.row{gap:0}.row button{margin:3px 0 3px 7px}.bar{row-gap:6px}
-svg text{paint-order:stroke;stroke:#fffefa;stroke-width:3px;stroke-linejoin:round}
-@media(max-width:700px){
- main{width:95%}
- svg{font-size:29px}
- .row button{margin-left:5px}
- .out strong{display:inline-block}
- .out strong span{white-space:nowrap}
- .panelHead h2{margin-bottom:4px}
- #count{padding-top:4px}
- td,th{font-size:11px}
- .badge{font-size:10px}
+:root{--ink:#1b2339;--blue:#304ca4;--rust:#a63d28;--rule:#c8c0b2;--grey:#4b5569;--sheet:#fcfbf7}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f3eb;color:var(--ink);font:16px/1.52 Arial,sans-serif}
+main{width:92%;max-width:1030px;margin:auto;padding:22px 0 28px}
+header,footer,.bar,.row,.panelHead,.tabs{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{border-bottom:2px solid var(--ink);padding-bottom:13px}
+a,summary{color:var(--blue);text-underline-offset:4px;font-weight:bold}
+a:hover{text-decoration-thickness:2px}
+.kicker{font:700 12px/1.5 "Courier New",monospace;letter-spacing:.09em;color:var(--rust);text-transform:uppercase}
+h1,h2,h3{font:normal clamp(36px,5vw,56px)/1.06 Georgia,serif;letter-spacing:-.043em;margin:24px 0 12px}
+h2{font-size:29px;margin:0}p{margin:8px 0 14px}
+.lede{font-size:17px;max-width:795px}
+.tabs{justify-content:flex-start;margin:20px 0 14px}
+.tabs a{color:var(--ink);padding:9px 16px;text-decoration:none;border:1px solid var(--rule);font-size:14px}
+.tabs a[aria-current=true]{background:var(--ink);border-color:var(--ink);color:white}
+.tabs a:hover{text-decoration:underline}
+.bar{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:18px 0 20px}
+.row{justify-content:flex-start}
+button{font:bold 15px/1.2 Arial,sans-serif;color:inherit;background:var(--sheet);border:1px solid #858897;border-radius:2px;min-height:42px;min-width:44px;padding:8px 11px;cursor:pointer;margin:2px 0 2px 7px}
+button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+button:hover:not(:disabled){box-shadow:inset 0 0 0 2px var(--blue)}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+button:disabled{opacity:.45;cursor:default}button#reset{border:0;background:none;text-decoration:underline;text-underline-offset:4px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+article{--tone:var(--blue);--bg:#e9edf9;border:1px solid var(--ink);border-top:4px solid var(--tone);background:var(--sheet);padding:17px 22px;min-width:0;box-shadow:6px 6px 0 #1b233914}
+article+article{--tone:var(--rust);--bg:#f9e6dc}
+.panelHead{color:var(--tone);margin-bottom:10px}
+.badge{font-size:13px;font-weight:bold;color:var(--tone);background:var(--bg);padding:4px 9px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:15px;font-variant-numeric:tabular-nums}
+td,th{padding:4px 8px;border-bottom:1px solid #ddd9d0}
+th:first-child{text-align:left}thead{color:var(--grey)}tbody tr:first-child{font-weight:bold;background:#f0eee7}
+td.swapped{color:var(--tone);font-weight:bold;background:var(--bg)}
+.omitted{text-decoration:line-through;color:#606779}
+svg{display:block;width:100%;height:auto;color:var(--tone);font:15px Arial,sans-serif;overflow:visible}
+svg text{paint-order:stroke;stroke:var(--sheet);stroke-width:4px;stroke-linejoin:round}
+.out{border-top:1px solid #ddd9d0;padding-top:10px;font-size:14px;color:var(--grey)}
+.out strong{color:var(--tone)}
+#hint{margin:22px 0 14px;padding:14px 18px;background:#e7eafa;border-left:3px solid var(--blue)}
+details{border-top:1px solid var(--rule);padding:14px 0}
+summary{cursor:pointer}details p{max-width:80ch}
+footer{border-top:2px solid var(--ink);padding:16px 0;color:var(--grey);font-size:13px}
+code{font-size:14px;white-space:normal}#count{font-size:14px;color:var(--grey)}
+@media(max-width:740px){
+ main{width:94%;padding-top:14px}.grid{gap:9px}h1{margin-top:18px}
+ article{padding:11px 7px;box-shadow:none}.panelHead{align-items:flex-start;flex-direction:column}
+ h2{font-size:23px;margin-bottom:6px}.kicker{font-size:11px;letter-spacing:.03em}.lede{font-size:16px}
+ td,th{font-size:13px;padding:5px 3px}.badge{font-size:12px;padding:4px 5px}
+ svg{font-size:23px}.out{font-size:13px}#hint{font-size:15px}header,footer{font-size:14px}
+ .bar{padding:9px 0;margin:12px 0}.row{width:100%}.row button{margin-left:5px}.row b{font-size:14px}
+ #count{padding-top:6px;font-size:13px}.tabs a{padding:10px;font-size:14px}
 }
-@media(max-width:355px){
- .grid{grid-template-columns:1fr}
- .panelHead{flex-direction:row;align-items:center}
- td,th{font-size:13px}
- svg{font-size:17px}
- .row button{padding:7px 5px;min-width:34px}
+@media(max-width:505px){
+ td,th{font-size:12px;padding:5px 2px}.badge{font-size:11px}
+ svg{font-size:28px}.row button{padding:7px 6px;min-width:39px}.tabs a{padding:10px 8px;font-size:13px}
+ .out strong{display:block}.out{font-size:12px}
 }
-</style></head>
+@media(max-width:370px){
+ .grid{grid-template-columns:1fr}.panelHead{flex-direction:row;align-items:center}
+ .row button{padding:7px 4px;min-width:34px}.row b{font-size:13px}
+ td,th{font-size:14px}svg{font-size:19px}.tabs a{padding:9px 6px;font-size:12px}
+}
+@media print{.bar,.tabs,header,footer{display:none}body,article{background:white}.grid{grid-template-columns:1fr 1fr;break-inside:avoid}article{box-shadow:none}}
+</style>
+</head>
 <body><main>
-<header><a class="kicker" href="index.html#paper">← Back to the study</a><div class="kicker">Fictional example</div></header>
-<h1>Can one classmate change both steps?</h1>
-<p class="lede">Say I get 75 three times. My percentile rises, then falls. A and B both get 70 on Quiz 2. Swap their last marks and watch what happens when you leave out the same person from every quiz.</p>
-<noscript><p>Enable JavaScript to change the group, or use the printed example on page 3.</p></noscript>
-<div class="bar"><div class="row" role="group" aria-label="Classmates to omit from all three quizzes">
-<b>Leave out</b><button data-i="1" aria-pressed="false">A</button><button data-i="2" aria-pressed="false">B</button><button data-i="3" aria-pressed="false">C</button><button id="reset">Reset</button>
+<header><a href="index.html#paper">← Back to the study</a><span class="kicker">Fictional marks</span></header>
+<h1>Who changed the graph?</h1>
+<nav class="tabs" aria-label="Pick an example">
+<a href="#two-drops" id="two-drops">Two drops · p. 2</a>
+<a href="#rise-fall" id="rise-fall">Rise and fall · p. 3</a>
+</nav>
+<p class="lede" id="prompt">I score 75 three times. Two classmates tie on the middle quiz. What happens when they swap their last marks?</p>
+<noscript><p>The controls need JavaScript. You can also work through both cases on <a href="When80.pdf#page=2">pages 2 and 3 of the paper</a>.</p>
+<style>.tabs,.bar,.grid,#hint,details{display:none}</style></noscript>
+<div class="bar"><div class="row" role="group" aria-label="Classmates to leave out of every quiz">
+<b>Leave out</b>
+<button data-i="1" aria-pressed="false">A</button>
+<button data-i="2" aria-pressed="false">B</button>
+<button data-i="3" aria-pressed="false">C</button>
+<button data-i="4" aria-pressed="false">D</button>
+<button id="reset">Reset</button>
 </div><span id="count"></span></div>
 <div class="grid"><article id="left"></article><article id="right"></article></div>
-<div id="hint" aria-live="polite"></div>
-<details><summary>Why do both classes give the same two lists?</summary>
-<p>Hide the names and sort the pairs. The two lists below describe either class.</p>
-<p><code>Quiz 1 → 2 &nbsp; (70,70) &nbsp; (80,70) &nbsp; (90,90)</code><br><code>Quiz 2 → 3 &nbsp; (70,70) &nbsp; (70,80) &nbsp; (90,90)</code></p>
-<p>Two people share that middle 70. The first list says someone moved from 80 to 70. The second says someone moved from 70 to 80. Either the same person made both moves, or two different people did. Both explanations fit every pair.</p>
+<div id="hint" role="status"></div>
+<details id="solution"><summary>What’s the fewest I can leave out?</summary><p id="answer"></p><p id="why"></p></details>
+<details><summary>Why are the two lists identical?</summary>
+<p>Hide the names and sort the remaining score pairs. With everyone included, both classes give the lists below. My own 75s are left out of these lists.</p>
+<p><code id="first"></code><br><code id="last"></code></p>
+<p id="swap"></p>
 </details>
 <details><summary>How do I read the graph?</summary>
-<p>Each graph shows my percentile on a scale from 0 to 100. The dashed line marks 50. Count one for each mark below 75 and half for each tie, including my own. Divide by the number of people still shown and multiply by 100. The labels round to one decimal where needed. The checks use unrounded counts.</p>
-<p>Erasing both means the first step stops rising and the second stops falling. Each can go flat or reverse. For this example, a successful omission makes both flat. At least one classmate must stay. A flat line only describes my standing among those still on the graph.</p>
+<p>Each graph shows my percentile on a scale from 0 to 100. The dashed line marks 50. Count one for each mark below mine and half for each tie, including my own. Divide by the number of people still shown and multiply by 100. The labels round to one decimal where needed. The checks use unrounded counts.</p>
+<p>A movement stops when it goes flat or changes direction. To stop both, leave the same classmates out of all three quizzes. At least one classmate must stay. The graph describes my position among the people who remain.</p>
 </details>
-<footer><span>Rafid Abdullah · Developed with ChatGPT</span><span>Works offline · Fictional marks only</span></footer>
-</main><script>
-const students=['Me','A','B','C'], excluded=new Set(), qs=[0,1,2];
-const classes=[[[75,75,75],[80,70,80],[70,70,70],[90,90,90]],[[75,75,75],[80,70,70],[70,70,80],[90,90,90]]];
-const buttons=[...document.querySelectorAll('[data-i]')];
-function calc(roster,omit){
- const group=roster.filter((v,i)=>!omit.has(i));
- const h=qs.map(j=>group.reduce((sum,row)=>sum+(row[j]<75?2:row[j]===75?1:0),0));
- return {pct:h.map(a=>50*a/group.length),rise:h[1]>h[0],fall:h[2]<h[1]};
+<footer><a href="When80.pdf" id="source">Read the paper</a><a href="index.html#about">Rafid Abdullah · Project credits</a></footer>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const students = ['Me','A','B','C','D'];
+const buttons = [...document.querySelectorAll('[data-i]')];
+const quizzes = [0,1,2], excluded = new Set();
+const examples = {
+  'two-drops': {
+    rows: [[75,75,75],[70,70,70],[70,70,75],[70,75,70],[75,75,80]],
+    swap: [3,4], page: 2, direction: [-1,-1],
+    prompt: 'I score 75 three times. My percentile falls from 80 to 70 to 60. C and D trade their last marks in Class II. Can leaving out just one person stop both drops?',
+    hint: 'Try leaving out C in both classes. Watch what happens to the last step.',
+    why: 'In Class II, C moves from below me to level with me to above me. Without C, D’s drop cancels B’s rise. In Class I, removing C still leaves B and D passing or catching me on the last step. Leaving out a second classmate can work in Class II, but two is never the minimum here.',
+    swapText: 'C and D both got 75 on Quiz 2. Either one could have gone on to score 80. The first list tells us someone caught up with me. The second cannot tell us if that same person went on to pass me.'
+  },
+  'rise-fall': {
+    rows: [[75,75,75],[80,70,80],[70,70,70],[90,90,90]],
+    swap: [1,2], page: 3, direction: [1,-1],
+    prompt: 'I score 75 three times. My percentile rises, then falls. A and B trade their last marks in Class II. Can one classmate account for both movements?',
+    hint: 'Leave out A in both classes. Then try leaving out B as well.',
+    why: 'In Class I, A crosses my mark twice. In Class II, A accounts for the rise and B for the fall. C stays above me on all three quizzes.',
+    swapText: 'Two people share the middle 70. Someone went from 80 to 70 and someone went from 70 to 80. One person could have made both moves, or two different people could have made one each.'
+  }
+};
+let example, classes;
+function calc(rows, omit) {
+  const group = rows.filter((row,i) => !omit.has(i));
+  // Work in half-points. The denominator is the same on all three quizzes.
+  const h = quizzes.map(j => group.reduce((s,row) =>
+    s + (row[j] < rows[0][j] ? 2 : row[j] === rows[0][j] ? 1 : 0), 0));
+  const remains = example.direction.map((sign,j) => sign*(h[j+1]-h[j]) > 0);
+  return {pct:h.map(n => 50*n/group.length), remains};
 }
-function pretty(value){return (Math.round(value*10)/10)+'%'}
-function panel(group,index){
- const o=calc(group,excluded),n=['I','II'][index], count=Number(!o.rise)+Number(!o.fall);
- const data=group.map((row,i)=>'<tr class="'+(excluded.has(i)?'omitted':'')+'"><th scope="row">'+students[i]+(excluded.has(i)?' <small>out</small>':'')+'</th>'+row.map((v,j)=>'<td class="'+(j===2&&(i===1||i===2)?'swapped':'')+'">'+v+'</td>').join('')+'</tr>').join('');
- const points=o.pct.map((v,i)=>[57+138*i,149-v*1.24]);
- let chart='<svg viewBox="0 0 390 184" role="img" aria-label="My percentiles '+o.pct.map(pretty).join(', ')+'"><path d="M24 25H366 M24 149H366" stroke="#d0dcd7"/><path d="M24 87H366" stroke="#b6c8c0" stroke-dasharray="5 4"/><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>';
- points.forEach(([x,y],j)=>{chart+='<circle cx="'+x+'" cy="'+y+'" r="5.2" fill="currentColor"/><text x="'+x+'" y="'+(y-12)+'" text-anchor="middle" font-weight="700" fill="currentColor">'+pretty(o.pct[j])+'</text><text x="'+x+'" y="175" text-anchor="middle" fill="#415958">Q'+(j+1)+'</text>'});
- const outcome=count===2?'Both arrows erased':count===0?'Both arrows remain':o.rise?'Only the rise remains':'Only the fall remains';
- const el=document.querySelectorAll('article')[index];
- el.innerHTML='<div class="panelHead"><h2>Class '+n+'</h2><span class="badge">'+outcome+'</span></div><table aria-label="Fictional scores in class '+n+'"><thead><tr><th>Who</th><th>Q1</th><th>Q2</th><th>Q3</th></tr></thead><tbody>'+data+'</tbody></table>'+chart+'</svg><div class="out"><strong>Fewest to <span>omit &nbsp; '+(index+1)+'</span></strong><br>'+(index?'A accounts for the rise. B accounts for the fall.':'A accounts for the rise and the fall.')+'</div>';
+function minimum(rows) {
+  // These small puzzles have at most four peers. Check every allowed subset.
+  let best;
+  const n = rows.length-1;
+  for (let mask=0; mask<(1<<n)-1; mask++) {
+    const omit = new Set();
+    for (let i=1; i<=n; i++) if (mask & (1<<(i-1))) omit.add(i);
+    if ((!best || omit.size<best.size) && !calc(rows,omit).remains.some(Boolean)) best=omit;
+  }
+  return [...best].map(i=>students[i]).join(', ');
 }
-function render(){
- buttons.forEach(b=>{const chosen=excluded.has(+b.dataset.i);b.setAttribute('aria-pressed',String(chosen));b.disabled=!chosen&&excluded.size===2});
- document.querySelector('#count').textContent=(4-excluded.size)+' people in each graph · Keep at least one peer';
- classes.forEach(panel);
- let a=excluded.has(1),b=excluded.has(2),c=excluded.has(3);
- document.querySelector('#hint').textContent=a&&b?'Both lines are flat. Only C stays with me, so I am below C on every quiz.':a?'Class I is flat. In class II, B still passes me on Quiz 3, so the fall survives. '+(c?'Restore C and leave out B too.':'Now leave out B as well.'):b?'Class I still has A’s two crossings. In class II, leaving out B removes the fall alone.':c?'C scored above me on all three quizzes. Leaving C out changes the percentiles but not their directions.':'Try A first. Compare the two graphs, then leave out B as well.';
+const pretty = value => String(Math.round(10*value)/10);
+function panel(rows,index) {
+  const {pct,remains} = calc(rows,excluded);
+  const name = index ? 'II' : 'I';
+  const outcome = remains[0] ? (remains[1]?'Both remain':'First only') : (remains[1]?'Second only':'Both stopped');
+  const data = rows.map((row,i) => '<tr class="'+(excluded.has(i)?'omitted':'')+'"><th scope="row">'+students[i]+(excluded.has(i)?' <small>out</small>':'')+'</th>'+
+    row.map((v,j)=>'<td class="'+(j===2 && example.swap.includes(i)?'swapped':'')+'">'+v+'</td>').join('')+'</tr>').join('');
+  const points = pct.map((v,i)=>[57+138*i,150-v*1.18]);
+  let chart='<svg viewBox="0 0 390 188" role="img" aria-label="My percentiles '+pct.map(pretty).join(', ')+'"><path d="M24 32H366 M24 150H366" stroke="#d6d3cb"/><path d="M24 91H366" stroke="#acb2c3" stroke-dasharray="5 4"/><polyline points="'+points.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>';
+  points.forEach(([x,y],j)=>{
+    chart+='<circle cx="'+x+'" cy="'+y+'" r="5.2" fill="currentColor"/><text x="'+x+'" y="'+(y-13)+'" text-anchor="middle" font-weight="700" fill="currentColor">'+pretty(pct[j])+'</text><text x="'+x+'" y="180" text-anchor="middle" fill="#4b5569">Q'+(j+1)+'</text>';
+  });
+  const description = remains.every(Boolean) ? 'Both original movements remain.' :
+    remains.some(Boolean) ? 'Only the '+(remains[0]?'first':'second')+' movement remains.' : 'Neither original movement remains.';
+  byId(index?'right':'left').innerHTML='<div class="panelHead"><h2>Class '+name+'</h2><span class="badge">'+outcome+'</span></div>'+
+    '<table aria-label="Fictional scores in Class '+name+'"><thead><tr><th>Who</th><th>Q1</th><th>Q2</th><th>Q3</th></tr></thead><tbody>'+data+'</tbody></table>'+chart+'</svg>'+
+    '<div class="out"><strong>My percentile</strong> '+pct.map(pretty).join(' → ')+'</div>';
+  return 'Class '+name+'. '+description;
 }
-buttons.forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(excluded.has(i))excluded.delete(i);else if(excluded.size<2)excluded.add(i);render()});
-document.querySelector('#reset').onclick=()=>{excluded.clear();render()};render();
-</script></body></html>
+function render() {
+  const limit = example.rows.length-2;
+  for (const b of buttons) {
+    const chosen=excluded.has(+b.dataset.i);
+    b.hidden=+b.dataset.i>=example.rows.length;
+    b.setAttribute('aria-pressed',String(chosen));
+    b.disabled=!chosen && excluded.size===limit;
+  }
+  byId('count').textContent=(example.rows.length-excluded.size)+' people per graph · Keep at least one classmate';
+  const states=classes.map(panel);
+  let hint=excluded.size ? states.join(' ') : example.hint;
+  if (excluded.size===1 && excluded.has(example.swap[0])) {
+    hint+=example.page===2 ? ' In Class I, try leaving out B and D too.' : ' In Class II, try leaving out B too.';
+  }
+  byId('hint').textContent=hint;
+}
+function choose(key) {
+  example=examples[key];
+  excluded.clear();
+  const [a,b]=example.swap;
+  const second=example.rows.map(row=>row.slice());
+  [second[a][2],second[b][2]]=[second[b][2],second[a][2]];
+  classes=[example.rows,second];
+  for (const name of Object.keys(examples)) byId(name).setAttribute('aria-current',String(name===key));
+  byId('prompt').textContent=example.prompt;
+  byId('answer').textContent='Class I needs '+minimum(classes[0])+'. Class II needs '+minimum(classes[1])+'.';
+  byId('why').textContent=example.why;
+  byId('swap').textContent=example.swapText;
+  ['first','last'].forEach((id,i)=>{
+    const pairs=example.rows.slice(1).map(row=>'('+row.slice(i,i+2).join(', ')+')').sort();
+    byId(id).textContent='Q'+(i+1)+' → Q'+(i+2)+'   '+pairs.join('   ');
+  });
+  byId('source').href='When80.pdf#page='+example.page;
+  byId('source').textContent='Paper · page '+example.page;
+  document.querySelectorAll('details').forEach(d=>d.open=false);
+  render();
+}
+buttons.forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.i;
+  if (excluded.has(i)) excluded.delete(i);
+  else if (excluded.size<example.rows.length-2) excluded.add(i);
+  render();
+});
+byId('reset').onclick=()=>{excluded.clear();render()};
+function fromHash() { choose(location.hash==='#two-drops'?'two-drops':'rise-fall'); }
+window.addEventListener('hashchange',fromHash);
+fromHash();
+</script>
+</body></html>

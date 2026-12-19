@@ -1,52 +1,64 @@
-# Hi, I'm Rafid 👋
+![Rafid Abdullah, Rangpur, Bangladesh. A knight follows an L-shaped path across the board.](assets/rafid.svg)
 
-I'm Rafid Abdullah, from Rangpur, Bangladesh. At Notre Dame College in Dhaka I spent a lot of time on two things that involve keeping score. I ran the chess club and wrote a program to track my marks.
+I'm Rafid, from Rangpur, Bangladesh. At Notre Dame College in Dhaka, I kept score in two places. I ran the chess club and wrote a [Python program](projects/bangladesh-academic-analytics-system/README.md) to track my marks.
 
-The chess part was easier to explain. A win was a win. I wasn't sure what to call a 65 when I'd expected an 80 and nobody in my group had scored higher.
+It predicted **at least 80** on my next maths quiz. I got **65**.
 
-## Main work
+Then I asked around. Nobody in my group had scored higher. Even a perfect prediction would have missed that part.
 
-| Software | Research |
-| :--- | :--- |
-| **[Bangladesh Academic Analytics System (AAS)](projects/bangladesh-academic-analytics-system/README.md)** | **[When 80 Doesn't Mean the Same](research/when-80/README.md)** |
-| A Python and Flask project for looking at academic records over time: subject analysis, trends, risk rules, and predictions based on configurable weights. | A quiz prediction I got wrong led to a pilot study and a maths question. If I lose the names on two quiz lists, can I still tell how much my rank depends on one classmate? |
-| [Try the interactive demo](https://aas-admissions-demo-rfd.onrender.com) · [Browse the public code snapshot](projects/bangladesh-academic-analytics-system/) | [Read the paper](research/when-80/manuscript/When80.pdf) · [Reproduce it](research/when-80/REPRODUCE.md) · [Research site](https://rafidabd.github.io/Rafidabd/when-80/) |
-| *The demo uses fictional records. The public source is an earlier version, not all the code behind the newer demo.* | *The October pilot used 20 histories. The December working paper uses fictional examples.* |
+[Try the graph](https://rafidabd.github.io/Rafidabd/when-80/#context) · [Read the 11-page paper](research/when-80/manuscript/When80.pdf) · [Run the checks](research/when-80/REPRODUCE.md) · [Open the tracker demo](https://aas-admissions-demo-rfd.onrender.com)
 
-### Where do I put the middle dot?
+## Where would you put the middle dot?
 
-I went back through 20 report-card histories to see how often a mark and a student's standing moved in opposite directions. It happened [148 times in 814 comparisons](research/when-80/RESULTS.md) where both changed. One detail bothered me. The classmates I could compare from one quiz to the next kept changing.
+Suppose I score **75, 75, 75**. I plot my percentile against everyone who took each pair of quizzes. Both lines go up. Four people count each time. So why do I have two dots for Quiz 2?
 
-So I made up three quizzes where I got 75 every time. Looking forward from the first quiz put me at the 50th percentile on the middle one. Looking back from the last put me at the 25th. Both groups had four people. Both lines went up.
+![Fictional example. My percentile rises from 37.5 to 50 for the first pair and from 25 to 37.5 for the second.](assets/quiz-pairs.svg)
 
-When I kept only the people who took all three quizzes, the line went down twice.
+<details>
+<summary><strong>Keep only the people who took all three. Which way does the line go?</strong></summary>
 
-[Try it with a partner](research/when-80/CLASSROOM.md) · [Try the four-classmate puzzle](research/when-80/README.md) · [What the data covers](research/when-80/DATA.md) · [Research notes](research/when-80/PROGRESS.md)
+![With the same three people, my percentile falls from 50 to 33.3 to 16.7.](assets/same-group.svg)
 
-### More about the software
+**Down. Twice.** Call the four classmates A, B, C and D. C missed the last quiz. D missed the first. On the middle quiz, C scored below me and D scored above me. Swapping them changed my percentile by 25 points without changing the group size.
 
-The Academic Analytics System began as a command line project. I gradually added student histories, subject analysis, trend and risk rules, and heuristic predictions before building a Flask interface around it.
+Of the two classmates who took all three, one caught up with me and then passed me. The other was ahead the whole time. [Check the five fictional score histories](research/when-80/CLASSROOM.md).
 
-I also have an [interactive demo](https://aas-admissions-demo-rfd.onrender.com) where visitors can explore the student, admission preparation and educator tools with fictional sample data, without signing up. It's a preview, not a place for real student records. The public source linked above is a cleaned snapshot of an earlier version, not the complete code behind the newer demo. I haven't called the prediction system machine learning because it isn't.
+</details>
 
-## Other things I've been building
+## [When 80 Doesn't Mean the Same](research/when-80/README.md)
 
-| NIRAPOD | unwind. |
-| :--- | :--- |
-| **[Digital trust prototype](projects/nirapod/README.md)** | **[Browser playground](https://github.com/Rafidabd/unwind-playground)** |
-| A Bangla-first, English-supported tool I'm working on for examining scam messages, suspicious posts, and online claims. It shows warning signs and possible sources to check, not automatic truth verdicts. | I got bored waiting for my actual projects to load, made a tiny universe, and kept adding things. Now there's a rage room, marble machines, chess pieces, painting, and planets to mess with. |
-| [Read what it does](projects/nirapod/README.md) | [Play it](https://rafidabd.github.io/unwind-playground/) · [Browse the code](https://github.com/Rafidabd/unwind-playground) |
-| *Prototype · source private · no public demo yet* | *Live website · source public* |
+I compared consecutive quiz marks from 20 students who shared their report cards. In [148 of 814 comparisons](research/when-80/RESULTS.md) where both the mark and the student's standing changed, they moved in opposite directions.
 
-## Earlier code
+Then I tried covering the names. In a [fictional example on page 2](research/when-80/manuscript/When80.pdf), my percentile falls from 80 to 70 to 60. Swap two classmates' last marks and all three numbers stay put. But in one version, leaving out **one** classmate stops both drops. In the other, it takes **three**.
 
-- [Student Performance Tracker](https://github.com/Rafidabd/student-performance-tracker) was one of my first Python projects. It handles student records, rankings, charts and CSV reports.
-- [Expense Tracker CLI](https://github.com/Rafidabd/expense-tracker-cli) logs expenses in a CSV file and summarizes spending from the command line.
+[Try the swap](https://rafidabd.github.io/Rafidabd/when-80/two-quiz-lists.html#two-drops) · [Data and limits](research/when-80/DATA.md) · [How I worked on this](research/when-80/README.md#how-i-worked-on-this)
 
-I mostly work in **Python**, with **Flask, HTML, CSS, JavaScript, Jinja2, JSON and CSV** for the web and data parts of my projects. I've also used **Matplotlib, Git and testing tools** while learning how to organize larger programs.
+<details>
+<summary><strong>The formula said three. The instructions asked for a row that didn’t exist.</strong></summary>
 
-## Away from the keyboard
+On page 8, the minimum really is three. But an earlier draft of the proof told me to cross out two rows of one kind. There was only one. A classmate who helped on both steps had been counted twice.
 
-Chess has been a big part of my life outside coding. I joined the Notre Dame Chess Club as a volunteer and eventually became its president, which meant a lot of time organizing tournaments, coaching chess teams, working with volunteers and handling unexpected changes. I've also competed in debates and coached debate teams, taken part in math and English olympiads, played football as a goalkeeper and helped with student publications.
+That changed what needed testing. For all 72 ways to match the rows in that example, the [test](research/when-80/code/test_manuscript.py) now checks which rows can actually be removed and recalculates the percentiles. [The correction](research/when-80/PROGRESS.md)
 
-I'm still learning a lot, and I like having the earlier projects here alongside the newer ones. They show how I got from small Python exercises to problems I now want to spend much more time on.
+</details>
+
+## A few things I've built
+
+**[Bangladesh Academic Analytics System](projects/bangladesh-academic-analytics-system/README.md)** started in the terminal. The [forecast](projects/bangladesh-academic-analytics-system/modules/intelligence/prediction.py) gives [50% of the weight](projects/bangladesh-academic-analytics-system/config/config.json) to the latest result, 30% to the average and 20% to a trend estimate. The public Flask code is an earlier snapshot. The [newer demo](https://aas-admissions-demo-rfd.onrender.com) uses fictional records.
+
+**[Apartment Ledger](https://github.com/Rafidabd/apartment-ledger)** grew out of one question in our flat. When the caretaker gave someone cash, did it come from our shared fund or his pocket? The Flask and SQLite app keeps those debts separate. I can type groceries in বাংলা or English.
+
+**[NIRAPOD](projects/nirapod/README.md)** is a Bangla-first prototype for suspicious messages. If a text asks for a one-time password, I want to show the exact request that raised the warning. The code is private for now.
+
+**[unwind.](https://rafidabd.github.io/unwind-playground/)** started while I was waiting for the tracker and NIRAPOD to load. You can build a marble run or put things under a hydraulic press. [Source](https://github.com/Rafidabd/unwind-playground)
+
+<details>
+<summary>My first Python projects</summary>
+
+[Student Performance Tracker](https://github.com/Rafidabd/student-performance-tracker) handles marks, rankings, charts and CSV reports. [Expense Tracker CLI](https://github.com/Rafidabd/expense-tracker-cli) saves purchases to JSON. I kept both here because they're the first versions of problems I still work on.
+
+</details>
+
+## Away from the screen
+
+I joined the Notre Dame Chess Club as a volunteer and became its president. At our 10th National Chess Carnival, I led 23 organizers across campus. We set up one room with a laptop, walkie-talkies and a running log. Every half hour, each area checked in. If something couldn't wait, volunteers could act first and write it down afterward.
