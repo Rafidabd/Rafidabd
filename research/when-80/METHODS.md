@@ -1,60 +1,53 @@
-# Method notes
+# How I count a change in standing
 
-*Method for the first exploratory comparison (October 31, 2026); record-status note updated November 14, 2026. The published pilot figures are unchanged.*
+[Working paper](manuscript/When80.pdf) · [Run the code](REPRODUCE.md) · [Pilot results](RESULTS.md)
 
-## Records and measures
+A mark of 75 in a group of five could put me at the top, the bottom or right in the middle. To plot one point I need to know who else is on that paper. To connect two points I need to know who stayed.
 
-NDC's HSC 2026 students received three printed academic reports: Term, Sent Up 1 and Sent Up 2. They include major exam results and corresponding monthly quizzes. Science, Humanities and Business Studies have different subjects; first year and second year papers also need to be distinguished.
+## The October pilot used pairs
 
-Each report contains weighted combined results, which reuse quiz marks and sometimes earlier major exam performance. I keep **component marks** and **combined totals** separately. Counting both as distinct assessments would artificially duplicate information.
+For each pair of consecutive quizzes I kept students with numerical marks on both. Each comparison stayed within a subject, paper and report period. I used the individual marks because the weighted totals on later reports can count earlier work again. A missing mark did not become a zero.
 
-## Data handling
+I calculated each student's midpoint percentile using the same people at both ends. With $L$ lower marks, $T$ tied marks **including the student's own**, and $n$ people in the matched group, the percentile is
 
-Each extracted row identifies an anonymous participant code, department, subject/paper, assessment, quiz/major exam type, mark and maximum mark. Missing or illegible values will be recorded rather than guessed.
+$$
+p=100\frac{L+T/2}{n}.
+$$
 
-The October 31, 2026 pilot used 20 histories transcribed from supplied report cards. As of November 14, I have also checked 11 histories originally entered from handwritten notes against their source records. The observed research set now includes **31 student histories**, but the published pilot has **not** been recomputed using all 31. Four synthetic examples in the working file were created solely for software testing and are not student observations. Matched groups in the published pilot contained 14 to 18 students.
+For each student I took the later value minus the earlier one, once for marks and once for percentiles. If either change was zero, the comparison stayed out of the directional count. Opposite signs meant disagreement. The published calculation treated stored numerical marks on a common 100-point scale. Checking the original scale and paper comparability remains important before extending it.
 
-Report card photos and original Google Form responses will stay in restricted storage. Google Forms login for uploads doesn't make the collection process fully anonymous. No report cards, names, IDs, participant level marks or response screenshots are being published here.
+I repeated the count using two alternatives.
 
-## How I'll compare scores
+- Require absolute changes of at least five marks and ten percentile points.
+- Replace the percentile with a standardized score for each quiz in that matched group. Subtract the mean and divide by the group's standard deviation. A quiz with no spread gives no usable standardized score. Count only comparisons where both raw and standardized scores move.
 
-The first analysis compares consecutive pairs of quizzes in the **same subject and report period**. For each pair, I used students who had valid marks for **both** quizzes. That matters: if one quiz has a different set of students, a change in the sample average might reflect who is included rather than a change in the assessment.
+The pilot had 20 histories, 57 pairs and 936 student comparisons. The group sizes of 14–18 describe the pairs actually used. A different set of classmates can qualify for the next pair. That's why simply drawing a line through three pairwise results can give the middle quiz two different points.
 
-1. **Raw marks:** convert scores to percentages where the maximum marks are known; note whether each student's mark rose or fell.
-2. **Relative standing:** compare each mark with the distribution of scores for those *same participating students* on each quiz. I checked both standardized scores and midpoint percentiles, using scores only where the matched group had usable variation.
-3. **Different directions:** count occasions when raw marks rise while relative standing falls, or the reverse. I assigned tied marks a midpoint percentile rank. Comparisons with no change in either measure did not enter the directional denominator.
+## The paper uses a common group for all three quizzes
 
-If too few students have matching marks for a subject or quiz pair, I'll leave it out rather than report a shaky comparison. Comparing quizzes with major exams, or first year papers with second year papers, needs separate treatment.
+The question now is how many of the **same classmates** would have to be left out on all three quizzes to change both directions. I stay, and at least one classmate stays. A proposed omission is a sensitivity check. Nobody's record is changed.
 
-## Deciding what counts as a disagreement
+1. Start with my three marks and one complete roster of classmates. Both initial changes must be nonzero.
+2. Give me one unit for each classmate below me, half for a tie and zero for each above me. On a fixed roster, a change in the sum has the same sign as a change in percentile. The fixed self-tie cancels.
+3. To **erase** both directions, each step must become flat or go the other way. To **reverse** both, each must go strictly the other way. Solve those two questions separately.
+4. For a known matching, minimize the size of the omitted group. If no permitted group works, report that separately. With unknown links, ask which finite minima can occur and whether any matching fails.
 
-For each comparable pair of quizzes, I'll record whether the raw percentage and the chosen relative standing measure went up, down or stayed the same for each student.
+### What is missing from the two lists?
 
-A **directional disagreement** is when one rises while the other falls. Ties and very small changes will be reported separately instead of being forced into an increase or decrease. I calculated the main result using nonzero changes in both measures, then checked sensitivity with a minimum of five marks and ten percentile points.
+One list gives each classmate's first and middle marks. The other gives their middle and last marks. My own row has already been taken out. Only identical middle marks may be matched. Every bijection inside each such block must be allowed, independently of the other blocks. Equal middle-mark counts alone cannot tell us whether the lists came from the same students.
 
-For standardized scores, I need a usable spread of marks; if everyone in the matched group has the same score, the standard deviation is zero and a z score cannot be calculated. Percentiles may also be coarse or tied in a small group. The report will say when those comparisons aren't informative.
+### Which result applies?
 
-The [first results](RESULTS.md) report the number of **students**, the number of eligible **quiz pairs**, and the number of **paired changes for individual students**. Several observations from one student are not the same as several independent participants. The pilot describes patterns rather than treating every change as independent evidence for a statistical test.
+**Any number of ties.** Orient the two changes for each classmate so that a positive contribution supports the original direction. Within each block, sorting those two columns in the same order maximizes the number of successful sets at each size. Opposite order minimizes it. The two extremes needn't reveal all possible minima. See [the general algorithm](code/three_quizzes.py) and Proposition 1, page 4.
 
-## Checks before conclusions
+**At most one tie change per step.** A classmate changes tie status if they tie me on exactly one quiz in that pair. One peer can enter and a different peer can leave on the next step. If one enters while another leaves on the *same* step, that counts as two. Under the one-change condition, every integer between the smallest and largest finite minima occurs. The finite set can also be empty. See [the interval algorithm](code/tie_interval.py) and Proposition 2, pages 5–7.
 
-- Confirm unique participant count, complete/legible reports and permission to use records.
-- Verify quiz labels, chronology, subject identity and score maxima.
-- Report how many students can be matched in **each pair** of assessments. Thirty submissions do not mean thirty usable scores in every subject.
-- See whether the overall picture changes with percentiles instead of standardized scores, and after leaving out incomplete histories.
-- Report the number of students as well as the number of paired changes. Repeated observations from one student are not independent participants.
-- Ask a statistics/education mentor to check the method before external submission.
+The general implementation counts half-places as integer units. Doubling both a contribution and its threshold preserves the comparison. The interval implementation rounds only under the tie-change condition. With more changes, use the general bounds or enumerate the possible links.
 
-Retrospective prediction benchmarking may be considered later, but it has **not** been carried out. It would require preventing future information from entering earlier predictions.
+### A check on the proof
 
-## Limits of the comparison
+In the construction on page 6, the $U$ selected rows already include $D$ rows helping both steps. When $U<A$, take $F-U-D$ further rows of type $(0,1)$. The worked example on page 8 has just one such row available. [The test](code/test_manuscript.py) selects actual classmates, recomputes the retained percentiles using fractions and compares the result with exhaustive search.
 
-A lower average doesn't necessarily mean an exam was harder. It could also reflect preparation, marking, the material tested or who submitted records. Relative standing in this sample is not an official college rank.
+## What the calculations leave open
 
-The study can show where two descriptions of performance disagree. It cannot tell me a student's underlying ability or which description is automatically more useful. A relative measure can also hide things: someone's standing may change because of who is in the comparison group, not only because of the student's own work. The participants are from one college, so I won't treat the findings as representative of Bangladesh.
-
-## What the findings might be used for
-
-One practical question is whether a dashboard ought to show raw and relative trends together, or whether that would make things more confusing. The report card analysis alone can't answer whether students, teachers or parents would understand or benefit from such a display. That would need a separate interface study or feedback from actual users.
-
-I'll keep that distinction clear when discussing how this work relates to the Bangladesh Academic Analytics System.
+No comparison establishes learning, exam difficulty or anyone's official position at NDC. The quiz pairs overlap and students recur. I have no basis for treating the possible links as equally likely. The [data note](DATA.md) explains what readers can verify. The [discussion on page 11](manuscript/When80.pdf) lists the related work and the question of priority.

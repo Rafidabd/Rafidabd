@@ -1,0 +1,26 @@
+{
+  "four_middle_levels_1_to_6": {
+    "checks": 69832,
+    "classes": 74612,
+    "eligible": 46804,
+    "mixed_feasibility": 848,
+    "only_impossible": 31118,
+    "table_pairs": 34916,
+    "variable_finite_minima": 7364
+  },
+  "ties_permitted_exactly_5": {
+    "classes": 169911,
+    "eligible": 125178,
+    "size_rule_checks": 692840,
+    "table_pairs": 69284
+  },
+  "two_levels_1_to_14": {
+    "checks": 175392,
+    "classes": 319769,
+    "eligible": 252780,
+    "mixed_feasibility": 8576,
+    "only_impossible": 54984,
+    "table_pairs": 87696,
+    "variable_finite_minima": 54272
+  }
+}

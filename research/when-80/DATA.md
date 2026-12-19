@@ -1,13 +1,27 @@
-# About the data
+# Which numbers come from students?
 
-For this study, I've been collecting academic records from Notre Dame College's HSC 2026 batch. As of November 14, 2026, I have **31 observed student histories**: 20 transcribed from supplied report cards and 11 originally entered from handwritten notes, which I have since checked against their source records. Some report-card fields remain incomplete or missing; checking a history against its source does not mean every quiz mark is available. I also created four synthetic histories to test the software; those aren't student observations.
+**Only the October pilot uses student histories.** The [working paper](manuscript/When80.pdf) and its [executable examples](code/examples.py) use fictional scores. The 65 that prompted the question is my own recollection.
 
-Each report card has more useful detail than its final average. The Term report shows three quiz marks and an exam mark for each subject. Sent Up I adds four quizzes and another exam, and Sent Up II includes five quiz columns and its exam. Not every subject has a mark in every quiz column, so a dash isn't automatically a zero. I've kept entries such as `Ex` and `Ab` as printed instead of treating them all the same.
+## October pilot
 
-The private working spreadsheet contains 35 entries in total: 31 observed student histories and four separately labeled synthetic software-test histories. **Those 35 entries do not represent 35 students**, and the entire 31-student set is not the sample for the published pilot. **The first public results use only the 20 histories transcribed from supplied report cards.** The other 11 observed histories have now been source-checked but were not included in those original calculations. Synthetic test histories are not used in research analyses, and I have not published the private student-level data.
+The published totals come from 20 histories transcribed from supplied report cards from Notre Dame College, Dhaka, HSC 2026. Some histories have missing fields. Matched groups ranged from 14 to 18 people per quiz pair. Their standing is relative to the people who contributed marks for that pair.
 
-Any expanded analysis will use only marks that I can tie back to collected records. I also won't upload the report card images or individual level data here; they include personal academic information.
+Term, Sent Up I and Sent Up II contain component marks and weighted results. Some totals reuse earlier marks. I kept components separate, and a dash, an absence or an exemption did not count as a score of zero.
 
-What I'm interested in is fairly simple to explain: if someone's mark drops from one quiz to another, did their standing among the *same participating students* drop too? For now, that question is more useful than a claim about which paper was harder or which measure is fairer.
+## Update on the additional records · 19 December 2026
 
-[Research overview](README.md) · [First results](RESULTS.md) · [Method notes](METHODS.md) · [Progress](PROGRESS.md)
+My November note described 11 more histories as checked against their sources. The saved versions leave a question about the origin of those values. I am keeping them out of the public results until I can reconcile them against the originals. The four separate software test histories also stay out of the pilot.
+
+The published totals haven't changed. Any expanded analysis would need a separate description of its sources, missing fields, quiz maxima, comparable papers and permission to use the records.
+
+## What can be checked here?
+
+| Material | Public check |
+| --- | --- |
+| [October results](RESULTS.md) | Sum the seven subject rows, verify their percentages and check the denominator. |
+| [Five fictional students](RESULTS.md#five-fictional-students) | Recalculate both percentiles by hand or with Python. |
+| [Three-quiz paper](manuscript/When80.pdf) | Reproduce the worked examples and the exhaustive checks from generated marks. |
+
+The report cards, form responses and individual records stay private. Readers cannot reconstruct the original student-level analysis from the public totals. Please keep student marks, names, IDs, report photos and private spreadsheets out of issues and pull requests. A small invented example is enough to describe a bug.
+
+[Research overview](README.md) · [How the comparisons work](METHODS.md) · [Reproduction guide](REPRODUCE.md)

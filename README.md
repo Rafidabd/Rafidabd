@@ -9,19 +9,21 @@ Most of my coding time goes into student performance and education. Outside of t
 | Software | Research |
 | :--- | :--- |
 | **[Bangladesh Academic Analytics System (AAS)](projects/bangladesh-academic-analytics-system/README.md)** | **[When 80 Doesn't Mean the Same](research/when-80/README.md)** |
-| A Python and Flask project for looking at academic records over time: subject analysis, trends, risk rules, and predictions based on configurable weights. | An ongoing NDC study asking when a student's raw mark and their standing among the same participating students tell different stories. |
-| [Try the interactive demo](https://aas-admissions-demo-rfd.onrender.com) · [Browse the public code snapshot](projects/bangladesh-academic-analytics-system/) | [Research website](https://rafidabd.github.io/Rafidabd/when-80/) · [First results](research/when-80/RESULTS.md) · [Methods](research/when-80/METHODS.md) |
-| *The demo uses fictional records. The public source is an earlier version, not all the code behind the newer demo.* | *Ongoing research. The published pilot uses 20 report-card histories, not every entry in my working file.* |
+| A Python and Flask project for looking at academic records over time: subject analysis, trends, risk rules, and predictions based on configurable weights. | A quiz prediction I got wrong led to a pilot study and a maths question. If I lose the names on two quiz lists, can I still tell how much my rank depends on one classmate? |
+| [Try the interactive demo](https://aas-admissions-demo-rfd.onrender.com) · [Browse the public code snapshot](projects/bangladesh-academic-analytics-system/) | [Read the paper](research/when-80/manuscript/When80.pdf) · [Reproduce it](research/when-80/REPRODUCE.md) · [Research site](https://rafidabd.github.io/Rafidabd/when-80/) |
+| *The demo uses fictional records. The public source is an earlier version, not all the code behind the newer demo.* | *The October pilot used 20 histories. The December working paper uses fictional examples and awaits independent review.* |
 
 ### How one led to the other
 
 My analytics program once estimated that I'd score at least 80 on a mathematics quiz. I scored 65, which turned out to be the highest mark in my group.
 
-It was a pretty good reminder that a prediction can be wrong for reasons the code doesn't understand. I had been comparing marks across exams without paying enough attention to how different the exams themselves could be.
+That got me looking at old NDC report cards. In the [first pilot](research/when-80/RESULTS.md), marks and standing moved in opposite directions in 148 of 814 comparisons where both changed. The same students come up more than once.
 
-That's what led me to start *When 80 Doesn't Mean the Same*. I've been collecting report cards and older marks from NDC's HSC 2026 batch. My first public analysis uses 20 histories I could trace to supplied report cards: in 148 of 814 matched quiz comparisons where both measures changed, raw marks and relative standing moved in opposite directions (18.2%). I have since checked 11 additional histories entered from handwritten notes against their source records, bringing the observed research records to 31 students. Four synthetic histories remain separate software tests. The published pilot still uses only the original 20 report-card histories; its figures have not yet been recalculated with the additional 11. It's an early result, not a finding about the entire college.
+Then I tried plotting three fictional quizzes. My middle mark was 75. Looking forward from the first quiz put me at the 50th percentile. Looking back from the last put me at the 25th. The groups were the same size. They just weren't the same people.
 
-[Research website](https://rafidabd.github.io/Rafidabd/when-80/) · [First results](research/when-80/RESULTS.md) · [Read the method](research/when-80/METHODS.md) · [See the progress notes](research/when-80/PROGRESS.md)
+So I fixed the group. That left another question. If my percentile falls twice and I lose the names linking the quiz lists, can I still tell how many classmates I'd have to leave out to stop both drops?
+
+[Try the four-classmate puzzle](research/when-80/README.md) · [What the data covers](research/when-80/DATA.md) · [Research notes](research/when-80/PROGRESS.md)
 
 ### More about the software
 

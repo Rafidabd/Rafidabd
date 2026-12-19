@@ -1,0 +1,10 @@
+{
+  "classes": 31464,
+  "excluded_flat": 9498,
+  "two_nonflat": 21966,
+  "distinct_pairs_of_tables": 15182,
+  "endpoint_pairs_checked_by_size_and_rule": 116740,
+  "erase_cost_varies": 2770,
+  "reverse_cost_varies": 682,
+  "tables_with_multiple_completions": 5428
+}

@@ -1,0 +1,24 @@
+{
+  "split_middle_up_to_five_peers": {
+    "all_classes": 2118759,
+    "at_most_one_change_per_step": 307913,
+    "checks_on_pairs_with_a_focal_tie": 359356,
+    "checks_with_both_finite_and_impossible": 5686,
+    "checks_with_several_finite_minima": 30372,
+    "eligible_table_pairs": 189324,
+    "pairs_with_a_focal_tie": 179678,
+    "table_rule_checks": 378648,
+    "two_nonzero_steps": 266144
+  },
+  "three_levels_up_to_six_peers": {
+    "all_classes": 1107567,
+    "at_most_one_change_per_step": 66780,
+    "checks_on_pairs_with_a_focal_tie": 62840,
+    "checks_with_both_finite_and_impossible": 1550,
+    "checks_with_several_finite_minima": 10112,
+    "eligible_table_pairs": 32668,
+    "pairs_with_a_focal_tie": 31420,
+    "table_rule_checks": 65336,
+    "two_nonzero_steps": 58964
+  }
+}

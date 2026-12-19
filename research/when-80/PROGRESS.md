@@ -1,21 +1,39 @@
 # Research notes
 
-I'm studying results from Notre Dame College's HSC 2026 batch. What started as a question about one bad mathematics prediction has turned into a much bigger job of going through old report cards.
+[Paper](manuscript/When80.pdf) · [Reproduce the calculations](REPRODUCE.md) · [Pilot results](RESULTS.md)
 
-**November 14, 2026**
+These notes summarize the work by date. The dates refer to the analysis and drafts. Git records when the files were added.
 
-I have now checked the 11 histories originally entered from handwritten notes against their source records. This brings the observed student histories to 31: 20 transcribed from supplied report cards and 11 source-checked handwritten histories. Four additional synthetic histories remain separate software-test entries, not student observations. The published October 31 pilot still uses only the original 20 report-card histories, and I have not recalculated its figures for all 31.
+## 19 December 2026 · Which rows do I actually remove?
 
-**October 31, 2026**
+The short proof had the right minimum but one wrong instruction. It said to take $F-U$ extra rows of type $(0,1)$. That counted a row twice whenever it helped on both steps. The number needed is $F-U-D$.
 
-My working file has 20 student histories transcribed from supplied report cards and 11 more entered from my handwritten notes. I also made four synthetic histories while testing the software. Those four aren't student observations, and the entries from handwritten notes still need checking against their sources. I've been putting the marks into a consistent format so I can compare the same subject and quiz round across students.
+Page 8 has a case where the old instruction asks for two such rows and only one exists. The [new check](code/test_manuscript.py) actually selects the rows and recalculates the percentiles for all 72 matchings. Comparing just the final minimum wouldn't have caught that mistake.
 
-One thing I had to sort out early was how NDC calculates its report card totals. The Sent Up results include marks from earlier assessments, so they aren't three independent exams. I'm keeping the individual quiz and exam marks separate from those weighted totals.
+The working paper puts the original question, both proofs and their limits in one place. I used ChatGPT in developing and checking the mathematical arguments, examples, code and writing. Independent review is pending.
 
-I'm also being careful about what the comparisons can show. A lower class average might be related to a harder paper, but that isn't something I can prove from these records alone. And a student's standing among the people who shared their marks isn't the same as their official NDC position.
+## 18 December 2026 · Staying tied
 
-I've now run an initial descriptive comparison using the 20 histories I can trace to supplied report cards. Across 814 comparisons where both the raw score and standing relative to others in the sample changed, they moved in opposite directions 148 times (18.2%). I'm treating this as a pilot result, not a conclusion about the entire college. The [results note](RESULTS.md) explains the calculation and its limits.
+I was counting how many classmates tied me. The more useful count was how many *started or stopped* tying me. A classmate tied on every quiz contributes zero change. When two leave a tie at once, the minimum can jump straight from two to four. The five-classmate example is on page 9.
 
-The report cards and spreadsheet containing individual student marks are private. I have a separate working copy for software tests, but generated example records aren't research observations.
+## 17 December 2026 · Two middle dots
 
-[Read the first results](RESULTS.md) · [Read about the data](DATA.md) · [Research overview](README.md) · [Method notes](METHODS.md)
+In one invented example, my mark of 75 on the middle quiz gave me a percentile of 50 against one group and 25 against another. Both comparisons showed a rise. Keeping only the classmates present on all three quizzes gave me two drops.
+
+Even after fixing the roster, I still needed to know which marks belonged together. Swapping two last marks can leave both lists unchanged and change how many classmates I need to leave out.
+
+## 14 November 2026 · Additional histories
+
+I reported checking eleven additional histories that began as handwritten entries. The [December data note](DATA.md) explains why the public results still use the original 20 histories. The four software test histories were always separate from the pilot.
+
+## 31 October 2026 · First count
+
+One thing I had to sort out early was how NDC calculates report card totals. The Sent Up results include marks from earlier assessments, so they aren't three independent exams.
+
+Across 814 comparisons where both raw marks and standing changed, the two moved in opposite directions 148 times. The [original counts](RESULTS.md) describe repeated comparisons in a volunteer group. They don't tell me how difficult a particular paper was.
+
+## Questions for a reader
+
+Does the independence argument on page 7 follow from the permitted pairings? Is there a known result on tables with fixed margins that already implies the interval claim for this minimum?
+
+[Overview](README.md) · [Methods](METHODS.md)
