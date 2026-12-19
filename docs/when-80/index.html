@@ -87,6 +87,42 @@ table{font-size:13px}.bars{width:23%}.label,small{letter-spacing:.04em}
 .brand svg,.by img{margin-right:12px}
 .pair{margin:-5px -8px}.pair a{margin:5px 8px}
 @media(max-width:600px){.links a+a{margin:0}.links{margin-top:8px}.pair a{font-size:13px}.pair .btn{padding:13px 12px}.calc output{font-size:30px}}
+
+header{position:relative}
+h1 em{position:relative;display:inline-block}
+h1 em svg{position:absolute;bottom:-.08em;width:116%;left:-7%;height:.2em;overflow:visible}
+figure{box-shadow:0 16px 45px #16302a10,0 2px 3px #16302a08}
+.groupkey{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;font:bold 13px/1.5 Arial,sans-serif;color:var(--teal);margin:0 0 12px}
+.groupkey span{margin:2px 7px}
+.groupkey span+span{color:var(--rust)}
+.groupkey span:before{content:"";display:inline-block;width:14px;height:3px;background:currentColor;vertical-align:middle;margin-right:6px}
+#explain{min-height:69px}
+#trace{background:none;padding:9px 4px;color:var(--teal);text-decoration:underline;text-underline-offset:4px;flex:none}
+#trace:hover{box-shadow:none;color:var(--rust)}
+#trace[hidden]{display:none}
+.scale{height:9px;background:#385259;border-radius:6px;position:relative;margin:23px 1px 7px}
+#interval{display:block;position:absolute;height:100%;background:#ffbd8c;border-radius:8px;min-width:1px}
+#interval:before,#interval:after{content:"";position:absolute;top:-3px;width:3px;height:15px;background:#ffdfbc}
+#interval:before{left:0}#interval:after{right:0}
+.axis{display:flex;justify-content:space-between;color:#d3e3df;font:12px monospace}
+#loss{min-height:3.2em}
+@media(prefers-reduced-motion:no-preference){
+  @keyframes ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes enter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes expand{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+  h1 em path,.first line{stroke-dasharray:1;animation:ink .72s ease-out both}
+  .first circle,.first text{animation:enter .44s ease-out both}
+  .first line:nth-child(2){animation-delay:.18s}
+  .first text{animation-delay:.28s}
+  .btn,.switch button{transition:background .18s, color .18s,transform .18s}
+  .btn:hover{transform:translateY(-2px)}
+  .pilot-bar-track i{transform-origin:left}
+  .seen i{animation:expand .65s ease-out both}
+  #interval{transition:width .09s linear,left .09s linear}
+}
+@media(prefers-reduced-motion:reduce){#trace{display:none}}
+@media(max-width:600px){#explain{min-height:88px}.groupkey{font-size:12px}#loss{min-height:4.8em}}
+@media print{#trace,.scale,.axis{display:none}}
 </style></head>
 <body id="top"><a class="skip" href="#question">Skip to the study</a>
 <nav class="wrap" aria-label="Study">
@@ -97,7 +133,7 @@ table{font-size:13px}.bars{width:23%}.label,small{letter-spacing:.04em}
 <header id="question" class="wrap grid">
 <div>
 <div class="label">Mathematics &amp; education &nbsp; / &nbsp; Dhaka</div>
-<h1>When <em>80</em><br>Doesn’t Mean<br>the Same</h1>
+<h1>When <em>80<svg aria-hidden="true" viewBox="0 0 100 18"><path pathLength="1" d="M2 13Q44 0 98 7" stroke="#c05932" fill="none" stroke-linecap="round" stroke-width="3"/></svg></em><br>Doesn’t Mean<br>the Same</h1>
 <p class="lead">My tracker predicted at least 80 on a maths quiz. I got 65. Then I asked around. It was the highest mark in my group.</p>
 <p>Even if my program had guessed 65 exactly, how would I have known that?</p>
 <div class="by"><img src="assets/rafid-photo.jpg" alt="" width="42" height="42"><div><strong>Rafid Abdullah</strong><br>Notre Dame College, Dhaka · HSC 2026</div></div>
@@ -114,8 +150,9 @@ table{font-size:13px}.bars{width:23%}.label,small{letter-spacing:.04em}
 <g text-anchor="end"><text x="42" y="52">50</text><text x="42" y="122">30</text><text x="42" y="192">10</text></g>
 <g text-anchor="middle"><text x="84" y="221">Quiz 1</text><text x="232" y="221">Quiz 2</text><text x="380" y="221">Quiz 3</text></g>
 <g id="marks"></g></svg>
+<div class="groupkey" id="groups"></div>
 <figcaption aria-live="polite" id="explain">With each pair, I rise from 37.5 to 50 and from 25 to 37.5. With the same three people, I fall from 50 to 33.3 to 16.7.</figcaption>
-<a href="#method" style="font-size:14px">Check the scores</a>
+<div class="spread"><a href="#method" style="font-size:14px">Check the scores</a><button id="trace" hidden>Replay change</button></div>
 </figure></header>
 <section class="band" id="method"><div class="wrap grid">
 <div id="people"><div class="label">02 / The classroom puzzle</div>
@@ -171,6 +208,7 @@ table{font-size:13px}.bars{width:23%}.label,small{letter-spacing:.04em}
 <input type="range" id="copies" min="1" max="50" value="10">
 <div class="spread"><span>Copies per row</span><output for="copies" id="r">10</output></div>
 <div class="spread"><span>Minimum omissions</span><output for="copies" id="range">10 or 20</output></div>
+<div aria-hidden="true" id="meter" hidden><div class="scale"><i id="interval"></i></div><div class="axis"><span>0</span><span>50</span><span>100</span></div></div>
 <p aria-live="polite" id="loss">Any single guess misses by at least 5 classmates in one of these two matchings.</p>
 <details><summary>Check the two matchings</summary><p>I score 75 throughout. Keep one classmate at 90 throughout. Repeat each of the two rows below as many times as the slider says.</p>
 <p>I. (80, 70, 80) and (70, 70, 70). Only the first row crosses me. Remove every copy of it.</p>
@@ -193,30 +231,93 @@ table{font-size:13px}.bars{width:23%}.label,small{letter-spacing:.04em}
 const byId = id => document.getElementById(id);
 const scores = Array.from(byId('scores').tBodies[0].rows, row =>
   Array.from(row.cells).slice(1).map(cell => Number(cell.textContent)));
-function line(quizzes, color) {
+function percentiles(quizzes) {
   const group = scores.filter(row => quizzes.every(q => Number.isFinite(row[q])));
-  const points = quizzes.map(q => {
+  return quizzes.map(q => {
     const credit = group.reduce((s,row) => s + (row[q] < scores[0][q] ? 1 : row[q] === scores[0][q] ? .5 : 0),0);
     const rank = 100*credit/group.length;
     return {x:84+148*q,y:221-3.5*rank, label:Math.round(10*rank)/10};
   });
-  return '<polyline fill="none" stroke="'+color+'" stroke-width="4" points="'+points.map(p=>p.x+','+p.y).join(' ')+'"/>'+
-    points.map(p=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="7" fill="'+color+'"/><text text-anchor="middle" class="value" fill="'+color+'" x="'+p.x+'" y="'+(p.y-15)+'">'+p.label+'</text>').join('');
+
 }
-function draw(all) {
+// Keep both middle points during the transition. Only endpoints are observations.
+const common = percentiles([0,1,2]);
+const split = percentiles([0,1]).concat(percentiles([1,2]));
+const joined = [common[0],common[1],common[1],common[2]];
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const marks = byId('marks');
+marks.innerHTML = '<line pathLength="1"/><line pathLength="1"/>' +
+  split.map(()=>'<circle r="7" stroke="#fffef9" stroke-width="2"/>').join('') +
+  split.map(()=>'<text class="value" text-anchor="middle"></text>').join('');
+const segments=marks.querySelectorAll('line');
+const dots=marks.querySelectorAll('circle');
+const labels=marks.querySelectorAll('text');
+function attrs(element, values){
+  for(const key in values) element.setAttribute(key,values[key]);
+}
+let phase=0, frame=0, selected=false;
+function paint(t){
+  phase=t;
+  const y=split.map((point,i)=>point.y+(joined[i].y-point.y)*t);
+  const color=['#00695f','rgb('+[174*(1-t),64+41*t,33+62*t].map(Math.round).join(',')+')'];
+  segments.forEach((line,j)=>{
+    const i=2*j;
+    attrs(line,{x1:split[i].x,x2:split[i+1].x,y1:y[i],y2:y[i+1],stroke:color[j],'stroke-width':4});
+  });
+  dots.forEach((dot,i)=>{
+    const fill=color[Math.floor(i/2)];
+    const hidden=i===2 && t===1;
+    attrs(dot,{cx:split[i].x,cy:y[i],fill,opacity:hidden?0:1});
+    // Fade the original labels out before presenting the new values.
+    const end=t>.5;
+    labels[i].textContent=(end?joined:split)[i].label;
+    attrs(labels[i],{x:split[i].x,y:y[i]-15,fill,opacity:i===2&&end?0:Math.max(0,Math.abs(t-.5)*3-0.5)});
+  });
+}
+function draw(all,replay=false){
+  cancelAnimationFrame(frame);
+  marks.classList.remove('first');
+  selected=all;
+  const target=all?1:0;
+  const start=replay?1-target:phase;
   byId('pairs').setAttribute('aria-pressed',String(!all));
   byId('all').setAttribute('aria-pressed',String(all));
-  byId('marks').innerHTML = all ? line([0,1,2],'#00695f') : line([0,1],'#00695f')+line([1,2],'#ae4021');
-  const message = all ? 'My percentile falls twice, from 50 to 33.3 to 16.7. Only A, B and I took every quiz.' : 'My percentile rises twice, from 37.5 to 50 and from 25 to 37.5. The groups differ by one person. Try “All three quizzes.”';
+  byId('groups').innerHTML=all?'<span>All quizzes · Me, A, B</span>':'<span>1 &amp; 2 · Me, A, B, C</span><span>2 &amp; 3 · Me, A, B, D</span>';
+  const message=all?'My percentile falls twice, from 50 to 33.3 to 16.7. A catches up with me, then passes me.':'My percentile rises twice, from 37.5 to 50 and from 25 to 37.5. Switch to “All three quizzes” to see what changes.';
   byId('explain').textContent=message;
   byId('plottitle').textContent=message;
+  if(motion.matches || target===start){paint(target);return}
+  const begin=performance.now();
+  function tick(now){
+    const u=Math.min(1,Math.max(0,(now-begin)/780));
+    if(u===1||motion.matches){paint(target);return}
+    paint(start+(target-start)*u*u*(3-2*u));
+    frame=requestAnimationFrame(tick);
+  }
+  paint(start);
+  frame=requestAnimationFrame(tick);
 }
 byId('all').onclick=()=>draw(true);
 byId('pairs').onclick=()=>draw(false);
+byId('trace').onclick=()=>draw(selected,true);
+byId('trace').hidden=false;
 draw(false);
+if(!motion.matches) marks.classList.add('first');
+if('IntersectionObserver' in window){
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries) if(entry.isIntersecting){
+      entry.target.classList.add('seen');
+      observer.unobserve(entry.target);
+    }
+  });
+  document.querySelectorAll('.pilot-bar-track').forEach(bar=>observer.observe(bar));
+}
 function scaleExample(){
   const n=Number(byId('copies').value);
   byId('r').textContent=n;
+  byId('meter').hidden=false;
+  byId('interval').style.left=n+'%';
+  byId('interval').style.width=n+'%';
   byId('range').textContent=n+' or '+2*n;
   byId('loss').textContent='Any single guess has an absolute error of at least '+n/2+' in at least one matching.';
 }
