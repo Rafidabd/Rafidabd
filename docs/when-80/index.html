@@ -123,11 +123,38 @@ figure{box-shadow:0 16px 45px #16302a10,0 2px 3px #16302a08}
 @media(prefers-reduced-motion:reduce){#trace{display:none}}
 @media(max-width:600px){#explain{min-height:88px}.groupkey{font-size:12px}#loss{min-height:4.8em}}
 @media print{#trace,.scale,.axis{display:none}}
+
+/* The human question behind the mathematics */
+.why{background:#f1f0e8;border-block:1px solid #d8dbd1}
+.why-intro{align-items:start;gap:6%}
+.why-intro h2{max-width:12ch}
+.why-intro .lead{margin-top:18px}
+.why-contrast{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:30px 0}
+.why-card{background:#fffef9;border:1px solid #cad2c8;border-radius:10px;padding:21px}
+.why-card strong{display:block;font:normal clamp(26px,3vw,37px)/1.14 Georgia,serif;margin:12px 0 8px;color:var(--ink)}
+.why-card:nth-child(2){border-color:#94beb2}
+.why-card:nth-child(2) strong{color:var(--teal)}
+.why-card p{margin:0;font-size:14px}
+.why-exercise{background:#fffef9;border:1px solid #c9d0c6;border-radius:12px;padding:24px;margin:24px 0 15px}
+.why-exercise h3{margin:5px 0 12px}
+.why-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0}
+.why-options button{border:1px solid #aabcb2;text-align:left;font-weight:600;background:#f4f7f2;min-height:72px;flex:none;padding:13px;line-height:1.4}
+.why-options button:hover{box-shadow:inset 0 0 0 2px var(--teal)}
+.why-options button[aria-pressed=true]{background:var(--teal);color:white}
+.why-explanation{border-left:3px solid var(--teal);padding:9px 12px;min-height:68px;background:#eef4ef;margin:12px 0 4px;color:var(--ink)}
+.why-outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;margin-top:28px}
+.why-outcomes div{border-top:2px solid #9fb5aa;padding-top:12px}
+.why-outcomes h3{font:600 17px/1.3 Arial,sans-serif;letter-spacing:0;margin:4px 0}
+.why-outcomes p{font-size:14px;margin:8px 0}
+.why-note{font-size:13px;max-width:86ch;margin-top:22px}
+@media(max-width:720px){.why-intro{grid-template-columns:1fr}.why-contrast{grid-template-columns:1fr}.why-options{grid-template-columns:1fr}.why-options button{min-height:49px}.why-outcomes{grid-template-columns:1fr;gap:14px}.why-exercise{padding:18px}.why-intro h2{max-width:none}}
+@media(max-width:600px){.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 9px}.links a,.links a+a{margin-left:0;text-align:center}.why-card{padding:17px}}
+@media print{.why-options{display:none}.why{background:white}.why-card,.why-exercise{break-inside:avoid}}
 </style></head>
 <body id="top"><a class="skip" href="#question">Skip to the study</a>
 <nav class="wrap" aria-label="Study">
 <a class="brand" href="#about"><svg width="35" height="31" viewBox="0 0 35 31" aria-hidden="true"><path stroke="#00695f" stroke-width="3" d="M2 18L16 5M19 26L33 13"/><circle cx="16" cy="5" r="4" fill="#ae4021"/><circle cx="19" cy="26" r="4" fill="#ae4021"/></svg>Rafid Abdullah</a>
-<div class="links"><a href="#context">Try it</a><a href="#results">Pilot</a><a href="#paper">Proofs</a><a class="btn" href="When80.pdf">Paper</a></div>
+<div class="links"><a href="#context">Try it</a><a href="#stakes">Why it matters</a><a href="#results">Pilot</a><a href="#paper">Proofs</a><a class="btn" href="When80.pdf">Paper</a></div>
 </nav>
 <main>
 <header id="question" class="wrap grid">
@@ -174,8 +201,42 @@ figure{box-shadow:0 16px 45px #16302a10,0 2px 3px #16302a08}
 </tbody></table>
 <p>My marks stayed at 75. A went from below me to level with me to above me. Did I learn less? These scores alone can’t tell us.</p>
 </div></div></section>
+
+<section class="why" id="stakes" aria-labelledby="stakes-title"><div class="wrap">
+<div class="label">03 / Why this matters</div>
+<div class="grid why-intro">
+<div><h2 id="stakes-title">Who gets told they are falling behind?</h2>
+<p class="lead">My prediction was wrong. But what bothered me was how little the prediction told me.</p>
+<p>A mark measures what I scored on a particular paper. It does not, by itself, tell me where I stood among the students who took it. And standing alone does not tell me how much I learned.</p>
+<p>I want my tracker to make that distinction visible, especially when someone misses a quiz or the group changes between assessments.</p></div>
+<div>
+<div class="why-contrast">
+<div class="why-card"><small>What the forecast tells me</small><strong>At least 15 marks short.</strong><p>The software expected at least 80. I scored 65. Its prediction missed.</p></div>
+<div class="why-card"><small>What I learned afterward</small><strong>65 was the highest.</strong><p>Among the classmates in my group, nobody had scored more. The forecast never captured that context.</p></div>
+</div>
+<p style="font-size:13px">This is the personal quiz that started the project, not a result drawn from the research sample.</p>
+</div></div>
+<div class="why-exercise" id="interpretation">
+<div class="label">Try interpreting the result</div>
+<h3>Same five students. My mark falls from 70 to 60.</h3>
+<p>In the fictional example from the pilot page, my midpoint percentile rises from 30 to 70. What can we actually conclude?</p>
+<div class="why-options" role="group" aria-label="Choose an interpretation">
+<button type="button" data-interpret="learning" aria-pressed="false">I learned less.</button>
+<button type="button" data-interpret="standing" aria-pressed="false">My standing improved in this group.</button>
+<button type="button" data-interpret="difficulty" aria-pressed="false">The second paper was harder.</button>
+</div>
+<p class="why-explanation" id="interpret-feedback" aria-live="polite">Choose an answer to see what the marks support.</p>
+<small>Fictional example. Your answer stays in this browser and is not submitted.</small>
+</div>
+<div class="why-outcomes">
+<div><h3>For students</h3><p>See both the mark and the comparison group before treating a downward arrow as a verdict.</p></div>
+<div><h3>For teachers</h3><p>Check missing marks and which students took both quizzes. A volunteer-sample percentile is not an official school rank.</p></div>
+<div><h3>For software</h3><p>Show the group size and composition, flag incomplete comparisons, and avoid exposing classmates' individual records.</p></div>
+</div>
+<p class="why-note"><strong>What remains to be tested:</strong> whether these explanations help readers identify who was counted and avoid unsupported conclusions. The <a href="https://github.com/Rafidabd/Rafidabd/blob/main/research/when-80/CLASSROOM.md">five-student classroom exercise</a> offers a way to try it, but I have not measured its educational impact.</p>
+</div></section>
 <section class="wrap grid" id="results">
-<div id="questions"><div class="label">03 / October pilot · Notre Dame College</div>
+<div id="questions"><div class="label">04 / October pilot · Notre Dame College</div>
 <h2>How often did marks and standing disagree?</h2>
 <div class="big">18.2%</div>
 <strong>148 of 814 comparisons where both changed</strong>
@@ -195,7 +256,7 @@ figure{box-shadow:0 16px 45px #16302a10,0 2px 3px #16302a08}
 </tbody></table><p>ICT had only 37 qualifying comparisons. The bars measure disagreement. They can’t rank subjects by difficulty.</p></div>
 </section>
 <section class="dark" id="paper"><div class="wrap grid">
-<div id="meaning"><div class="label">04 / The working paper</div>
+<div id="meaning"><div class="label">05 / The working paper</div>
 <h2>What if I lose the names?</h2>
 <p>Suppose I keep two lists of paired marks, one for each step. Two classmates both scored 70 on the middle quiz. Swap their last marks and the lists look identical.</p>
 <p>How many classmates would I have to leave out of all three quizzes to erase both the rise and the fall in my standing? The answer depends on who was who.</p>
@@ -216,7 +277,7 @@ figure{box-shadow:0 16px 45px #16302a10,0 2px 3px #16302a08}
 <p>These are two possible answers. Other matchings can give intermediate values. A guess based on the lists alone has to be the same in both cases. Its larger error is at least half the distance between the answers.</p></details></div>
 </div></section>
 <section id="progress" class="wrap grid">
-<div id="about"><div class="label">05 / Research notes</div>
+<div id="about"><div class="label">06 / Research notes</div>
 <h2>What I’d change in my tracker</h2>
 <p>I’d flag each change in the comparison group under the graph. A group size of four would have looked reassuring on both sides of my graph. It would have hidden the switch from C to D.</p>
 <p>I’d like to try the exercise with a class and see whether students ask who was counted on a new graph. I haven’t measured that yet.</p>
@@ -323,4 +384,16 @@ function scaleExample(){
 }
 byId('copies').oninput=scaleExample;
 scaleExample();
+
+const interpretationFeedback={
+ learning:"A lower mark is a fact, but these two quizzes cannot establish that I learned less. They may test different material.",
+ standing:"Yes. Among the same five fictional students, my midpoint percentile rose from 30 to 70. That does not prove I learned more.",
+ difficulty:"Maybe, but the table does not measure paper difficulty. My classmates' scores alone cannot establish the cause."
+};
+document.querySelectorAll('[data-interpret]').forEach(button=>{
+ button.addEventListener('click',()=>{
+   document.querySelectorAll('[data-interpret]').forEach(other=>other.setAttribute('aria-pressed',String(other===button)));
+   byId('interpret-feedback').textContent=interpretationFeedback[button.dataset.interpret];
+ });
+});
 </script></body></html>
