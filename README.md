@@ -42,8 +42,8 @@ I also have an [interactive demo](https://aas-admissions-demo-rfd.onrender.com) 
 
 ## Earlier code
 
-- [Student Performance Tracker](https://github.com/Rafidabd/student-performance-tracker) — one of my earlier Python projects for student records, rankings, charts and CSV reports.
-- [Expense Tracker CLI](https://github.com/Rafidabd/expense-tracker-cli) — a command line expense tracker that saves records and summarizes spending.
+- [Student Performance Tracker](https://github.com/Rafidabd/student-performance-tracker) was one of my first Python projects. It handles student records, rankings, charts and CSV reports.
+- [Expense Tracker CLI](https://github.com/Rafidabd/expense-tracker-cli) logs expenses in a CSV file and summarizes spending from the command line.
 
 I mostly work in **Python**, with **Flask, HTML, CSS, JavaScript, Jinja2, JSON and CSV** for the web and data parts of my projects. I've also used **Matplotlib, Git and testing tools** while learning how to organize larger programs.
 
