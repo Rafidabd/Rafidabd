@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python, days 11 &amp; 12 | Rafid Abdullah</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f3eb;color:#192c45;font:16px/1.56 Arial,"DejaVu Sans",sans-serif;--ink:#192c45;--ink2:#526077;--line:#c7c8bd;--teal:#106859;--rust:#9c3f24;--mono:Consolas,'Liberation Mono',monospace}
+a{color:var(--teal);text-underline-offset:4px}button,input{font:inherit;cursor:pointer;accent-color:var(--teal)}button{color:var(--ink);background:none;border:1px solid #8796a4;padding:9px 15px;border-radius:4px}button:hover{background:#e0eae4}button[aria-pressed=true],button.primary{background:var(--ink);border-color:var(--ink);color:white}button:disabled{opacity:.48;cursor:default}:focus-visible{outline:3px solid #d67537;outline-offset:3px}
+main,nav,footer{width:min(1090px,91%);margin:auto}nav,footer,.flex{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}nav{padding:21px 0;border-bottom:1px solid var(--ink);font-size:14px}nav a,footer a{font-weight:650}nav a:first-child{font:bold 15px var(--mono);letter-spacing:.04em;text-decoration:none;color:var(--ink)}nav a:nth-child(2){margin-left:auto}
+header{display:grid;grid-template-columns:1.6fr 1fr;gap:45px;align-items:end;margin:38px 0 30px}
+.meta,.tag{font:600 12px/1.5 var(--mono);text-transform:uppercase;letter-spacing:.11em;color:var(--teal)}
+h1,h2,.big{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.04}h1{font-size:clamp(44px,6.3vw,79px);letter-spacing:-.047em;margin:12px 0 0}em{color:var(--rust)}h2{font-size:clamp(27px,3.2vw,40px);margin:0 0 15px;letter-spacing:-.025em}p{margin:0 0 13px}header p{margin:0;color:var(--ink2)}.tabs{display:flex;gap:20px;border-bottom:1px solid var(--line);margin-bottom:23px;flex-wrap:wrap}.tabs button{border:0;border-radius:0;border-bottom:3px solid transparent;padding:9px 0;font-weight:650}.tabs button[aria-pressed=true]{color:var(--rust);border-color:var(--rust);background:none}
+.desk{display:grid;grid-template-columns:1.19fr 1fr;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fffdf8}
+.pane{padding:clamp(16px,3vw,38px);min-width:0;overflow-wrap:anywhere}.dark{background-color:var(--ink);background-image:linear-gradient(#97c1cc10 1px,transparent 1px),linear-gradient(90deg,#97c1cc10 1px,transparent 1px);background-size:24px 24px;color:#fcf7ea;display:flex;flex-direction:column;justify-content:space-between;gap:22px}.dark .meta{color:#96d4c9}.dark strong{color:#ffbe8b}.code,code{font-family:var(--mono)}.code{font-size:clamp(14px,1.7vw,19px);line-height:1.8;white-space:pre-wrap}.code .c{color:#b4c6d2}.hl{padding:3px 0;background:#fbb27e22;color:#ffcc99}.big{font-size:clamp(40px,6.5vw,78px);letter-spacing:-.04em}.big span{color:#ffb487;font:600 clamp(22px,3.5vw,46px) var(--mono)}.big span.pass{color:#92dfbc}.sheet{border-collapse:collapse;width:100%;font:17px var(--mono);margin:11px 0}td,th{padding:10px 5px;text-align:left;border-bottom:1px solid #ffffff40}td:last-child,th:last-child{text-align:right}th{color:#cddbe0;font-size:13px;font-weight:normal}
+input[type=range]{width:100%;margin:14px 0}.control{margin:22px 0 13px}output{color:var(--rust);font:700 21px var(--mono)}.explain{padding-top:17px;margin:20px 0 12px;border-top:1px solid var(--line);color:var(--ink2)}.choices{display:flex;gap:8px;flex-wrap:wrap}.small{font-size:14px;color:var(--ink2)}footer{margin:30px auto;padding-top:18px;border-top:1px solid var(--line);font-size:14px}
+.strip{display:grid;grid-template-columns:repeat(13,1fr);gap:3px}.cell{font:500 16px var(--mono);min-width:0;padding:10px 0;text-align:center;border:1px solid #678399;border-radius:3px}.cell.muted{opacity:.44}.cell.seen{background:#9bd7c6;color:#102b3d}.cell.mid{outline:2px solid #ffb783;outline-offset:1px;color:#ffb783;background:#663426}.indices .cell{border:0;font-size:11px;color:#cbdde8}.trace{min-height:75px}.meter{height:9px;background:#3f566c;margin:6px 0 12px;overflow:hidden}.meter i{display:block;background:#9bd7c6;height:100%;min-width:2px;transition:width .25s}#bar1{background:#ffb783}#fibmap{width:100%;display:block}.caption{margin:16px 0 22px;font-size:14px;color:var(--ink2)}
+@media(max-width:820px){.desk,header{grid-template-columns:1fr}header{gap:14px;margin:27px 0}.tabs{gap:15px}.tabs button{font-size:14px}.dark{gap:19px}.pane{padding:24px}}
+@media(max-width:480px){nav{font-size:12px}nav a:first-child{font-size:13px}nav a:nth-child(2){margin-left:0}.pane{padding:16px}.strip{gap:2px}.cell{font-size:12px}.indices .cell{font-size:9px}.sheet{font-size:13px}.sheet th{font-size:11px}.tabs{gap:11px}.tabs button{font-size:12px}.choices button{font-size:14px;padding:9px 10px}.code{font-size:13px}body{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.tabs,.choices{gap:0}.choices button{margin:0 7px 6px 0}.tabs button+button{margin-left:20px}nav a:last-child{margin-left:12px}nav{gap:0}.dark{gap:0}.dark>*+*{margin-top:19px}
+@media(max-width:480px){.tabs button+button{margin-left:11px}.tabs{justify-content:space-between}.tabs button{font-size:clamp(11px,3.25vw,14px)}.sheet th{padding-inline:3px}}
+</style></head>
+<body><nav><a href="https://github.com/Rafidabd/Rafidabd">RA / PYTHON</a><a href="index.html">Field Lab</a><a href="../when-80/reader-lab.html">Research</a></nav>
+<main><header><div><div class="tag">Python Phase 1 &nbsp;/&nbsp; Exercises 11 + 12</div><h1 id="pageTitle">How I failed <em>myself.</em></h1></div><p id="lede">The sample row at the top of my file gives Rafid an A. Here's what the program does when it reaches the same row.</p></header>
+<div class="tabs" aria-label="Pick an exercise"><button data-part="grade" aria-pressed="true">11 / Grades</button><button data-part="search">12 / Search</button><button data-part="fib">12 / Fibonacci</button></div>
+<section id="grade"><div class="desk">
+<div class="pane dark"><div><div class="meta">01 &nbsp; / &nbsp; Sample row in the comment</div>
+<table class="sheet"><thead><tr><th>Name</th><th>Maths</th><th>CS</th><th>Mean</th><th>Grade</th></tr></thead><tbody><tr><td>Rafid</td><td>85</td><td>90</td><td>87.5</td><td>A</td></tr></tbody></table></div>
+<div class="code"><span class="c"># Simplified from Day 11</span>
+avg = (85 + 90) / 2
+<span class="hl">if avg &gt;= <b id="inlineCut">90</b>:</span>
+    grade = "pass"
+else:
+    grade = "fail"</div>
+<div aria-live="polite"><div class="meta">02 &nbsp; / &nbsp; What the rule writes</div><div class="big">87.5 <span id="gradeOut">fail</span></div></div>
+</div>
+<div class="pane"><h2>Move the pass mark.</h2><p>My script joined names from a CSV file to marks in JSON using student IDs. Now try getting it to print an A.</p>
+<div class="control"><div class="flex"><label for="cut"><b>Pass mark</b></label><output id="cutRead" for="cut">90</output></div><input type="range" min="0" max="100" step="0.5" value="90" id="cut"></div>
+<div class="choices"><button id="tie">Try 87.5</button><button id="orig">Original rule</button></div>
+<p class="explain" id="gradeWhy"></p>
+<p class="small"><b>The catch</b> is that neither branch can return a letter grade. In my later tracker I separated <code>pass_fail_determiner</code> from <code>grade_calculator</code>.</p>
+<a href="https://github.com/Rafidabd/student-performance-tracker/blob/main/modules/analytics.py#L61-L105">Read both functions ↗</a></div>
+</div></section>
+<section id="search" hidden><div class="desk">
+<div class="pane dark"><div class="meta">Sorted input / zero-based positions</div>
+<div><div class="strip" id="array"></div><div id="positions" class="strip indices" aria-hidden="true"></div></div>
+<div class="trace"><div class="meta" id="operation"></div><p id="reason" aria-live="polite"></p></div>
+<div class="code">first = <strong id="first"></strong>
+last  = <strong id="last"></strong>
+<span class="hl" id="calc"></span></div></div>
+<div class="pane"><h2>Find both ends.</h2><p>One search keeps looking left after a match. The other keeps looking right. What happens when neither finds anything?</p><div class="choices"><button data-key="2">Find 2</button><button data-key="8">Find 8</button><button data-key="10">Find 10</button></div>
+<div class="control"><div class="flex"><label for="cursor"><b>Trace</b></label><output id="stepNo" for="cursor"></output></div><input type="range" min="0" id="cursor" value="0"></div>
+<div class="choices"><button id="prev">Back</button><button class="primary" id="next">Next step</button><button id="end">Finish</button></div>
+<p class="explain" id="answer"></p></div></div></section>
+<section id="fib" hidden><div class="desk">
+<div class="pane dark"><div class="meta">How often did I call fib(k)?</div>
+<svg id="fibmap" role="img" viewBox="0 0 440 196" aria-label="Calls per argument"></svg>
+<div><div class="flex">Plain recursion <b id="plain"></b></div><div class="meter"><i id="bar1"></i></div><div class="flex">With my memo <b id="memo"></b></div><div class="meter"><i id="bar2"></i></div></div></div>
+<div class="pane"><h2>Same answer, fewer calls.</h2><p>My notes for <code>fib(5)</code> say “FOUND in memo, skip recursion”. How many calls did I actually skip?</p><div class="control"><div class="flex"><label for="n"><b>Input n</b></label><output id="nRead" for="n"></output></div>
+<input id="n" type="range" min="2" max="16" value="5"></div><div class="choices"><button id="five">My example</button><button id="sixteen">Try 16</button></div>
+<p class="explain" id="saved" role="status"></p><p class="small">Every call counts, including base cases and memo hits. My iterative version gets the same result with a loop.</p></div>
+</div></section>
+<p class="caption">Browser reconstructions of my Python exercises. The grades are fictional. No Python file or private record is loaded here.</p>
+</main><footer><a href="../when-80/reader-lab.html#plot-lab">What about the 65? Try the graph →</a><a href="index.html">Explore five projects →</a></footer>
+<script>'use strict';
+const by=id=>document.getElementById(id);
+const write=(id,s)=>{by(id).textContent=s};
+const sections={
+ grade:[by('pageTitle').innerHTML,by('lede').textContent],
+ search:['The missing <em>ten.</em>',"My test list has four 2s, three 8s and no 10s. I picked 10 for the final test in my script."],
+ fib:['I already know <em>that one.</em>',"I wrote Fibonacci three times. This is the difference a little dictionary made to the recursive version."]
+};
+function section(id){
+ if(!Object.keys(sections).includes(id))id='grade';
+ Object.keys(sections).forEach(k=>by(k).hidden=k!==id);
+ document.querySelectorAll('[data-part]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.part===id)));
+ by('pageTitle').innerHTML=sections[id][0];write('lede',sections[id][1]);
+ if(/^https?:$/.test(location.protocol))history.replaceState(null,'','#'+id);
+}
+document.querySelectorAll('[data-part]').forEach(b=>b.onclick=()=>section(b.dataset.part));
+section(window.studioIn?window.studioIn.hash.slice(1):location.hash.slice(1));
+window.addEventListener('hashchange',()=>section(location.hash.slice(1)));
+const cut=by('cut');
+function grade(x){
+ cut.value=x;
+ const k=Number(cut.value),m=(85+90)/2,pass=m>=k;
+ write('cutRead',k);write('inlineCut',k);write('gradeOut',pass?'pass':'fail');
+ by('gradeOut').classList.toggle('pass',pass);
+ write('gradeWhy',m===k?'Exactly 87.5 passes. The equals sign makes the difference.':pass?
+ 'The mean clears the cutoff by '+(m-k)+'. The marks are unchanged. It still never says A.':
+ 'The mean misses the cutoff by '+(k-m)+'. The comment has no say in the result.');
+}
+cut.oninput=()=>grade(cut.value);by('tie').onclick=()=>grade(87.5);by('orig').onclick=()=>grade(90);grade(90);
+const array=[1,2,2,2,2,3,3,5,6,7,8,8,8],cursor=by('cursor');
+let frames=[],key;
+function trace(k){
+ key=k;frames=[];
+ let first=null,last=null;
+ for(const side of ['first','last']){
+  let lo=0,hi=array.length-1;
+  while(lo<=hi){
+   const mid=Math.floor((lo+hi)/2),v=array[mid],hit=v===key;
+   const left=v>key||(hit&&side==='first');
+   if(hit){if(side==='first')first=mid;else last=mid;}
+   const reason=(hit?'A match at index '+mid+'. Keep it and look ':v+(left?' > ':' < ')+key+'. Look ')+(left?'left.':'right.');
+   frames.push({lo,hi,mid,first,last,side,reason});
+   if(left)hi=mid-1;else lo=mid+1;
+  }
+  if(side==='first'&&first===null)first=-1;
+  if(side==='last'&&last===null)last=-1;
+ }
+ frames.push({first,last,done:true});
+ document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.key===key)));
+ cursor.max=frames.length-1;step(0);
+}
+function step(v){
+ cursor.value=v;const i=Number(cursor.value),f=frames[i];
+ write('stepNo',(i+1)+' / '+frames.length);
+ by('array').innerHTML=array.map((n,j)=>{
+  const c=f.done?(n===key?'seen':'muted'):j===f.mid?'mid':j<f.lo||j>f.hi?'muted':n===key&&(f.first===j||f.last===j)?'seen':'';
+  return '<div class="cell '+c+'">'+n+'</div>';
+ }).join('');
+ by('positions').innerHTML=array.map((n,j)=>'<div class="cell">'+j+'</div>').join('');
+ write('first',f.first===null?'?':f.first);write('last',f.last===null?'?':f.last);
+ write('operation',f.done?'Count the matches':f.side+' position / index '+f.mid);
+ write('reason',f.done?(f.first<0?'Neither search found '+key+'.':'Both searches are finished.'):f.reason);
+ const miss=f.first===-1,count=miss?0:f.last-f.first+1;
+ write('calc',f.done?(miss?'if first == -1: return 0':f.last+' - '+f.first+' + 1 = '+count):'last - first + 1');
+ write('answer',f.done?(miss?'The unguarded formula gives −1 − (−1) + 1 = 1. My missing-value check returns zero.':key+' appears '+count+' times. Both endpoints count.'):'The outline shows the midpoint. Dimmed values are outside this search interval.');
+ by('prev').disabled=i===0;by('next').disabled=by('end').disabled=!!f.done;
+}
+cursor.oninput=()=>step(cursor.value);by('prev').onclick=()=>step(+cursor.value-1);by('next').onclick=()=>step(+cursor.value+1);by('end').onclick=()=>step(cursor.max);
+document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>trace(+b.dataset.key));trace(10);
+function countFib(n,useMemo){
+ const memo=new Map(),bins=Array(n+1).fill(0);
+ function fib(k){
+  bins[k]++;
+  if(useMemo&&memo.has(k))return memo.get(k);
+  if(k<=1)return k;
+  const a=fib(k-1)+fib(k-2);if(useMemo)memo.set(k,a);return a;
+ }
+ const answer=fib(n);return {answer,bins,calls:bins.reduce((x,y)=>x+y,0)};
+}
+function compare(value){
+ by('n').value=value;
+ const n=Number(by('n').value),a=countFib(n,false),b=countFib(n,true);
+ write('nRead',n);write('plain',a.calls);write('memo',b.calls);
+ by('bar1').style.width='100%';by('bar2').style.width=(100*b.calls/a.calls)+'%';
+ let g='<title>Calls by argument, from 0 to '+n+'</title><path d="M0 160H440" stroke="#7891a6"/>';
+ const step=434/(n+1),w=Math.min(step*.32,21),scale=126/Math.max(...a.bins);
+ a.bins.forEach((freq,i)=>{
+  const x=3+(i+.5)*step,h=freq*scale,h2=b.bins[i]*scale;
+  g+='<g text-anchor="middle" font-size="14" font-family="monospace" fill="#dae2ea"><title>fib('+i+'), '+freq+' plain, '+b.bins[i]+' with memo</title><rect x="'+(x-w)+'" y="'+(160-h)+'" height="'+h+'" width="'+w+'" fill="#ffb783"/><rect x="'+x+'" y="'+(160-h2)+'" height="'+h2+'" width="'+w+'" fill="#9bd7c6"/><text x="'+x+'" y="182">'+i+'</text><text x="'+x+'" y="'+(150-h)+'" font-size="'+(n>10?10:13)+'">'+freq+'</text></g>';
+ });
+ by('fibmap').innerHTML=g;write('saved','fib('+n+') = '+a.answer+'. Caching saved '+(a.calls-b.calls)+' calls. Each trial starts with an empty cache.');
+}
+by('n').oninput=()=>compare(by('n').value);by('five').onclick=()=>compare(5);by('sixteen').onclick=()=>compare(16);compare(5);
+</script></body></html>

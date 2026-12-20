@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 143" width="440" height="143" role="img" aria-labelledby="title desc">
+<title id="title">unwind. | the marble experiment</title><desc id="desc">On cream graph paper, an orange marble follows a copper-colored sloping mechanical track. A trace of earlier positions is visible. A performance counter reads 30 max. This is an original diagram, not a game screenshot.</desc>
+<style>@media(prefers-reduced-motion:no-preference){.orb{animation:roll 3.6s cubic-bezier(.38,0,.26,1) infinite alternate}.trail{animation:fade 3.6s ease-in-out infinite alternate}@keyframes roll{0%,12%{transform:translate(-102px,-26px)}75%,100%{transform:translate(112px,21px)}}@keyframes fade{from{opacity:.24}to{opacity:.75}}}</style>
+<defs><pattern id="grain" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" stroke="#284653" stroke-width=".65" stroke-opacity=".14" fill="none"/><circle cx="1" cy="1" r=".8" fill="#bc724e" opacity=".24"/></pattern></defs>
+<rect width="440" height="143" fill="#f0e8d8"/><rect width="440" height="143" fill="url(#grain)"/>
+<path d="M16 13H424M16 130H424" stroke="#35495a" stroke-width="1.4"/><path d="M17 15V127" stroke="#d2764f" stroke-width="4"/>
+<text x="31" y="31" fill="#243746" font-family="Georgia,serif" font-size="18" font-style="italic">play / reset / try again</text>
+<text x="31" y="48" fill="#8f493c" font-family="monospace" font-size="9" letter-spacing="1.5">UNWIND. / EXPERIMENT 04</text>
+<path d="M59 102L152 73L229 102L348 68H405" stroke="#273e52" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M59 102L152 73L229 102L348 68H405" stroke="#e0a177" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path class="trail" d="M150 66Q213 57 281 68T382 42" stroke="#c45e3a" stroke-width="1.5" stroke-dasharray="3 7" fill="none"/>
+<g class="orb"><circle cx="191" cy="56" r="13" fill="#d76040" stroke="#283a4a" stroke-width="2"/><circle cx="187" cy="52" r="3.5" fill="#ffdec0"/></g>
+<path d="M348 72v26M329 102h39M59 105v23" stroke="#647f84" stroke-width="1.5"/>
+<rect x="346" y="13" width="75" height="27" fill="#263d4c"/>
+<text x="383" y="30" fill="#f8ebd8" text-anchor="middle" font-family="monospace" font-size="10">30 MAX</text>
+</svg>
