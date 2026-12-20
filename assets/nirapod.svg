@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 143" width="440" height="143" role="img" aria-labelledby="title desc">
+<title id="title">NIRAPOD</title>
+<desc id="desc">A magnifying glass picks out a request for a one-time password.</desc>
+<rect x="0" y="0" width="440" height="143" fill="#0b4f45" />
+<defs><pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="#fff5dd" opacity=".26"/></pattern></defs>
+<rect x="6" y="6" width="428" height="131" fill="none" stroke="#fff5dd" stroke-opacity=".45"/>
+<rect x="22" y="29" width="119" height="88" fill="url(#dots)" />
+<circle cx="289" cy="73" r="118" fill="none" stroke="#fff5dd" stroke-width="2" opacity=".35"/>
+<circle cx="289" cy="73" r="97" fill="none" stroke="#fff5dd" stroke-width="2" opacity=".35"/>
+<g transform="translate(193 69) rotate(-4)">
+<rect x="-89" y="-34" width="191" height="82" fill="#132340" opacity=".5"/>
+<rect x="-96" y="-41" width="191" height="82" fill="#fff5dd" stroke="#132340" stroke-width="2"/>
+<path d="M-74 40V58L-52 40" fill="#fff5dd" stroke="#132340" stroke-width="2"/><path d="M-79 -21H61M-79 1H-28M-79 23H-37M12 23H65" fill="none" stroke="#7a8a8c" stroke-width="5" />
+<rect x="-17" y="-10" width="67" height="21" fill="#f9a764" />
+</g>
+<path d="M303 99L348 128" fill="none" stroke="#132340" stroke-width="17" stroke-linecap="round"/>
+<path d="M303 99L348 128" fill="none" stroke="#ff905e" stroke-width="9" stroke-linecap="round"/>
+<circle cx="269" cy="70" r="47" fill="#132340" />
+<circle cx="269" cy="70" r="42" fill="#fff5dd" />
+<circle cx="269" cy="70" r="36" fill="#fdba7d" />
+<g fill="#132340" aria-label="OTP" transform="translate(241.029 79) scale(0.0290000 -0.0290000)">
+<path transform="translate(0 0)" d="M357 -12Q265 -12 195.5 29.0Q126 70 88.0 150.5Q50 231 50 349Q50 468 88.0 548.0Q126 628 195.5 669.0Q265 710 357 710Q450 710 519.0 669.0Q588 628 626.0 548.0Q664 468 664 349Q664 231 626.0 150.5Q588 70 519.0 29.0Q450 -12 357 -12ZM357 123Q403 123 435.5 143.5Q468 164 485.5 203.0Q503 242 503 297V401Q503 457 485.5 495.5Q468 534 435.5 554.5Q403 575 357 575Q312 575 279.0 554.5Q246 534 228.5 495.5Q211 457 211 401V297Q211 242 228.5 203.0Q246 164 279.0 143.5Q312 123 357 123Z"/>
+<path transform="translate(689 0)" d="M557 563H368V0H216V563H27V698H557Z"/>
+<path transform="translate(1273 0)" d="M229 0H77V698H407Q472 698 519.5 670.0Q567 642 593.0 591.5Q619 541 619 475Q619 409 593.0 359.0Q567 309 519.5 280.5Q472 252 407 252H229ZM229 566V384H389Q412 384 428.0 392.0Q444 400 453.0 415.5Q462 431 462 453V497Q462 520 453.0 535.0Q444 550 428.0 558.0Q412 566 389 566Z"/></g>
+<path d="M309 29l13-14M320 41l21-7" fill="none" stroke="#fff5dd" stroke-width="3" stroke-linecap="round"/>
+</svg>

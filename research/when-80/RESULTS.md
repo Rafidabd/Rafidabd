@@ -59,6 +59,10 @@ Here is a way to check the calculation without sharing anyone's report card. Thi
 
 My mark fell by ten. On the first quiz I was above one classmate, and on the next I was above three. Counting half for my own mark gives a midpoint percentile of **30** on the first quiz and **70** on the next. [Run the example](REPRODUCE.md).
 
+### Why I kept the two directions separate
+
+Of the 148 disagreements, 112 were cases where a higher mark went with lower standing. The other 36 went the other way, with lower marks and higher standing. The count alone doesn't tell me which direction was more likely given a rise or a fall. For that I'd need separate denominators for rises and falls.
+
 ### What I take from this
 
 A lower mark can leave out what happened to the rest of the group. Higher standing alone can't tell me that I learned more. The matched group gives no official college rank, and repeated observations are dependent.

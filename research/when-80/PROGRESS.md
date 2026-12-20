@@ -10,7 +10,7 @@ The short proof had the right minimum but one wrong instruction. It said to take
 
 Page 8 has a case where the old instruction asks for two such rows and only one exists. The [new check](code/test_manuscript.py) actually selects the rows and recalculates the percentiles for all 72 matchings. Comparing just the final minimum wouldn't have caught that mistake.
 
-The working paper puts the original question, both proofs and their limits in one place. I used ChatGPT in developing and checking the mathematical arguments, examples, code and writing. Independent review is pending.
+On page 3 the same two lists give minima of r and 2r. Any one estimate has to miss by at least r/2 in one of those cases. That gives me a concrete reason to show the possible answers in the tracker.
 
 ## 18 December 2026 · Staying tied
 
@@ -34,6 +34,10 @@ Across 814 comparisons where both raw marks and standing changed, the two moved 
 
 ## Questions for a reader
 
-Does the independence argument on page 7 follow from the permitted pairings? Is there a known result on tables with fixed margins that already implies the interval claim for this minimum?
+The paper is a working draft and hasn't been peer reviewed.
+
+On page 7, varying a count inside one middle-mark block has to leave the other two counts fixed. Can you find a permitted matching where that fails?
+
+Chen, Dinwoodie and Sullivant discuss moving a cell count one step at a time. Here the quantity is a minimum over possible omissions. Does a known result about tables with fixed margins already give the interval property for that minimum?
 
 [Overview](README.md) · [Methods](METHODS.md)

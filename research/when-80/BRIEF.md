@@ -18,6 +18,6 @@ The finding shows a difference between two ways of describing progress in this s
 
 These figures describe the original 20 histories. The [data note](DATA.md) explains which records are included.
 
-The [working paper](manuscript/When80.pdf) asks a different question. If my standing falls twice, how few classmates could I leave out of all three quizzes to stop both drops? It uses fictional examples to study what I can still infer when I have two adjacent lists without names linking them.
+The [working paper](manuscript/When80.pdf) follows the same group across three quizzes. If my standing falls twice, how few classmates could I leave out of all three quizzes to stop both drops? Two unlinked lists can determine every percentile and still leave that minimum uncertain. If at most one classmate enters or leaves a tie with me on each step, the finite minima across all permitted matchings fill an integer interval. With two changes on just one step, the minimum can be two or four with no way to get three.
 
 [Results](RESULTS.md) · [Overview](README.md) · [Methods](METHODS.md) · [Reproduce the paper](REPRODUCE.md)

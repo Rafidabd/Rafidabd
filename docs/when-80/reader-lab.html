@@ -1,0 +1,175 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="An interactive experimental editorial layout for When 80 Doesn't Mean the Same: three identical quiz marks, changing comparison groups, and an exploratory pilot."><title>When 80 Doesn't Mean the Same / Reader Lab</title><style>
+:root{--ink:#19263e;--paper:#f8f5ec;--rust:#ac4f36;--blue:#2d4b9d;--teal:#1c716e;--line:#c6bfae;--muted:#536075}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 Arial,sans-serif}a{color:var(--blue);text-underline-offset:3px}a:hover{text-decoration-thickness:2px}button{font:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--rust);outline-offset:3px}[hidden]{display:none!important}.wrap{max-width:1160px;width:91%;margin:auto}.mono{font:700 11px ui-monospace,monospace;letter-spacing:.13em;text-transform:uppercase;color:var(--rust)}nav{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding:18px 0}nav>a:first-child{color:var(--ink);font:bold 19px Georgia,serif;text-decoration:none}nav .navlinks{display:flex;align-items:center;gap:22px;flex-wrap:wrap;font:700 12px ui-monospace,monospace}h1,h2,h3{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em}h1{font-size:clamp(56px,6.2vw,91px);line-height:.96;margin:20px 0}h2{font-size:clamp(36px,4.3vw,61px);line-height:1.02;margin:15px 0 23px}h3{font-size:26px;margin:10px 0}.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center;padding:78px 0 85px}.hero p{font:21px/1.5 Georgia,serif;max-width:50ch}.hero em{color:var(--rust)}.cta{display:inline-flex;align-items:center;gap:20px;border:1px solid var(--ink);padding:12px 18px;background:var(--ink);color:white;text-decoration:none;font-weight:700}.cta:hover{background:var(--blue)}.hero-chalk{padding:25px;background:#1b2b47;color:#f8f0df;border:1px solid #1b2b47;box-shadow:13px 13px 0 #2536541a}.hero-chalk .big{font:110px/1 Georgia,serif;letter-spacing:-.1em}.hero-chalk .dim{color:#a6b0c6}.hero-chalk .actual{color:#eab18c}.hero-chalk .split{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:center}.hero-chalk small{font:11px ui-monospace,monospace;letter-spacing:.1em}.hero-chalk p{border-top:1px solid #596784;padding-top:17px;font:17px/1.55 Georgia,serif}.section-head{border-top:2px solid var(--ink);padding:23px 0 0}.story{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1fr);gap:6%;padding:70px 0}.story>div>p{font-size:17px;line-height:1.7;color:#3d4a60}.labpane{background:#fffdfa;border:1px solid var(--ink);padding:27px;box-shadow:8px 8px 0 #17243d0f}.panelmeta{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap}.toggle{display:flex;gap:4px;background:#e5e7e9;padding:4px;border:1px solid #bac1c9;width:fit-content;margin:20px 0 12px}.toggle button{border:0;padding:11px 13px;background:transparent;font:700 12px ui-monospace,monospace;color:var(--ink)}.toggle button[aria-pressed=true]{background:var(--blue);color:white}#plot{width:100%;height:auto;display:block;background-image:linear-gradient(#c2cbdd17 1px,transparent 1px),linear-gradient(90deg,#c2cbdd17 1px,transparent 1px);background-size:24px 24px}.readout{padding:13px;border-top:1px solid var(--line);font-size:14px;min-height:70px;color:#2d3b59}.rosters{display:flex;gap:8px;flex-wrap:wrap;font:700 11px/1.5 ui-monospace,monospace}.rosters span{background:#f0ede5;padding:6px 9px;color:var(--blue)}.rosters span+span{color:var(--rust)}details{border-top:1px solid var(--line);padding:15px 0}summary{cursor:pointer;font-weight:700;color:var(--blue)}table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px}td,th{border-bottom:1px solid var(--line);padding:9px 6px;text-align:right}th:first-child,td:first-child{text-align:left}.math-table th{background:#f5f1e8}.statwrap{background:#e8e4da;padding:80px 0}.statgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:65px;align-items:center}.statbig{font:normal clamp(84px,11vw,155px)/1 Georgia,serif;color:var(--rust);letter-spacing:-.09em}.statgrid p{color:#39485d;line-height:1.65}.stat-table{background:#fdfbf6;padding:15px 19px;border-top:3px solid var(--ink)}.stat-table td:first-child{font-weight:700}.stat-table .barcell{width:31%}.bar{height:12px;background:#e7e8e2;display:block}.bar>i{height:100%;background:var(--blue);display:block}.stat-foot{font-size:12px;color:var(--muted)}.choice{border:1px solid var(--line);padding:20px;display:flex;flex-wrap:wrap;gap:9px}.choice label{display:flex;gap:6px;align-items:center;border:1px solid #bcc3cd;background:#f9f8f4;padding:9px 12px;cursor:pointer}.choice input{accent-color:var(--blue)}.twin{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:20px}.twin article{padding:18px;border:1px solid var(--ink);background:#f9f8f4}.twin article:last-child{border-top:4px solid var(--rust)}.twin article:first-child{border-top:4px solid var(--blue)}.triplet{font:24px Georgia,serif;color:var(--blue);margin:10px 0}.twin article:last-child .triplet{color:var(--rust)}.smallprint{color:var(--muted);font-size:14px}.math-end{background:#182843;color:#f3f0e8;padding:70px 0}.math-end .mono{color:#f2b18b}.math-end h2{max-width:650px}.math-end p{max-width:680px;color:#cdd8e6}.math-end a{color:#bcccff}footer{padding:25px 0 50px;display:flex;gap:18px;flex-wrap:wrap;font:13px ui-monospace,monospace}.note{border-left:3px solid var(--rust);padding:10px 18px;margin:25px 0;background:#ece7dc;color:#35435a}@media(max-width:900px){.hero,.story,.statgrid{grid-template-columns:1fr;gap:30px}.hero{padding:50px 0}.hero-chalk{max-width:620px}.statwrap{padding:55px 0}}@media(max-width:600px){.labpane{padding:14px}.twin{grid-template-columns:1fr}.hero-chalk .big{font-size:77px}.story{padding:45px 0}.toggle{width:100%}.toggle button{flex:1;padding:10px 7px}.statbig{font-size:96px}nav .navlinks{gap:11px;font-size:11px}.hero p{font-size:19px}.stat-table{padding:10px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* V4: working annotation layers and motion that communicates differences */
+.lab-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 11px;flex-wrap:wrap}
+.ghost-button{border:1px solid var(--line);background:transparent;color:var(--blue);font:700 12px ui-monospace,monospace;letter-spacing:.03em;padding:9px 12px;cursor:pointer}
+.ghost-button:hover{background:#e9ecf4}
+#plot .draw-line{stroke-linejoin:round;stroke-linecap:round}
+#plot .graph-node{stroke-width:2.5}
+#plot .graph-value{font:700 19px Arial,sans-serif;paint-order:stroke;stroke:#fffdfa;stroke-width:5;stroke-linejoin:round}
+#plot .graph-heading{font:700 11px ui-monospace,monospace;letter-spacing:.08em}
+#plot .grid{stroke:#d7d6cc;stroke-width:1}
+.readout strong{color:var(--ink)}
+.rule-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:13px 0 0}
+.rule-strip div{background:#f0ede4;padding:10px 12px;font:12px/1.55 ui-monospace,monospace;color:var(--ink)}
+.rule-strip b{display:block;color:var(--rust);font-size:14px}
+.interpret{border-block:1px solid var(--line);padding:64px 0;background:#f3efe6}
+.interpretgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:6%;align-items:start}
+.quizcard{border:1px solid var(--ink);background:#fffdfa;padding:24px;box-shadow:8px 8px 0 #18243c0d}
+.quizbuttons{display:grid;gap:8px;margin-top:18px}
+.quizbuttons button{text-align:left;padding:13px 15px;border:1px solid #aab1bf;background:#f8f7f2;color:var(--ink);cursor:pointer;font-weight:600}
+.quizbuttons button[aria-pressed=true]{background:var(--blue);color:white;border-color:var(--blue)}
+.quizbuttons button:hover{border-color:var(--blue)}
+#quizfeedback{padding:14px 16px;margin:14px 0 0;background:#e9e7df;border-left:3px solid var(--rust);min-height:78px}
+.tiny-trajectories{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:18px}
+.tiny-trajectories div{padding:12px;border-top:2px solid var(--ink);background:#f0ede7}
+.tiny-trajectories strong{display:block;font:28px Georgia,serif;color:var(--blue)}
+.tiny-trajectories div:nth-child(2) strong{color:var(--rust)}
+.scale-section{padding:70px 0;background:#21304d;color:#f6f1e9}
+.scale-section .mono{color:#ffbea0}
+.scale-section p{color:#dce5f0}
+.scale-section .section-head{border-color:#d3c8b6}
+.scale-section .scale-grid{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}
+.scale-section .scale-card{border:1px solid #8c99b4;padding:24px;background:#ffffff0a}
+.scale-section input{width:100%;accent-color:#ffb48d;cursor:pointer;margin:22px 0 13px}
+.scale-section output{font:normal 40px/1 Georgia,serif;color:#ffbea0}
+.scale-bar{height:14px;background:#53617c;position:relative;margin:13px 0 20px}
+.scale-bar i{display:block;width:0;height:100%;background:#ffbea0;transition:width .13s}
+.scale-bar.secondary i{background:#9fb9ff}
+.scale-label{display:flex;justify-content:space-between;gap:10px;font:12px ui-monospace,monospace;color:#dae2ef}
+.scale-section .bound{border-top:1px solid #71809d;padding-top:17px;margin-top:15px}
+.scale-section .bound strong{color:#ffbea0}
+.scale-section a{color:#c1d1ff}
+.graph-footnote{font:12px/1.5 ui-monospace,monospace;color:var(--muted);margin:15px 0 0}
+@media(max-width:900px){.interpretgrid,.scale-section .scale-grid{grid-template-columns:1fr;gap:23px}}
+@media(max-width:600px){.rule-strip{grid-template-columns:1fr}.interpret,.scale-section{padding:45px 0}.quizcard,.scale-section .scale-card{padding:17px}.tiny-trajectories strong{font-size:23px}}
+@media(prefers-reduced-motion:reduce){.scale-bar i{transition:none}}
+nav .navlinks{gap:0}nav .navlinks a{margin:4px 14px 4px 0}.case-share{grid-column:1/-1;margin:12px 0 0}.case-share small{display:block;margin-top:6px}.case-share input{flex:1 0 100%}.rule-strip .case-share{padding:0;background:transparent}.choice label{margin:3px}.choice{gap:0}.rule-strip b,.result,.tiny-trajectories strong,#case-1,#case-2,#rosters{font-family:"DejaVu Sans",Arial,sans-serif}
+@media(max-width:520px){.navlinks{margin-top:8px}.navlinks a{font-size:12px}.case-share input{font-size:16px}}
+</style><style>
+.case-share{margin:14px 0;max-width:100%;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.case-share button{border-radius:5px;border:1px solid #96aaa9;background:#f5f8f1;color:#1c5452;font:600 13px/1.5 system-ui,sans-serif;cursor:pointer;padding:9px 13px}
+.case-share button:hover{background:#d5e6e0}.case-share small{font:12px/1.5 ui-monospace,monospace;overflow-wrap:anywhere}
+.case-share input{width:100%;min-width:0;font-size:14px;background:#fff;color:#182942;border:1px solid #8b9aab;padding:10px}
+.case-share input[hidden]{display:none}section{scroll-margin-top:20px}
+</style></head><body>
+<nav class="wrap"><a href="https://github.com/Rafidabd/Rafidabd">Rafid Abdullah <span style="color:var(--rust)">/</span> Research</a><div class="navlinks"><a href="#plot-lab">Try the graph</a><a href="#interpret">Test a claim</a><a href="#pilot">Pilot</a><a href="#lost">Missing identities</a><a href="../fieldlab/index.html">Systems field lab</a></div></nav>
+<header class="wrap hero"><div><span class="mono">Rafid Abdullah / working paper</span><h1>When <em>80</em><br>doesn't mean<br>the same.</h1><p>I wrote a tracker to predict my marks. It expected at least 80 on one maths quiz. I scored 65, and nobody in my group did better.</p><p style="font-size:16px;color:var(--muted);font-family:Arial,sans-serif">I wanted to see how often a mark could fall while a student moved up in the group. Then I tried a harder question. What if the names on the score lists disappeared?</p><a href="#plot-lab" class="cta">Try the counterexample ↓</a></div><aside class="hero-chalk"><div class="mono" style="color:#b3c9df">FIELD NOTE 001 / THE FIRST SURPRISE</div><div class="split"><div><div class="big dim">80</div><small>PREDICTED AT LEAST</small></div><div><div class="big actual">65</div><small>ACTUAL MARK</small></div></div><p>65 was the <strong>highest mark</strong> in my group. Improving the predictor's numerical accuracy alone would not have supplied that context.</p></aside></header>
+<section id="plot-lab" class="wrap story"><div><div class="section-head"><span class="mono">01 / the graph that changes meaning</span><h2>Three 75s.<br>Two different stories.</h2></div><p>The mark stays fixed. Change <em>who counts</em> and the percentile graph changes direction.</p><p>Each pair compares only students who took both relevant quizzes. A fixed-roster view instead keeps only classmates who took all three. Neither says how much anyone learned.</p><details><summary>See every fictional score</summary><table class="math-table"><tr><th>Student</th><th>Q1</th><th>Q2</th><th>Q3</th></tr><tr><th>Me</th><td>75</td><td>75</td><td>75</td></tr><tr><th>A</th><td>70</td><td>75</td><td>80</td></tr><tr><th>B</th><td>82</td><td>83</td><td>85</td></tr><tr><th>C</th><td>90</td><td>60</td><td>absent</td></tr><tr><th>D</th><td>absent</td><td>90</td><td>60</td></tr></table><p class="smallprint">Midpoint percentile: count 1 per lower mark, 0.5 per tie (including the focal student), divide by the size of the comparison group, multiply by 100.</p></details></div><div class="labpane"><div class="panelmeta"><span class="mono">EXPERIMENT / A</span><span class="mono" style="color:var(--muted)">Fictional data</span></div><div class="toggle" role="group" aria-label="Comparison group"><button id="compare-pairs" aria-pressed="true">Each quiz pair</button><button id="compare-fixed" aria-pressed="false">All three quizzes</button></div><div class="lab-tools"><span class="mono" style="color:var(--muted)">Watch the middle dot change</span><button id="graph-replay" class="ghost-button" type="button">↻ Replay the transition</button></div><svg id="plot" viewBox="0 0 570 310" role="img" aria-label="Percentile trajectory for three fictional marks of 75"><title>Three-quiz percentile plot</title></svg><div class="rosters" id="rosters"></div><p class="readout" id="plot-explanation" aria-live="polite"></p><div class="rule-strip"><div><b>37.5 → 50</b>First pair rises</div><div><b>25 → 37.5</b>Second pair rises</div><div><b>50 → 33.3 → 16.7</b>Fixed group, two falls</div></div><div class="case-share"><button type="button" data-setup="plot-lab">Copy graph setup</button><small role="status"></small><input hidden readonly aria-label="Copy this setup"></div></div></section>
+<section id="interpret" class="interpret"><div class="wrap interpretgrid"><div><div class="section-head"><span class="mono">02 / a claim worth checking</span><h2>The mark fell.<br>Did I fall behind?</h2></div><p>In a second <strong>fictional</strong> case, I score 70 and then 60. The same five people take both quizzes. One classmate is below me first and three are below me next.</p><p>Does that establish that I learned less? Or that the next exam was harder? The marks and the comparison answer different questions.</p><details><summary>Reveal the five fictional histories</summary><table class="math-table"><tr><th>Who</th><th>Quiz 1</th><th>Quiz 2</th></tr><tr><th>Me</th><td>70</td><td>60</td></tr><tr><th>A</th><td>60</td><td>40</td></tr><tr><th>B</th><td>80</td><td>50</td></tr><tr><th>C</th><td>90</td><td>55</td></tr><tr><th>D</th><td>100</td><td>80</td></tr></table></details></div><div class="quizcard"><span class="mono">EXPERIMENT / UNDERSTANDING</span><h3>What can you conclude?</h3><div class="tiny-trajectories"><div>My absolute mark<strong>70 → 60</strong></div><div>My midpoint percentile<strong>30 → 70</strong></div></div><div class="quizbuttons" role="group" aria-label="Interpret the two results"><button type="button" data-claim="learning" aria-pressed="false">I learned less.</button><button type="button" data-claim="standing" aria-pressed="false">My standing improved in this group.</button><button type="button" data-claim="difficulty" aria-pressed="false">The second exam was harder.</button></div><p id="quizfeedback" role="status" aria-live="polite">Choose the statement supported by the observations. Your answer stays in this browser.</p><noscript><p>Standing improved within this fixed group; the scores don't establish learning or difficulty.</p></noscript></div></div></section>
+<section class="statwrap" id="pilot"><div class="wrap"><div class="section-head"><span class="mono">03 / October pilot, 20 histories</span><h2>When marks and standing<br>moved apart.</h2></div><div class="statgrid"><div><div class="statbig">18.2%</div><p><strong>148 of 814 qualifying repeated comparisons</strong> moved in opposite directions: a higher mark with lower standing, or a lower mark with higher standing.</p><p>Across 20 volunteer histories, the pilot used 57 consecutive quiz pairs, producing 936 repeated comparisons before excluding 122 where one or both measures were unchanged. These are not 936 independent students.</p><div class="note">This is a descriptive result for a small local dataset. It is not a population estimate, proof of test difficulty, or evidence that learning improved or declined.</div></div><div class="stat-table"><span class="mono">Opposite-direction changes by subject</span><table><thead><tr><th>Subject</th><th>0–30%</th><th>Cases</th><th>Share</th></tr></thead><tbody id="subject-table"></tbody></table><p class="stat-foot">Percentages use each subject's qualifying comparisons. ICT has only 37. These subject shares do not rank exam difficulty.</p></div></div></div></section>
+<section id="lost" class="wrap story"><div><div class="section-head"><span class="mono">04 / identities lost in transmission</span><h2>The lists agree.<br>The answers don't.</h2></div><p>Now assume the same five people took all three quizzes, but the first and second lists of paired marks have become unlinked. When two classmates share the same middle mark, swapping their final marks leaves the observed lists unchanged.</p><p>In this constructed example, the focal student's percentile goes from 80 to 70 to 60 either way. But the <em>minimum number of classmates to omit to stop both drops</em> can be different.</p><p>Check or uncheck classmates to see both cases change at once. The same omissions apply to all three quizzes. Keep at least one classmate.</p><details><summary>What does “stop both drops” mean?</summary><p>For each successive quiz pair, the original percentile fell. An omission succeeds if neither step still decreases. We keep the focal student and at least one classmate; we recalculate against those remaining.</p></details></div><div class="labpane"><div class="panelmeta"><span class="mono">EXPERIMENT / B</span><span class="mono" style="color:var(--muted)">All marks invented</span></div><div class="choice" role="group" aria-label="Classmates to omit"><strong style="width:100%">Omit from both fictional classes</strong><label><input type="checkbox" value="1" class="omit">A</label><label><input type="checkbox" value="2" class="omit">B</label><label><input type="checkbox" value="3" class="omit">C</label><label><input type="checkbox" value="4" class="omit">D</label><button id="reset" style="border:0;background:transparent;text-decoration:underline">Reset</button></div><div class="twin"><article><div class="mono">Class I</div><div class="triplet" id="case-1">80 → 70 → 60</div><p class="smallprint" id="status-1">Both declines remain.</p></article><article><div class="mono">Class II</div><div class="triplet" id="case-2">80 → 70 → 60</div><p class="smallprint" id="status-2">Both declines remain.</p></article></div><div class="note" id="omit-hint" aria-live="polite">Try omitting C. One case stops both drops; the other doesn't.</div><details><summary>Reveal the two score histories</summary><table class="math-table"><thead><tr><th>Classmate</th><th>Q1</th><th>Q2</th><th>Case I Q3</th><th>Case II Q3</th></tr></thead><tbody><tr><th>Me</th><td>75</td><td>75</td><td>75</td><td>75</td></tr><tr><th>A</th><td>70</td><td>70</td><td>70</td><td>70</td></tr><tr><th>B</th><td>70</td><td>70</td><td>75</td><td>75</td></tr><tr><th>C</th><td>70</td><td>75</td><td>70</td><td>80</td></tr><tr><th>D</th><td>75</td><td>75</td><td>80</td><td>70</td></tr></tbody></table><p>Only the last marks of C and D change. Their Quiz 2 marks tie, so the two lists of adjacent score pairs are identical.</p></details><p class="smallprint">The smallest number of omissions is <strong>three</strong> in Case I and <strong>one</strong> in Case II. Inspect the linked paper and computational checks for a formal treatment.</p><div class="case-share"><button type="button" data-setup="lost">Copy omission setup</button><small role="status"></small><input hidden readonly aria-label="Copy this setup"></div></div></section>
+<section class="scale-section" id="uncertainty"><div class="wrap scale-grid"><div><div class="section-head"><span class="mono">05 / the uncertainty grows</span><h2>Two classes.<br>The same lists.<br>Different answers.</h2></div><p>This is a separate construction from the one above. It repeats two changing rows. From the score lists alone, an estimator must give the same answer to both possible classes, even as the true minimum omissions move apart.</p><p>This slider changes the number of copies in the <strong>fictional mathematical construction</strong>. It is not an empirical prediction or a measurement of actual classmates.</p><p><a href="https://github.com/Rafidabd/Rafidabd/blob/9cc56e15e9e5c2bfa9d407a360f8e2d2e9f4584e/research/when-80/README.md">Read the construction and assumptions</a></p></div><div class="scale-card"><span class="mono">EXPERIMENT / C</span><div class="panelmeta"><label for="copies" style="color:#f6f1e9;font-weight:700">Copies of each variable row</label><output for="copies" id="copies-value">10</output></div><input id="copies" type="range" min="1" max="50" value="10"><div class="scale-label"><span>Class I minimum</span><strong id="min-a">10 classmates</strong></div><div class="scale-bar secondary"><i id="bar-a"></i></div><div class="scale-label"><span>Class II minimum</span><strong id="min-b">20 classmates</strong></div><div class="scale-bar"><i id="bar-b"></i></div><p class="bound" id="scale-bound" aria-live="polite">Any single estimate is wrong by at least <strong>5 classmates</strong> in one of the two classes.</p><p class="graph-footnote" style="color:#c5d1e3">Both lists stay observationally identical. This is a lower bound on worst-case absolute error across the two constructed classes.</p><div class="case-share"><button type="button" data-setup="uncertainty">Copy scale setup</button><small role="status"></small><input hidden readonly aria-label="Copy this setup"></div></div></div></section>
+<section class="math-end"><div class="wrap"><div class="mono">06 / what the next version should explain</div><h2>Who was in the room?</h2><p>I want the tracker to show when the group changes, without exposing anyone’s marks. I prepared an exercise for adult volunteers to see whether labels help. So far, <strong>that exercise has not yet been run</strong>.</p><p>The quiz lists here are fictional. Only the pilot section reports observations from students.</p><p><a href="https://github.com/Rafidabd/Rafidabd/blob/9cc56e15e9e5c2bfa9d407a360f8e2d2e9f4584e/research/when-80/manuscript/When80.pdf">11-page working paper</a> · <a href="https://github.com/Rafidabd/Rafidabd/blob/9cc56e15e9e5c2bfa9d407a360f8e2d2e9f4584e/research/when-80/REPRODUCE.md">Reproducibility</a> · <a href="https://github.com/Rafidabd/Rafidabd/blob/9cc56e15e9e5c2bfa9d407a360f8e2d2e9f4584e/research/when-80/DATA.md">Data scope</a> · <a href="../fieldlab/index.html">System field lab</a></p></div></section>
+<footer class="wrap"><span>Rafid Abdullah · Research reader lab</span><span>Mathematical examples: fictional. Pilot: 20 histories. Assistance acknowledged in the paper.</span><a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top</a></footer>
+<script>
+'use strict';const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];const NS='http://www.w3.org/2000/svg';const marks=[[75,75,75],[70,75,80],[82,83,85],[90,60,NaN],[NaN,90,60]];function percentile(group,q){let total=0;for(const i of group){if(marks[i][q]<75)total+=1;else if(marks[i][q]===75)total+=.5}return 100*total/group.length}function fmt(n){return (Math.round(10*n)/10).toString()}// Keep all four dots while morphing, even though the two middle dots coincide in the fixed group.
+const plot=$('#plot');
+function curve(fixed) {
+ const points=[];
+ for(let i=0;i<2;i++){
+  const group=marks.map((v,j)=>j).filter(j=>fixed?marks[j].every(Number.isFinite):marks[j].slice(i,i+2).every(Number.isFinite));
+  for(const q of [i,i+1])points.push({x:80+205*q,p:percentile(group,q)});
+ }
+ return points;
+}
+const PAIR=curve(false);
+const FIXED=curve(true);
+const PLOT_DOTS=[],PLOT_LABELS=[],PLOT_LINES=[];
+function graphElement(type,attr,parent=plot,content){const e=document.createElementNS(NS,type);for(const [k,v] of Object.entries(attr))e.setAttribute(k,v);if(content!==undefined)e.textContent=content;parent.appendChild(e);return e}
+function yFor(p){return 258-3.65*p}
+function graphBase(){
+  plot.innerHTML='';graphElement('title',{},plot,'Same fictional marks of 75; change who is compared to see percentiles move.');
+  for(const v of [10,30,50,70]){let y=yFor(v);graphElement('line',{x1:70,y1:y,x2:548,y2:y,class:'grid','stroke-dasharray':'3 6'});graphElement('text',{x:56,y:y+5,'text-anchor':'end',fill:'#536075','font-size':14},plot,String(v))}
+  for(const q of [0,1,2])graphElement('text',{x:80+205*q,y:293,'text-anchor':'middle',fill:'#536075','font-size':15},plot,'Quiz '+(q+1));
+  for(let k=0;k<2;k++)PLOT_LINES.push(graphElement('line',{class:'draw-line','stroke-width':4,'stroke-linecap':'round'}));
+  for(let i=0;i<4;i++){let c=graphElement('circle',{r:7,class:'graph-node',stroke:'#fffdfa'});PLOT_DOTS.push(c);graphElement('title',{},c);let t=graphElement('text',{class:'graph-value','text-anchor':'middle'});PLOT_LABELS.push(t)}
+}
+let graphPhase=0,graphTarget=0,graphFrame=0;
+const reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+function graphPaint(t){
+  graphPhase=t;
+  const pts=PAIR.map((p,i)=>({x:p.x,p:p.p+(FIXED[i].p-p.p)*t}));
+  const colors=['#2d4b9d',`rgb(${Math.round(172-127*t)},${Math.round(79-4*t)},${Math.round(54+103*t)})`];
+  for(let k=0;k<2;k++){
+    let a=pts[2*k],b=pts[2*k+1];for(const [n,v] of Object.entries({x1:a.x,y1:yFor(a.p),x2:b.x,y2:yFor(b.p),stroke:colors[k]}))PLOT_LINES[k].setAttribute(n,v);
+  }
+  pts.forEach((p,i)=>{
+    let alpha=(i===2&&t>.7)?Math.max(0,1-(t-.7)/.3):1;
+    const dot=PLOT_DOTS[i],txt=PLOT_LABELS[i],c=colors[Math.floor(i/2)];
+    for(const [n,v] of Object.entries({cx:p.x,cy:yFor(p.p),fill:c,opacity:alpha}))dot.setAttribute(n,v);
+    dot.firstChild.textContent=`${i<2?'First':'Second'} comparison, Quiz ${i===0?1:i===3?3:2}: ${fmt(p.p)} percentile`;
+    txt.setAttribute('x',p.x);txt.setAttribute('y',yFor(p.p)-17);txt.setAttribute('fill',c);
+    txt.setAttribute('opacity',alpha*Math.min(1,Math.abs(t-.5)*3));
+    txt.textContent=fmt(p.p);
+  });
+}
+function explainGraph(fixed){
+  $('#rosters').innerHTML=fixed?'<span>Fixed roster: Me, A, B</span>':'<span>Quiz 1→2: Me, A, B, C</span><span>Quiz 2→3: Me, A, B, D</span>';
+  $('#plot-explanation').innerHTML=fixed?'<strong>Same classmates, falling standing.</strong> My 75 stays fixed, but A catches and then passes me. My midpoint percentile falls 50 → 33.3 → 16.7.':'<strong>Different classmates, two rising lines.</strong> The middle quiz appears twice: 50 among Me/A/B/C and 25 among Me/A/B/D. The group size stays four, but C and D exchange places.';
+  $('#compare-pairs').setAttribute('aria-pressed',String(!fixed));
+  $('#compare-fixed').setAttribute('aria-pressed',String(fixed));
+  plot.setAttribute('aria-label',fixed?'Fixed-roster percentiles: 50 to 33.3 to 16.7, both decreasing':'Paired groups: 37.5 to 50 and 25 to 37.5, both increasing');
+}
+function renderGraph(fixed,replay=false){
+  cancelAnimationFrame(graphFrame);graphTarget=fixed?1:0;explainGraph(fixed);
+  const from=replay?1-graphTarget:graphPhase,to=graphTarget;
+  if(reduce.matches||from===to){graphPaint(to);return}
+  const t0=performance.now();
+  function frame(now){const u=Math.min(1,(now-t0)/900),ease=u*u*(3-2*u);graphPaint(from+(to-from)*ease);if(u<1&&!reduce.matches)graphFrame=requestAnimationFrame(frame);else graphPaint(to)}
+  graphPaint(from);graphFrame=requestAnimationFrame(frame);
+}
+graphBase();graphPaint(0);explainGraph(false);
+$('#compare-pairs').onclick=()=>renderGraph(false);
+$('#compare-fixed').onclick=()=>renderGraph(true);
+$('#graph-replay').onclick=()=>renderGraph(graphTarget===1,true);
+const feedback={
+ learning:'A lower mark does not by itself establish less learning. The second quiz may cover different material, but these numbers cannot establish what changed in understanding.',
+ standing:'Yes. Among the same five people, the midpoint percentile increases from 30 to 70. That describes standing in this group, not learning gains.',
+ difficulty:'The other scores changed too, but that does not prove the second exam was harder. We would need more information about the questions and conditions.'
+};
+$$('[data-claim]').forEach(btn=>btn.addEventListener('click',()=>{
+ $$('[data-claim]').forEach(other=>other.setAttribute('aria-pressed',String(other===btn)));
+ $('#quizfeedback').textContent=feedback[btn.dataset.claim];
+}));
+const copies=$('#copies');function scaleExample(){let n=Number(copies.value);$('#copies-value').textContent=n;$('#min-a').textContent=n+(n===1?' classmate':' classmates');$('#min-b').textContent=2*n+' classmates';$('#bar-a').style.width=n+'%';$('#bar-b').style.width=2*n+'%';$('#scale-bound').innerHTML='Any single estimate is wrong by at least <strong>'+fmt(n/2)+(n===2?' classmate':' classmates')+'</strong> in one of the two classes.'}copies.addEventListener('input',scaleExample);scaleExample();
+const subjects=[['Bangla',30,122],['English',28,139],['ICT',11,37],['Mathematics',27,133],['Physics',11,130],['Chemistry',24,126],['Biology',17,127]];$('#subject-table').innerHTML=subjects.map(([n,c,d])=>`<tr><td>${n}</td><td class="barcell"><span class="bar" role="img" aria-label="${n}, ${c} of ${d}"><i style="width:${100*c/d/30*100}%"></i></span></td><td>${c}/${d}</td><td>${(100*c/d).toFixed(1)}%</td></tr>`).join('');
+const rows=[[75,75,75],[70,70,70],[70,70,75],[70,75,70],[75,75,80]],other=rows.map(r=>r.slice());[other[3][2],other[4][2]]=[other[4][2],other[3][2]];function pct(r,removed){let people=r.filter((x,i)=>!removed.has(i));return [0,1,2].map(q=>{const score=people.reduce((sum,row)=>sum+(row[q]<75?1:row[q]===75?.5:0),0);return 100*score/people.length})}function renderOmit(evt){let vals=$$('.omit:checked').map(e=>+e.value);const over=vals.length>=4;
+if(over){const blocked=(evt&&evt.target)||$$('.omit:checked')[3];blocked.checked=false;vals=vals.filter(v=>v!==+blocked.value);}
+let gone=new Set(vals);[rows,other].forEach((r,i)=>{const p=pct(r,gone);$(`#case-${i+1}`).textContent=p.map(fmt).join(' → ');const stops=p[1]>=p[0]-1e-9 && p[2]>=p[1]-1e-9;$(`#status-${i+1}`).textContent=stops?'Both original drops have stopped.':(p[1]<p[0]&&p[2]<p[1]?'Both original drops remain.':'At least one original drop remains.');});$('#omit-hint').textContent=over?'Keep at least one classmate. The last selection was undone.':vals.length?(vals.length+' classmate'+(vals.length===1?'':'s')+' omitted. '+(5-vals.length)+' people remain, including me.'):'Try leaving out C. Which class stops falling?';}
+$$('.omit').forEach(e=>e.onchange=renderOmit);$('#reset').onclick=()=>{$$('.omit').forEach(e=>e.checked=false);renderOmit()};renderOmit();
+
+const setupQuery = new URLSearchParams((window.studioIn||location).search);
+function bindSetups(page,state) {
+ document.querySelectorAll('[data-setup]').forEach(btn=>{
+  btn.onclick=async()=>{
+   const link=location.protocol==='https:'||location.protocol==='http:';
+   const anchor=btn.dataset.setup?'#'+btn.dataset.setup:'';
+   const base=link?location.origin+location.pathname:'R5/'+page;
+   const text=base+'?'+new URLSearchParams(state()).toString()+anchor;
+   const label=btn.parentElement.querySelector('small'), field=btn.parentElement.querySelector('input');
+   const help=link?'Open the URL to replay.':'Paste in Studio → Open setup.';
+   field.value=text;field.hidden=false;field.select();let ok=false;
+   try{ok=document.execCommand('copy')}catch(e){}
+   if(!ok&&navigator.clipboard){try{await navigator.clipboard.writeText(text);ok=true}catch(e){}}
+   field.hidden=ok;
+   label.textContent=(ok?(link?'Link copied. ':'Code copied. '):'Copy the selected text. ')+help;
+   if(ok)btn.focus({preventScroll:true});
+  };
+ });
+}
+
+if(setupQuery.get('group')==='fixed'){graphTarget=1;graphPaint(1);explainGraph(true)}
+const qOmit=setupQuery.get('omit')||'';
+if(/^[A-D]{1,3}$/.test(qOmit)){
+  $$('.omit').forEach((e,i)=>e.checked=qOmit.includes('ABCD'[i]));renderOmit();
+}
+const qCopies=setupQuery.get('copies');
+if(/^(?:[1-9]|[1-4][0-9]|50)$/.test(qCopies)){copies.value=qCopies;scaleExample()}
+bindSetups('research',()=>({
+ group:graphTarget===1?'fixed':'pair',
+ omit:$$('.omit:checked').map(e=>'ABCD'[+e.value-1]).join(''),
+ copies:+copies.value
+}));
+</script></body></html>

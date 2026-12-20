@@ -1,0 +1,90 @@
+'use strict';
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const configs={
+baas:{meta:'01 / EDUCATIONAL ANALYTICS',name:'BAAS / Three viewpoints',summary:'Try a forecast, compare two classes or tick off a few study topics.',decision:'Students, teachers and applicants each have their own view.',boundary:'The marks here are invented. The public snapshot covers an earlier version of BAAS.'},
+ledger:{meta:'02 / HOUSEHOLD ACCOUNTING',name:'Ledger / Two kinds of debt',summary:'The caretaker lent me money. Whose cash balance should fall?',decision:'I keep purchases and repayments in separate columns.',boundary:'All amounts are fictional. Reloading clears the ledger.'},
+nirapod:{meta:'03 / EXPLAINABLE SIGNALS',name:'NIRAPOD / Show your evidence',summary:'Two messages mention an OTP. Only one asks you to share it.',decision:'I highlight the exact word a rule matched so you can read it in context.',boundary:'A keyword match alone cannot tell you whether a message is safe.'},
+parallax:{meta:'04 / HSC MATHEMATICS',name:'PARALLAX / A tangent gate',summary:'How do you draw a tangent whose slope you cannot write down?',decision:'I switched from slope to angle so you can rotate all the way to vertical.',boundary:'This is a browser sketch of a proposed level. The game is still in development.'},
+unwind:{meta:'05 / PLAY & PERFORMANCE',name:'unwind. / A little gravity',summary:'Try dropping a few thousand marbles. How many does the browser have to draw?',decision:'I capped this sketch at 30 marbles and simplified the bounces.',boundary:'The ramps are a separate sketch inspired by the playground.'}
+};
+function showProject(id){if(!Object.keys(configs).includes(id))return;const c=configs[id];document.querySelector('.inspect-frame').setAttribute('data-system',id);$$('.project-tab').forEach(b=>{const sel=b.dataset.project===id;b.classList.toggle('active',sel);b.setAttribute('aria-pressed',sel?'true':'false')});$$('.miniapp').forEach(p=>p.hidden=p.id!==`panel-${id}`);$('#active-meta').textContent=c.meta;$('#active-name').textContent=c.name;$('#active-summary').textContent=c.summary;$('#design-decision').textContent=c.decision;$('#design-boundary').textContent=c.boundary;const href={baas:'https://github.com/Rafidabd/Rafidabd/tree/main/projects/bangladesh-academic-analytics-system',ledger:'https://github.com/Rafidabd/apartment-ledger',nirapod:'https://github.com/Rafidabd/Rafidabd/blob/main/projects/nirapod/README.md',parallax:'https://github.com/Rafidabd/Rafidabd/tree/main',unwind:'https://github.com/Rafidabd/unwind-playground'};$('#source-deep').href=id==='parallax'?'https://github.com/Rafidabd/Rafidabd#parallax':href[id];$('#source-deep').textContent=id==='parallax'?'About this sketch ↗':'Project notes ↗';if(/^https?:$/.test(location.protocol))history.replaceState(null,'','#'+id);if(id==='unwind'&&!matchMedia('(prefers-reduced-motion: reduce)').matches)startMarbles();else stopMarbles();}
+$$('.project-tab').forEach(b=>b.addEventListener('click',()=>showProject(b.dataset.project)));
+// BAAS. Forecast input is deliberately educational, not a claim about the repository algorithm.
+const marks=[72,68,81,76,65], latest=65, mean=marks.reduce((a,b)=>a+b,0)/marks.length, trendEstimate=latest+((latest-marks[0])/(marks.length-1));
+const svgNS='http://www.w3.org/2000/svg';
+function drawForecast(forecast){const svg=$('#forecast-chart');svg.innerHTML='';const make=(tag,attr,text)=>{const el=document.createElementNS(svgNS,tag);Object.entries(attr).forEach(([k,v])=>el.setAttribute(k,v));if(text!==undefined)el.textContent=text;svg.append(el);return el};
+const x=i=>50+i*98, y=v=>172-(v-40)*2.2;
+[50,60,70,80,90].forEach(v=>{make('line',{x1:40,y1:y(v),x2:535,y2:y(v),stroke:'#cdd6e4','stroke-dasharray':'3 6'});make('text',{x:30,y:y(v)+4,fill:'#596579','font-family':'monospace','font-size':11,'text-anchor':'end'},v)});
+const pts=marks.map((v,i)=>[x(i),y(v)]);make('polyline',{points:pts.map(p=>p.join(',')).join(' '),fill:'none',stroke:'#304b9f','stroke-width':3.5});pts.forEach((p,i)=>{make('circle',{cx:p[0],cy:p[1],r:5,fill:'#304b9f'});make('text',{x:p[0],y:p[1]-13,'font-family':'monospace','font-size':13,fill:'#243857','text-anchor':'middle'},marks[i]);make('text',{x:p[0],y:201,'font-family':'monospace','font-size':11,fill:'#596579','text-anchor':'middle'},'Q'+(i+1))});
+if(forecast===null)return;make('line',{x1:x(4),y1:y(latest),x2:x(5),y2:y(forecast),stroke:'#b7553e','stroke-width':2,'stroke-dasharray':'5 5'});make('circle',{cx:x(5),cy:y(forecast),r:6,fill:'#b7553e'});make('text',{x:x(5),y:y(forecast)-15,'font-family':'monospace','font-size':13,fill:'#b7553e','text-anchor':'middle'},forecast.toFixed(1));make('text',{x:x(5),y:201,'font-family':'monospace','font-size':11,fill:'#596579','text-anchor':'middle'},'EST.');}
+function updateWeights(){const vals=[0,1,2].map(i=>Number($(`#weight-${i}`).value));const sum=vals.reduce((a,b)=>a+b,0);
+if(!sum){[0,1,2].forEach(i=>$('#weight-'+i+'-read').textContent='0%');$('#forecast-output').textContent='N/A';$('#forecast-formula').textContent='All weights are zero. Raise any slider to get a forecast.';drawForecast(null);return;}const weights=vals.map(v=>v/sum);weights.forEach((w,i)=>$(`#weight-${i}-read`).textContent=(w*100).toFixed(0)+'%');const estimate=weights[0]*latest+weights[1]*mean+weights[2]*trendEstimate;$('#forecast-output').textContent=estimate.toFixed(1);$('#forecast-formula').textContent=`Quiz example. (${weights[0].toFixed(2)} × ${latest}) + (${weights[1].toFixed(2)} × ${mean.toFixed(1)}) + (${weights[2].toFixed(2)} × ${trendEstimate}). The trend term is 65 plus the mean of all four changes (−1.75). Weights are normalized before rounding for display.`;drawForecast(estimate);}
+[0,1,2].forEach(i=>$(`#weight-${i}`).addEventListener('input',updateWeights));updateWeights();
+$$('[data-baas-mode]').forEach(b=>b.addEventListener('click',()=>{$$('[data-baas-mode]').forEach(x=>{const active=x===b;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active))});$$('[data-baas-view]').forEach(v=>v.hidden=v.dataset.baasView!==b.dataset.baasMode)}));
+$('#defaults').onclick=()=>{[50,30,20].forEach((v,i)=>$('#weight-'+i).value=v);updateWeights()};
+const cohorts={math:[62,71,76,83,54,65,89,73],physics:[58,66,72,80,69,63,77,85]};function showCohort(subject){const nums=cohorts[subject];$$('[data-subject]').forEach(b=>{const active=b.dataset.subject===subject;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});$('#cohort-bars').innerHTML=nums.map((v,i)=>`<div class="cohort-bar"><small>${v}</small><i style="height:${(v-45)*2.4}px" aria-label="Fictional student ${i+1} scored ${v}"></i><small>S${i+1}</small></div>`).join('');$('#cohort-mean').textContent=(nums.reduce((a,b)=>a+b)/nums.length).toFixed(1);$('#cohort-range').textContent=Math.min(...nums)+'–'+Math.max(...nums);$('#cohort-strong').textContent=nums.filter(v=>v>=70).length+'/'+nums.length;}
+$$('[data-subject]').forEach(b=>b.addEventListener('click',()=>showCohort(b.dataset.subject)));showCohort('math');
+const topics=['Straight lines','Circle equations','Differentiation','Trigonometry','Vectors'];function updatePrep(){const n=$$('#prep-list input:checked').length;$('#prep-progress').style.width=(100*n/topics.length)+'%';$('#prep-status').textContent=`${n} / ${topics.length} fictional topics completed`;}$('#prep-list').innerHTML=topics.map((t,i)=>`<label><input type="checkbox" data-topic="${i}"><span>${t}</span></label>`).join('');$$('#prep-list input').forEach(c=>c.addEventListener('change',updatePrep));updatePrep();
+// LEDGER: state transitions preserve the separation of cash and obligations.
+const money=n=>'৳'+n.toLocaleString('en-US');let book;function resetLedger(){book={cash:3000,fund:0,personal:0,household:0,expense:0,paid:0,history:[]};renderLedger('Ledger reset to fictional starting balances.');}function renderLedger(message){[['cash','cash'],['fund-debt','fund'],['personal-debt','personal'],['household-debt','household'],['expense','expense']].forEach(([id,key])=>$(`#${id}`).textContent=money(book[key]));$('#ledger-message').textContent=message;
+$('#counter').textContent=book.paid?'Correct grocery cost '+money(book.expense)+'. Counting reimbursement again would show '+money(book.expense+book.paid)+', an overstatement of '+money(book.paid)+'.':'Buy groceries and reimburse the caretaker first. For a ৳300 purchase, recording both as expenses would show ৳600.';$('#ledger-history').innerHTML=book.history.slice(-5).reverse().map(s=>`<li>${s}</li>`).join('');}function transaction(t){let note='';if(t==='fund'&&book.cash<1000){renderLedger('Not enough shared cash for this advance. Repay a balance first.');return}if(t==='fund'){book.cash-=1000;book.fund+=1000;note='Shared-fund advance: cash −৳1,000, fund receivable +৳1,000.'}if(t==='loan'){book.personal+=500;note='Caretaker lends personally: personal debt +৳500, shared cash unchanged.'}if(t==='repay'){if(book.fund<=0)note='No shared-fund advance is outstanding.';else{const n=Math.min(400,book.fund);book.fund-=n;book.cash+=n;note=`Partial fund repayment: shared cash +${money(n)}, fund receivable −${money(n)}.`}}if(t==='grocery'){book.household+=300;book.expense+=300;note='Caretaker funds groceries: expense +৳300 and payable +৳300; shared cash unchanged.'}if(t==='reimburse'){if(book.household<=0)note='Nothing is owed for caretaker-funded groceries.';else if(book.cash<=0)note='The shared fund has no cash for reimbursement.';else{const n=Math.min(300,book.household,book.cash);book.household-=n;book.cash-=n;book.paid+=n;note=`Reimbursed ${money(n)}: shared cash and payable fall; expense is not counted again.`}}if(!note)return;book.history.push(note);renderLedger(note)}$$('[data-txn]').forEach(b=>b.addEventListener('click',()=>transaction(b.dataset.txn)));$('#ledger-reset').addEventListener('click',resetLedger);resetLedger();
+$('#double').onclick=()=>{$('#counter').hidden=!$('#counter').hidden;$('#double').textContent=$('#counter').hidden?'What if I count reimbursement as shopping?':'Hide the mistaken total'};
+ // NIRAPOD: escape input before applying simple, inspectable rules.
+const samples={otp:'OTP পাঠান।',warning:'কাউকে OTP পাঠাবেন না।',payment:'URGENT: Send payment to this link https://example.invalid/verify',ordinary:'কাল বিকেলে দেখা হবে? আমি বইটা নিয়ে আসব।'};$$('[data-sample]').forEach(b=>b.addEventListener('click',()=>{$('#message-input').value=samples[b.dataset.sample];scanMessage()}));
+function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+const rules=[{label:'Credential word',test:/\b(?:otp|pin|password|verification code)\b|ওটিপি|পিন|পাসওয়ার্ড/gi},{label:'Urgency or threat',test:/urgent|immediately|account (?:will be )?closed|এখনই|বন্ধ হবে|জরুরি/gi},{label:'Payment term',test:/payment|send money|বিকাশ|bKash|টাকা পাঠান/gi},{label:'Link present',test:/https?:\/\/[^\s<>]+/gi}];
+function scanMessage(){const message=$('#message-input').value;let intervals=[],labels=[];rules.forEach(r=>{const matches=[...message.matchAll(new RegExp(r.test.source,r.test.flags))];if(matches.length){labels.push(r.label);matches.forEach(m=>intervals.push([m.index,m.index+m[0].length]))}});intervals.sort((a,b)=>a[0]-b[0]);const merged=[];for(const [a,b] of intervals){if(merged.length && a<=merged[merged.length-1][1])merged[merged.length-1][1]=Math.max(b,merged[merged.length-1][1]);else merged.push([a,b])}let result='',last=0;for(const [a,b] of merged){result+=esc(message.slice(last,a))+'<mark>'+esc(message.slice(a,b))+'</mark>';last=b}result+=esc(message.slice(last));$('#message-marked').innerHTML=result||'<em>Enter a message to inspect.</em>';$('#signal-list').innerHTML=labels.length?labels.map(l=>`<span>${esc(l)}</span>`).join(''):'<span class="safe">No listed pattern matched. This does not prove safety.</span>';}
+$('#scan-message').addEventListener('click',scanMessage);scanMessage();
+// The angle parametrization includes a vertical tangent.
+const rad=Math.PI/180,world=$('#gate-world');
+const clean=v=>+v.toFixed(3);
+function updateGate(){
+ const a=+$('#angle').value*rad,b=+$('#slope').value*rad;
+ const u=5*Math.cos(a),v=5*Math.sin(a),x=200+16*u,y=160-16*v;
+ const dx=Math.cos(b),dy=Math.sin(b);
+ const error=Math.asin(Math.min(1,Math.abs((u*dx+v*dy)/5)))/rad;
+ const correct=error<=.500000001;
+ $('#xy').textContent='('+clean(u)+', '+clean(v)+')';
+ $('#a-read').textContent=clean(a/rad)+'°';$('#slope-value').textContent=clean(b/rad)+'°';
+ $('#radius').setAttribute('d','M200 160 L'+x+' '+y);
+ $('#point').setAttribute('cx',x);$('#point').setAttribute('cy',y);
+ $('#tangent-line').setAttribute('d','M'+(x-400*dx)+' '+(y+400*dy)+' L'+(x+400*dx)+' '+(y-400*dy));
+ world.classList.toggle('open',correct);
+ $('#gate-hint').textContent=correct?'Open. Your line is within 0.5° of perpendicular to the radius.':'Locked. Rotate the line by '+error.toFixed(1)+'° to make a right angle with the radius.';
+ const eq=Math.abs(v)<1e-8?'The tangent is vertical at x = '+clean(u)+'. Its slope is undefined.':'The slope dy/dx = −x/y here is '+clean(-u/v)+'.';
+ $('#equation-note').textContent='The slate radius is normal to the tangent. At (a, b) the line satisfies ax + by = 25. Here (a, b) ≈ ('+clean(u)+', '+clean(v)+'). '+eq;
+}
+function place(e){
+ const p=world.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+ const q=p.matrixTransform(world.getScreenCTM().inverse());
+ if(Math.hypot(q.x-200,q.y-160)<5)return;
+ let a=(Math.atan2(160-q.y,q.x-200)/rad+360)%360;
+ if(Math.abs(a-Math.round(a/90)*90)<1.6)a=Math.round(a/90)*90;
+ $('#angle').value=a.toFixed(2);updateGate();
+}
+let drag=null;
+world.onpointerdown=e=>{if(drag!==null||e.button!==0)return;drag=e.pointerId;world.setPointerCapture(drag);place(e)};
+world.onpointermove=e=>{if(drag===e.pointerId)place(e)};
+world.onlostpointercapture=world.onpointercancel=world.onpointerup=()=>{drag=null};
+$('#angle').oninput=$('#slope').oninput=updateGate;
+$('#origin-gate').onclick=()=>{$('#angle').value=53.13;$('#slope').value=-6;updateGate()};
+$('#edge-gate').onclick=()=>{$('#angle').value=0;$('#slope').value=0;updateGate()};
+$('#align-line').onclick=()=>{$('#slope').value=+$('#angle').value%180-90;updateGate()};
+$('#show-equation').onclick=()=>{const el=$('#equation-note');el.hidden=!el.hidden;$('#show-equation').setAttribute('aria-expanded',String(!el.hidden));$('#show-equation').textContent=el.hidden?'Show the mathematics':'Hide the mathematics'};
+updateGate();
+// UNWIND toy: finite bounded particle count, illustrative simple collision.
+const canvas=$('#marble-world'),ctx=canvas.getContext('2d');let marbles=[],raf=0,running=false;const floor=245;let last=0;
+function addMarble(x){if(marbles.length>=30)marbles.shift();marbles.push({x:Math.max(10,Math.min(610,x)),y:20,r:7+Math.random()*3,vx:(Math.random()-.5)*2,vy:0,h:190+Math.random()*45});$('#marble-count').textContent=marbles.length+(marbles.length===1?' marble':' marbles');if(!running)paintMarbles();}
+const ramps=[{x1:120,y1:113,x2:310,y2:170},{x1:372,y1:179,x2:535,y2:127}];function physics(dt){const step=Math.min(dt,2);for(const b of marbles){b.vy+=.32*step;b.vx*=.999;b.x+=b.vx*step;b.y+=b.vy*step;if(b.x<b.r){b.x=b.r;b.vx=Math.abs(b.vx)*.72}if(b.x>620-b.r){b.x=620-b.r;b.vx=-Math.abs(b.vx)*.72}if(b.y>floor-b.r){b.y=floor-b.r;b.vy=-Math.abs(b.vy)*.72;b.vx*=.96}for(const r of ramps){const d=(r.x2-r.x1),t=Math.max(0,Math.min(1,(b.x-r.x1)/d));if(t>0&&t<1){const py=r.y1+(r.y2-r.y1)*t;const oldY=b.y-b.vy*step;if(b.y+b.r>=py && oldY+b.r<=py+4 && b.vy>=0){b.y=py-b.r;b.vy=-Math.max(1,b.vy*.33);b.vx+=(r.y2-r.y1>0?1:-1)*.65}}}}}
+function paintMarbles(){ctx.clearRect(0,0,620,270);ctx.fillStyle='#f1e8d9';ctx.fillRect(0,0,620,270);ctx.strokeStyle='rgba(71,69,73,.12)';ctx.lineWidth=1;for(let x=0;x<620;x+=25){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,270);ctx.stroke()}for(let y=0;y<270;y+=25){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(620,y);ctx.stroke()}ctx.strokeStyle='#b95c42';ctx.lineWidth=8;ctx.lineCap='round';ramps.forEach(r=>{ctx.beginPath();ctx.moveTo(r.x1,r.y1);ctx.lineTo(r.x2,r.y2);ctx.stroke()});ctx.strokeStyle='#455d62';ctx.beginPath();ctx.moveTo(0,floor);ctx.lineTo(620,floor);ctx.stroke();marbles.forEach(b=>{const g=ctx.createRadialGradient(b.x-3,b.y-3,1,b.x,b.y,b.r);g.addColorStop(0,'#fff5dc');g.addColorStop(1,'#e06d4b');ctx.fillStyle=g;ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,2*Math.PI);ctx.fill()});ctx.fillStyle='#324d52';ctx.font='12px monospace';ctx.fillText('CLICK TO DROP / MAX 30',16,22)}
+function frame(time){if(!running)return;const dt=last?Math.min((time-last)/16.67,2):1;last=time;physics(dt);paintMarbles();raf=requestAnimationFrame(frame)}function startMarbles(){if(running || $('#panel-unwind').hidden)return;running=true;last=0;raf=requestAnimationFrame(frame);$('#marble-pause').textContent='Pause'}function stopMarbles(){running=false;cancelAnimationFrame(raf);last=0;$('#marble-pause').textContent='Resume'}
+$('#add-marble').addEventListener('click',()=>addMarble(80+Math.random()*420));$('#marble-pause').addEventListener('click',()=>running?stopMarbles():startMarbles());$('#marble-clear').addEventListener('click',()=>{marbles=[];$('#budget').textContent='';$('#marble-count').textContent='0 marbles';paintMarbles()});canvas.addEventListener('click',e=>{const r=canvas.getBoundingClientRect();addMarble((e.clientX-r.left)/r.width*620)});addMarble(230);paintMarbles();
+window.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(configs[id])showProject(id)});
+$('#stress').onclick=()=>{marbles=[];for(let i=0;i<30;i++)addMarble(17+i*20);paintMarbles();$('#budget').textContent='5,000 requested. 30 drawn. 4,970 skipped before allocating any objects.'};
+function jumpTo(id){
+ if(!Object.keys(configs).includes(id))return;
+ showProject(id);requestAnimationFrame(()=>document.querySelector('.inspect-frame').scrollIntoView({block:'start'}));
+}
+const initial=(window.studioIn||location).hash.slice(1);
+if(Object.keys(configs).includes(initial))jumpTo(initial);else showProject('baas');

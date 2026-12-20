@@ -8,11 +8,13 @@ How much does my rank depend on who took the quiz?\par}
 \textbf{Rafid Abdullah}\quad\textcolor{note}{Notre Dame College, Dhaka, Bangladesh}
 \dividehere
 {\fontsize{10.7}{14.35}\selectfont\lead{Abstract.}
-One list gives marks for the first two quizzes, another for the last two. If I lose the names, I can still plot my rank. What I can lose is the answer to a question I want my tracker to handle. How few classmates can I leave out of all three quizzes to stop both movements in rank? I give sharp bounds for the number of successful sets of each size. I then show that the attainable finite minima fill an integer interval if at most one classmate enters or leaves a tie with me on each step. Two tie changes on one step can leave a gap. The analysis uses constructed examples.\par}
-\sub{The mark I got wrong}
+Two lists of consecutive quiz marks determine a student’s rank on all three quizzes. They can leave open how many classmates must be omitted from all three to stop both movements in rank. For any integer $r\geq1$, the same lists can give minima of $r$ and $2r$. I bound the number of successful sets at every size by sorting within each middle mark. If at most one classmate enters or leaves a tie with the student per step, the finite minima across matchings fill an integer interval. Two tie changes on one step can leave a gap.\par}
+\sub{The prediction I could have got right}
 My tracker predicted at least 80 on my next maths quiz. I got 65. It was the highest mark in my group.
 
-Even if the tracker had predicted 65 exactly, I still wouldn’t have known that last part. I wanted a second line on the graph showing where I stood. The first problem was deciding where to put the middle dot.
+Suppose I’d got the prediction exactly right. The screen would have said 65 twice. I still wouldn’t have known that last part.
+
+I wanted a second line on the graph for my standing. Three quizzes, three dots. I got stuck on the middle one.
 
 \legend{Figure 1}{The same 75 on Quiz 2 gets two positions if the group changes.}
 \begin{minipage}[c]{.415\linewidth}
@@ -121,7 +123,9 @@ I score 75 each time. One classmate scores $(90,90,90)$. Compare two ways to mat
  \text{II}&(80,70,70)&(70,70,80)&2
 \end{array}
 \]
-My percentile is 37.5\%, 62.5\%, 37.5\% either way. In I, the first peer contributes $(1,1)$. In II, the contributions split into $(1,0)$ and $(0,1)$. Each step alone needs just one omission. Repeat the two variable rows $r$ times in each case and keep a single peer at 90. The joint minima grow to $r$ and $2r$.
+In I, one peer contributes $(1,1)$. In II, two contribute $(1,0)$ and $(0,1)$. Repeat the two variable rows $r$ times, keeping one constant 90. Every crossing must go since none is offset. The same lists give minima of $r$ and $2r$.
+
+\lead{The cost of guessing.} Any estimate $z$ from the lists is identical in both cases. Since $r\leq |z-r|+|z-2r|$, at least one error is $r/2$ or more. The error can grow without bound even when nobody ties with me.
 
 \topic{Result 1}{Sharp bounds from the two lists}{bounds}
 Fix a rule. Let $N_k(\pi)$ count the sets of exactly $k$ classmates whose omission succeeds for matching $\pi$. Distinct classmates count separately even when their scores coincide. Group the rows in each list by the \emph{exact} middle mark. I call each such group a block.
